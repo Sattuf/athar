@@ -1,0 +1,16 @@
+# Questions for the sharia reviewer — Hijra (REV-01)
+
+Answer in a PR that updates `content/events/hijra/hijra.json` (statuses, `kids_rules`, honorifics).
+
+| # | Question | Item(s) | Our proposal |
+| --- | --- | --- | --- |
+| 1 | Mention the Prophet ﷺ reciting the start of Yāsīn and scattering dust, in kids' versions? | 1.4 | teens + adults only |
+| 2 | Surāqa's divining arrows (استقسام بالأزلام): remove from kids' versions? | 4.1–4.2 | remove for kids; keep for adults with a short note |
+| 3 | The unseen voice (الهاتف من الجن) and its verses: how to present to kids? | 3.4 | adults only |
+| 4 | Abū Jahl slapping Asmāʾ: mention to kids? | 2.8 | teens + adults |
+| 5 | Honorific for Aws ibn Ḥujr and Kulthūm ibn al-Hidm | 3.5, 5.4 | per established companionship |
+| 6 | «ذات النطاق» or «ذات النطاقين» in kids' text? | 2.7 | «ذات النطاقين», adults see both |
+| 7 | Stay in Qubāʾ: use Ibn Isḥāq's four days with «فيه أقوال»? | 5.6 | yes |
+| 8 | Which edition do we show as the visible citation? | all | al-Saqqa et al., with edition in the source sheet |
+
+Also needed: «الدروس» for the event (REV-02), and the per-verse decision for any future poem (e.g. al-Būṣīrī's Burda).

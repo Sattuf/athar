@@ -1,0 +1,19 @@
+# Dart pub workspace (Dart >= 3.6). Run `flutter pub get` at the repo root once.
+name: athar_workspace
+publish_to: none
+environment:
+  sdk: ^3.6.0
+workspace:
+  - apps/athar
+  - packages/athar_core
+  - packages/athar_design_system
+  - packages/athar_content
+  - packages/athar_user_data
+dev_dependencies:
+  melos: ^7.0.0
+melos:
+  scripts:
+    analyze: dart run melos exec -- flutter analyze
+    test: dart run melos exec --dir-exists=test -- flutter test
+    tokens: python3 tools/gen_flutter_tokens.py
+    content:validate: python3 tools/validate_content.py

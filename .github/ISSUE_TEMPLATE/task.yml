@@ -1,0 +1,11 @@
+name: Task
+description: A task from docs/TASKS.md
+labels: [task]
+body:
+  - type: input
+    id: id
+    attributes: { label: Task ID (e.g. DB-03) }
+    validations: { required: true }
+  - type: textarea
+    id: done
+    attributes: { label: Done when }

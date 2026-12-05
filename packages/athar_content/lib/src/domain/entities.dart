@@ -1,0 +1,90 @@
+// Domain entities: plain immutable Dart. No Flutter, no SQL, no JSON here.
+
+enum Layer { ishaq, hisham, poetry, aqwal }
+
+enum ReadingLevel { young, kids, teen, adult }
+
+enum ContentStatus { draft, inReview, approved, rejected }
+
+final class SourceRef {
+  const SourceRef({required this.sourceId, required this.vol, required this.page, this.url});
+  final String sourceId;
+  final int vol;
+  final int page;
+  final String? url;
+}
+
+final class NarrationItem {
+  const NarrationItem({
+    required this.id, required this.eventId, required this.sectionId, required this.order,
+    required this.text, required this.quote, required this.layer, required this.kidsAllowed, required this.refs,
+  });
+  final String id; // global, e.g. 'hijra.2.3' — stable forever (docs/DATA_MODEL.md §ID policy)
+  final String eventId;
+  final String sectionId;
+  final int order;
+  final String text; // our wording
+  final String quote; // verbatim from the source
+  final Layer layer;
+  final bool kidsAllowed;
+  final List<SourceRef> refs;
+}
+
+final class Section {
+  const Section({required this.id, required this.title, required this.order});
+  final String id;
+  final String title;
+  final int order;
+}
+
+final class SiraEvent {
+  const SiraEvent({required this.id, required this.title, required this.summary, required this.summaryRefs,
+      this.dateHijri, this.dateGregorian, required this.sections});
+  final String id;
+  final String title;
+  final String summary;
+  final List<SourceRef> summaryRefs;
+  final String? dateHijri;
+  final String? dateGregorian;
+  final List<Section> sections;
+}
+
+final class Person {
+  const Person({required this.id, required this.name, this.honorific});
+  final String id;
+  final String name;
+  final String? honorific; // shown after the name on first mention per screen
+}
+
+final class Place {
+  const Place({required this.id, required this.name, this.lat, this.lng, required this.coordsApproximate});
+  final String id;
+  final String name;
+  final double? lat;
+  final double? lng;
+  final bool coordsApproximate;
+}
+
+final class RouteStation {
+  const RouteStation({required this.order, required this.names, this.lat, this.lng});
+  final int order;
+  final List<String> names; // first = primary; others = variants (فيه أقوال)
+  final double? lat;
+  final double? lng;
+}
+
+final class Scene {
+  const Scene({required this.id, required this.order, required this.title, required this.texts, this.imageAsset, this.audioAsset});
+  final String id;
+  final int order;
+  final String title;
+  final Map<ReadingLevel, String> texts; // young / kids / teen
+  final String? imageAsset;
+  final String? audioAsset;
+}
+
+final class SearchHit {
+  const SearchHit({required this.kind, required this.targetId});
+  final String kind; // item | person | place | verse
+  final String targetId;
+}

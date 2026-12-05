@@ -1,0 +1,20 @@
+# Builds the lectures catalog (ADR-0006). Does nothing until the YOUTUBE_API_KEY secret exists
+# and content/lectures/ holds a reviewed list. The key is only ever an env var inside this job.
+name: youtube-catalog
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    env:
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip if not configured
+        id: gate
+        run: |
+          if [ -z "$YOUTUBE_API_KEY" ] || ! ls content/lectures/*.json >/dev/null 2>&1; then echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.gate.outputs.run == 'true'
+        run: echo "TODO(task LEC-01) python tools/build_lectures.py — reads the key from env only"

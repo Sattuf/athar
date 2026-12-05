@@ -1,0 +1,80 @@
+# Tasks — phase 1 (Hijra)
+
+Each task: ID · role · depends on · done when. Open one GitHub issue per task with the same ID. Work top to bottom inside a phase; phases can overlap where dependencies allow.
+
+## Phase 0 — Foundation (week 1)
+
+| ID | Role | Task | Depends | Done when |
+| --- | --- | --- | --- | --- |
+| DEV-01 | devops | Create the GitHub repo, push this tree, protect `main` (PR + CI + 1 review), enable CODEOWNERS | — | push to main blocked without review |
+| DEV-02 | devops | Make CI green: `ci.yml` runs pytest, validator, `flutter analyze`, `flutter test` for all packages | DEV-01 | badge green on main |
+| ARC-01 | architect | `cd apps/athar && flutter create --platforms=android,ios,web,windows,macos,linux --project-name athar .` (keep existing lib/), make the workspace resolve and compile | DEV-01 | app runs on Android + Windows + web showing the TODO router |
+| DB-01 | database | `dart run build_runner build` for `athar_user_data`; first schema dump committed under `packages/athar_user_data/drift_schemas/` | ARC-01 | generated code compiles; dump exists |
+| DS-01 | design-system | Contrast test runs in CI; fix anything it finds | DEV-02 | test green |
+| LEG-01 | maintainer | Confirm licences (`docs/LICENSING.md`), add LICENSE files | — | files present |
+| LEG-02 | maintainer | Verify Mushaf font licence; choose font accordingly | — | decision in DECISIONS (PRODUCT §6) |
+
+## Phase 1 — Data layer (weeks 1–2)
+
+| ID | Role | Task | Depends | Done when |
+| --- | --- | --- | --- | --- |
+| DB-02 | database | Bundle the dev pack: CI builds `hijra` pack and copies it to `apps/athar/assets/packs/` for debug builds only | DEV-02 | debug app opens the pack |
+| DB-03 | database | `PackInstaller`: copy bundled pack on first run to app support dir, record in `installed_packs`, open read-only | DB-01, DB-02 | survives reinstall/upgrade; unit tests |
+| DB-04 | database | Integration test: Dart `SqliteContentRepository.search` == Python `tools/tests/test_pack.py` results on the same pack | DB-02 | test green in CI |
+| DB-05 | database | User repositories: profiles, progress, bookmarks, sessions, settings (interfaces in domain, Drift impl) | DB-01 | fakes for tests provided |
+| DB-06 | database | Search ranking (kind order, then BM25 within kind); short-token LIKE path | DB-04 | ranking test with 10 queries |
+| DB-07 | database | Pack update flow (download, verify, swap, rollback) behind a feature flag; adult/parent only | DB-03 | failure-injection tests |
+| CNT-03 | content | Fill `item_people` / `item_places` links in JSON + builder | — | every item linked |
+
+## Phase 2 — Design system (weeks 1–3, parallel)
+
+| ID | Role | Task | Depends | Done when |
+| --- | --- | --- | --- | --- |
+| DS-02 | design-system | Add fonts (OFL) to assets; type scale widgets | LEG-02 | text renders offline |
+| DS-03 | design-system | Export the 32 icons + 8 map markers (board 07) to SVG; `AtharIcon` widget with RTL mirroring list | — | icons replace Material placeholders |
+| DS-04 | design-system | Components from `docs/DESIGN_SYSTEM.md` table, with all listed states | DS-02, DS-03 | each has golden tests |
+| DS-05 | design-system | Widgetbook catalog app | DS-04 | every component × state × identity × theme |
+| DS-06 | illustration | Guide «سَهْم»: final character + 6 moods (PNG) + 4 Lottie motions ≤150 KB | sharia OK | assets in `content/assets/guide/` |
+
+## Phase 3 — Screens (weeks 3–6)
+
+Build in this order; each = one PR with goldens + screenshot vs `docs/screens/`.
+
+| ID | Screen(s) | Depends |
+| --- | --- | --- |
+| FE-01 | Splash, Age, profile creation | DS-04, DB-05 |
+| FE-02 | A-Home, bottom nav, desktop side rail | DS-04 |
+| FE-03 | A-Event + A-Source (2-tap rule) | DB-03, DS-04 |
+| FE-04 | A-Timeline | FE-03 |
+| FE-05 | A-Person, A-Poem | FE-03 |
+| FE-06 | A-Search | DB-06 |
+| FE-07 | A-Map (schematic first; real map after GEO-01) | FE-03 |
+| FE-08 | P-Lock, P-Dashboard, P-Settings | DB-05 |
+| FE-09 | K-Young, K-Home | DS-06, DB-05 |
+| FE-10 | K-Journey, K-Story (audio + word highlight) | AUD-01 |
+| FE-11 | K-Order game | FE-10 |
+| FE-12 | K-Walk game | FE-10 |
+| FE-13 | K-Reward + certificate (PDF/PNG export) | FE-12 |
+| FE-14 | Responsive pass 600 / 1024 / 1440 + keyboard on desktop | all FE |
+
+## Phase 4 — Content, media, review (parallel from week 1)
+
+| ID | Role | Task |
+| --- | --- | --- |
+| REV-01 | sharia reviewer | Answer the 8 questions in the content doc; set statuses in `hijra.json` via PR |
+| REV-02 | sharia reviewer | Write/approve «الدروس» for the event (marked as our wording) |
+| CNT-01 | content | Sharḥ for the poem verses from a named source with refs |
+| GEO-01 | content | Research coordinates for 21 route stations from كتب البلدان; mark `verified` / `approximate` with refs |
+| IMG-01 | illustration | Generate/draw 7 scenes from `design/generation-prompts.md`; depiction checklist; WebP export |
+| AUD-01 | audio | Record narrator for 7 scenes × 3 levels + cue files; 6 SFX |
+
+## Phase 5 — Release (weeks 7–8)
+
+| ID | Task |
+| --- | --- |
+| QA-01 | Full `docs/QA_CHECKLIST.md` pass on Android phone, iPad, Windows, web |
+| QA-02 | Usability tests (5 kids, 5 adults, 5 parents) — record results in an issue |
+| DEV-03 | Store build guard: CI fails if a bundled pack has `include_drafts = true` |
+| DEV-04 | CI: editing an approved item resets status (diff against main) |
+| DEV-05 | Content release workflow → app bundles latest approved packs |
+| DEV-06 | Releases: Play Store (internal), TestFlight, GitHub Releases for Windows (MSIX) / macOS (dmg) / Linux (AppImage), web on GitHub Pages |

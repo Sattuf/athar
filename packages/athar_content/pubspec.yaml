@@ -1,0 +1,13 @@
+name: athar_content
+description: Content domain (entities + repository contract) and the read-only SQLite pack data source.
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.6.0
+dependencies:
+  athar_core:
+    path: ../athar_core
+  sqlite3: ^2.4.0
+  crypto: ^3.0.3
+dev_dependencies:
+  test: ^1.25.0

@@ -1,0 +1,10 @@
+# Replace OWNER/teams after creating the GitHub org teams (task DEV-01).
+*                         @OWNER/maintainers
+/content/                 @OWNER/sharia-reviewers @OWNER/maintainers
+/content/db/              @OWNER/database
+/tools/                   @OWNER/database
+/design/                  @OWNER/design-system
+/packages/athar_design_system/ @OWNER/design-system
+/packages/athar_user_data/     @OWNER/database
+/packages/athar_content/       @OWNER/database
+/docs/adr/                @OWNER/maintainers

@@ -1,0 +1,16 @@
+name: تصحيح محتوى / Content correction
+description: خطأ في نص أو إحالة أو طبقة خبر
+labels: [content, needs-review]
+body:
+  - type: input
+    id: item
+    attributes: { label: معرّف الخبر (مثل hijra.2.3), description: يظهر في ورقة المصدر داخل التطبيق }
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes: { label: ما الخطأ؟ }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: المصدر الصحيح (الكتاب، الطبعة، الجزء، الصفحة) }
+    validations: { required: true }

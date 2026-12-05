@@ -1,0 +1,40 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r tools/requirements.txt
+      - run: python -m pytest -q tools/tests
+      - run: python tools/validate_content.py
+      - name: Build dev packs (preview for reviewers)
+        run: |
+          for f in content/events/*/*.json; do python tools/build_pack.py "$f" build/packs --include-drafts; done
+      - uses: actions/upload-artifact@v4
+        with: { name: dev-packs, path: build/packs }
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter pub get
+      - name: Tokens are up to date
+        run: |
+          python3 tools/gen_flutter_tokens.py
+          git diff --exit-code packages/athar_design_system/lib/src/tokens/
+      - name: Generate Drift code
+        run: (cd packages/athar_user_data && dart run build_runner build --delete-conflicting-outputs)
+      - run: flutter analyze --no-fatal-infos
+      - name: Tests
+        run: |
+          (cd packages/athar_core && dart test)
+          (cd packages/athar_content && dart test || [ $? -eq 79 ])   # 79 = no tests yet
+          (cd packages/athar_design_system && flutter test)
+          (cd apps/athar && flutter test || [ $? -eq 79 ])

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OWNER/athar/content/schema/event.schema.json",
+  "title": "Athar event content file",
+  "type": "object",
+  "required": ["source", "event", "sections", "items", "people", "places"],
+  "$defs": {
+    "status": {"enum": ["draft", "in_review", "approved", "rejected"]},
+    "layer": {"enum": ["ishaq", "hisham", "poetry", "aqwal"]},
+    "ref": {
+      "type": "object",
+      "required": ["book", "vol", "page"],
+      "properties": {
+        "book": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "edition": {"type": "string"},
+        "vol": {"type": "integer", "minimum": 1},
+        "page": {"type": "integer", "minimum": 1},
+        "url": {"type": "string", "format": "uri"}
+      }
+    },
+    "id": {"type": "string", "pattern": "^[a-z0-9.-]+$"}
+  },
+  "properties": {
+    "source": {"type": "object", "required": ["id", "title"]},
+    "event": {
+      "type": "object",
+      "required": ["id", "title", "summary", "status"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "status": {"$ref": "#/$defs/status"},
+        "summary_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "minItems": 1}
+      }
+    },
+    "sections": {"type": "array", "items": {"type": "object", "required": ["id", "title"]}},
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "section", "text", "quote", "layer", "refs", "status"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+          "layer": {"$ref": "#/$defs/layer"},
+          "refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "minItems": 1},
+          "status": {"$ref": "#/$defs/status"},
+          "reviewed_by": {"type": "string"}
+        }
+      }
+    },
+    "people": {"type": "array", "items": {"type": "object", "required": ["id", "name"], "properties": {"id": {"pattern": "^person\\.[a-z0-9-]+$"}}}},
+    "places": {"type": "array", "items": {"type": "object", "required": ["id", "name"], "properties": {"id": {"pattern": "^place\\.[a-z0-9-]+$"}}}}
+  }
+}

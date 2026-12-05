@@ -1,0 +1,15 @@
+.dart_tool/
+build/
+dist/
+.flutter-plugins*
+*.iml
+.idea/
+.vscode/
+__pycache__/
+.pytest_cache/
+*.db
+!apps/athar/assets/packs/*.db
+.env
+*.jks
+*.keystore
+key.properties

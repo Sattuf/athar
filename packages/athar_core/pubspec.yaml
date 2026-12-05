@@ -1,0 +1,8 @@
+name: athar_core
+description: Pure Dart core — Result, failures, Arabic normalization. No Flutter imports allowed.
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.6.0
+dev_dependencies:
+  test: ^1.25.0

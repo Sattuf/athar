@@ -1,0 +1,26 @@
+name: content-release
+on:
+  push:
+    tags: ["content-v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r tools/requirements.txt && python tools/validate_content.py
+      - name: Build release packs (approved only — never --include-drafts)
+        run: |
+          V="${GITHUB_REF_NAME#content-v}"
+          for f in content/events/*/*.json; do python tools/build_pack.py "$f" dist --version "$V"; done
+          python - <<'PY'
+          import json, glob
+          idx = [json.load(open(m)) for m in sorted(glob.glob('dist/*.manifest.json'))]
+          json.dump({"packs": idx}, open('dist/index.json', 'w'), indent=1)
+          PY
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
