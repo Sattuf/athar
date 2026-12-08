@@ -1,7 +1,7 @@
 import json,re,sys
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-t=json.load(open(os.path.join(ROOT,'design/tokens.json')))
+t=json.load(open(os.path.join(ROOT,'design/tokens.json'),encoding='utf-8'))
 def camel(k):
     parts=re.split(r'[/\-]',k); return parts[0]+''.join(p[:1].upper()+p[1:] for p in parts[1:])
 def hexc(h): return f"Color(0xFF{h[1:].upper()})"
@@ -40,4 +40,4 @@ abstract final class Motion {
       MediaQuery.of(context).disableAnimations ? reduced : d;
 }
 """)
-open(os.path.join(ROOT,'packages/athar_design_system/lib/src/tokens/athar_tokens.dart'),'w').write("\n".join(out))
+open(os.path.join(ROOT,'packages/athar_design_system/lib/src/tokens/athar_tokens.dart'),'w',encoding='utf-8',newline='\n').write("\n".join(out))

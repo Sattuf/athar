@@ -9,19 +9,38 @@ import '../domain/entities.dart';
 /// Reads one or more installed content packs (read-only). The SQL schema is owned by
 /// content/db/content_schema.sql and built by tools/build_pack.py — do not create tables here.
 final class SqliteContentRepository implements ContentRepository {
-  SqliteContentRepository(this._packs);
+  /// [packs]: one open read-only database per installed pack, keyed by pack id.
+  /// Events are mapped to packs from each pack's own `events` table — a pack may hold
+  /// several events, and its id need not equal any event id (ADR-0008 §1).
+  SqliteContentRepository(Map<String, Database> packs) : _packs = Map.unmodifiable(packs) {
+    for (final MapEntry(key: packId, value: db) in _packs.entries) {
+      try {
+        for (final r in db.select('SELECT id FROM events ORDER BY sort_key, id')) {
+          _byEvent.putIfAbsent(r['id'] as String, () => db);
+        }
+      } on Object catch (e) {
+        _broken[packId] = e.toString(); // unreadable pack: its events are simply absent
+      }
+    }
+  }
 
-  /// One open read-only database per installed pack, keyed by pack id.
   final Map<String, Database> _packs;
+  final Map<String, Database> _byEvent = {};
+  final Map<String, String> _broken = {};
+
+  /// Pack ids that could not be read when the repository was built (for diagnostics).
+  Map<String, String> get brokenPacks => Map.unmodifiable(_broken);
 
   static Database openPack(String path) => sqlite3.open(path, mode: OpenMode.readOnly);
 
-  Database? _db(String eventId) => _packs[eventId];
+  Database? _db(String eventId) => _byEvent[eventId];
 
+  /// No exception crosses this boundary (ARCHITECTURE §3): a malformed row, an unknown
+  /// enum value or a SQLite error all become [PackCorrupt].
   Result<T> _guard<T>(T Function() f) {
     try {
       return Ok(f());
-    } on SqliteException catch (e) {
+    } on Object catch (e) {
       return Err(PackCorrupt(e.toString()));
     }
   }
@@ -34,7 +53,7 @@ final class SqliteContentRepository implements ContentRepository {
   @override
   Future<Result<List<SiraEvent>>> events() async {
     final out = <SiraEvent>[];
-    for (final id in _packs.keys) {
+    for (final id in _byEvent.keys) {
       final r = await event(id);
       if (r case Ok(:final value)) out.add(value);
     }
@@ -45,8 +64,10 @@ final class SqliteContentRepository implements ContentRepository {
   Future<Result<SiraEvent>> event(String eventId) async {
     final db = _db(eventId);
     if (db == null) return Err(PackMissing(eventId));
-    return _guard(() {
-      final e = db.select('SELECT * FROM events WHERE id = ?', [eventId]).first;
+    final Result<SiraEvent?> r = _guard(() {
+      final rows = db.select('SELECT * FROM events WHERE id = ?', [eventId]);
+      if (rows.isEmpty) return null;
+      final e = rows.first;
       final sections = [
         for (final s in db.select('SELECT id, title, ord FROM sections WHERE event_id = ? ORDER BY ord', [eventId]))
           Section(id: s['id'] as String, title: s['title'] as String, order: s['ord'] as int),
@@ -56,6 +77,11 @@ final class SqliteContentRepository implements ContentRepository {
         dateHijri: e['date_hijri'] as String?, dateGregorian: e['date_gregorian'] as String?, sections: sections,
       );
     });
+    return switch (r) {
+      Ok(value: final SiraEvent v) => Ok(v),
+      Ok() => Err(NotFound(eventId)),
+      Err(:final failure) => Err(failure),
+    };
   }
 
   @override
@@ -123,24 +149,54 @@ final class SqliteContentRepository implements ContentRepository {
         ]);
   }
 
+  /// Result groups, in display order (docs/DATA_MODEL.md §5). BM25 within a group is DB-06.
+  static const _kindOrder = ['item', 'person', 'place', 'verse'];
+
+  static String _likeEscape(String t) => t.replaceAll(r'\', r'\\').replaceAll('%', r'\%').replaceAll('_', r'\_');
+
   @override
-  Future<Result<List<SearchHit>>> search(String query, {int limit = 50}) async {
+  Future<Result<List<SearchHit>>> search(String query, {int limit = 50, ReadingLevel level = ReadingLevel.adult}) async {
     final match = ftsMatch(query);
     final short = searchQueryTokens(query).where((t) => t.length < 3).toList();
-    final hits = <SearchHit>[];
+    if (match.isEmpty && short.isEmpty) return const Ok(<SearchHit>[]);
+    final kidsOnly = level != ReadingLevel.adult;
+    // Short tokens are filtered in SQL over the whole index, never over a truncated sample.
+    final where = [
+      if (match.isNotEmpty) 'search MATCH ?',
+      for (final _ in short) r"norm LIKE ? ESCAPE '\'",
+      if (kidsOnly) "NOT (kind = 'item' AND target_id IN (SELECT id FROM items WHERE kids_allowed = 0))",
+    ].join(' AND ');
+    final args = [if (match.isNotEmpty) match, for (final t in short) '%${_likeEscape(t)}%'];
+    final hits = <(int, int, SearchHit)>[]; // (kind rank, document order, hit)
+    var packIndex = 0;
     for (final db in _packs.values) {
-      final r = _guard(() {
-        final rows = match.isNotEmpty
-            ? db.select('SELECT kind, target_id, norm FROM search WHERE search MATCH ? LIMIT ?', [match, limit])
-            : db.select('SELECT kind, target_id, norm FROM search LIMIT ?', [limit * 20]);
-        return [
-          for (final row in rows)
-            if (short.every((t) => (row['norm'] as String).contains(t)))
-              SearchHit(kind: row['kind'] as String, targetId: row['target_id'] as String),
-        ];
-      });
+      final base = packIndex++ * 1000000;
+      final r = _guard(() => [
+            for (final row in db.select('SELECT rowid, kind, target_id FROM search WHERE $where ORDER BY rowid LIMIT ?', [...args, limit]))
+              (
+                _rank(row['kind'] as String),
+                base + (row['rowid'] as int),
+                SearchHit(
+                  kind: row['kind'] as String,
+                  targetId: row['target_id'] as String,
+                  parentId: row['kind'] == 'verse' ? _poemOfVerse(db, row['target_id'] as String) : null,
+                ),
+              ),
+          ]);
       if (r case Ok(:final value)) hits.addAll(value);
     }
-    return Ok(hits.take(limit).toList());
+    hits.sort((a, b) => a.$1 != b.$1 ? a.$1.compareTo(b.$1) : a.$2.compareTo(b.$2));
+    return Ok([for (final h in hits.take(limit)) h.$3]);
+  }
+
+  static int _rank(String kind) {
+    final i = _kindOrder.indexOf(kind);
+    return i < 0 ? _kindOrder.length : i;
+  }
+
+  /// Resolves a verse id to its poem through the data, never by parsing the id.
+  static String? _poemOfVerse(Database db, String verseId) {
+    final r = db.select("SELECT poem_id FROM verses WHERE poem_id || '.' || ord = ?", [verseId]);
+    return r.isEmpty ? null : r.first['poem_id'] as String;
   }
 }

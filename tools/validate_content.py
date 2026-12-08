@@ -8,13 +8,15 @@ except ImportError:
     sys.exit("pip install jsonschema")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCHEMA = json.load(open(os.path.join(ROOT, 'content/schema/event.schema.json')))
+with open(os.path.join(ROOT, 'content/schema/event.schema.json'), encoding='utf-8') as _f:
+    SCHEMA = json.load(_f)
 # النبي / رسول الله in OUR wording must be followed by ﷺ (harakat allowed in between). Quotes from the book are exempt.
 NO_SALAWAT = re.compile(r'(?:النبي|رسول الله)[ً-ْ]*(?!\s*ﷺ)(?=\s|$|[،.؛:!؟»)])')
 
 def check(path):
     errs = []
-    d = json.load(open(path, encoding='utf-8'))
+    with open(path, encoding='utf-8') as f:
+        d = json.load(f)
     v = jsonschema.Draft202012Validator(SCHEMA)
     for e in v.iter_errors(d):
         errs.append(f"schema: {'/'.join(map(str, e.path))}: {e.message}")

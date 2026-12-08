@@ -11,5 +11,6 @@ abstract interface class ContentRepository {
   Future<Result<List<Place>>> places(String eventId);
   Future<Result<List<RouteStation>>> route(String eventId);
   Future<Result<List<Scene>>> scenes(String eventId);
-  Future<Result<List<SearchHit>>> search(String query, {int limit = 50});
+  /// Local search. Below [ReadingLevel.adult], items with kids_allowed = 0 never appear.
+  Future<Result<List<SearchHit>>> search(String query, {int limit = 50, ReadingLevel level = ReadingLevel.adult});
 }

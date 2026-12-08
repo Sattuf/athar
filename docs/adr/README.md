@@ -9,3 +9,4 @@ One file per decision. To change a decision, add a new ADR that supersedes the o
 - [0005 — Riverpod for state/DI, go_router for navigation](0005-riverpod-go-router.md)
 - [0006 — Lectures from YouTube: catalog in CI, playback via the official player](0006-youtube-lectures.md)
 - [0007 — No accounts, no analytics in phase 1](0007-no-accounts-privacy.md)
+- [0008 — Pack integrity, release gate and on-device install](0008-pack-integrity-and-install.md) (extends 0002)

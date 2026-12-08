@@ -2,7 +2,7 @@ import json, os, sys, copy, tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 from validate_content import check, NO_SALAWAT
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BASE = json.load(open(os.path.join(ROOT, 'content/events/hijra/hijra.json')))
+BASE = json.load(open(os.path.join(ROOT, 'content/events/hijra/hijra.json'), encoding='utf-8'))
 def run(d):
     f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8'); json.dump(d, f, ensure_ascii=False); f.close()
     return check(f.name)

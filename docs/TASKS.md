@@ -19,11 +19,11 @@ Each task: ID · role · depends on · done when. Open one GitHub issue per task
 | ID | Role | Task | Depends | Done when |
 | --- | --- | --- | --- | --- |
 | DB-02 | database | Bundle the dev pack: CI builds `hijra` pack and copies it to `apps/athar/assets/packs/` for debug builds only | DEV-02 | debug app opens the pack |
-| DB-03 | database | `PackInstaller`: copy bundled pack on first run to app support dir, record in `installed_packs`, open read-only | DB-01, DB-02 | survives reinstall/upgrade; unit tests |
+| DB-03 | database | `PackInstaller` per ADR-0008 §3: copy bundled pack on first run to `packs/<id>/<id>-<version>.db`, verify, record in `installed_packs`, open read-only | DB-01, DB-02 | survives reinstall/upgrade; unit tests incl. bad meta / path / size |
 | DB-04 | database | Integration test: Dart `SqliteContentRepository.search` == Python `tools/tests/test_pack.py` results on the same pack | DB-02 | test green in CI |
 | DB-05 | database | User repositories: profiles, progress, bookmarks, sessions, settings (interfaces in domain, Drift impl) | DB-01 | fakes for tests provided |
 | DB-06 | database | Search ranking (kind order, then BM25 within kind); short-token LIKE path | DB-04 | ranking test with 10 queries |
-| DB-07 | database | Pack update flow (download, verify, swap, rollback) behind a feature flag; adult/parent only | DB-03 | failure-injection tests |
+| DB-07 | database | Pack update flow per ADR-0008 §3 (signed index, no downgrade, versioned files, rollback) behind a feature flag; adult/parent only | DB-03, DEV-07 | failure-injection tests, works on Windows with the old pack open |
 | CNT-03 | content | Fill `item_people` / `item_places` links in JSON + builder | — | every item linked |
 
 ## Phase 2 — Design system (weeks 1–3, parallel)
@@ -77,4 +77,8 @@ Build in this order; each = one PR with goldens + screenshot vs `docs/screens/`.
 | DEV-03 | Store build guard: CI fails if a bundled pack has `include_drafts = true` |
 | DEV-04 | CI: editing an approved item resets status (diff against main) |
 | DEV-05 | Content release workflow → app bundles latest approved packs |
+| DEV-07 | Sign `index.json` with Ed25519 in `content-release` (protected environment); public key list in the app (ADR-0008 §2) |
+| DEV-08 | Tag protection for `content-v*`; pin third-party actions to commit SHAs (ADR-0008 §4) |
+| ARC-02 | ADR: web support for packs and Drift (sqlite3 WASM + OPFS) or drop web from phase 1 — before ARC-01 claims web works |
+| PRV-01 | Decide Android auto-backup of the user DB under ADR-0007 (`allowBackup` / backup rules) |
 | DEV-06 | Releases: Play Store (internal), TestFlight, GitHub Releases for Windows (MSIX) / macOS (dmg) / Linux (AppImage), web on GitHub Pages |

@@ -84,7 +84,8 @@ final class Scene {
 }
 
 final class SearchHit {
-  const SearchHit({required this.kind, required this.targetId});
+  const SearchHit({required this.kind, required this.targetId, this.parentId});
   final String kind; // item | person | place | verse
-  final String targetId;
+  final String targetId; // global id of the matched unit; for a verse: 'poem.<id>.<n>'
+  final String? parentId; // the screen to open when it is not targetId itself (verse → its poem id)
 }
