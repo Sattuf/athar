@@ -99,3 +99,9 @@ def test_bad_event_id_is_refused():
     d = copy.deepcopy(BASE); d['event']['id'] = '../evil'
     with pytest.raises(ValueError):
         build(write(d), tempfile.mkdtemp(), '1.0.0', True)
+
+
+def test_route_refs_are_shipped():
+    p, _ = build(write(approved(BASE)), tempfile.mkdtemp(), '1.0.0', False)
+    db = sqlite3.connect(p)
+    assert db.execute("SELECT count(*) FROM refs WHERE owner_id='hijra.route'").fetchone()[0] == len(BASE['route']['refs'])

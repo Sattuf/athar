@@ -72,6 +72,8 @@ def build(src, out_dir, version, drafts):
         lat, lng = _coords(p)
         db.execute('INSERT INTO places(id,name,lat,lng,coords_status) VALUES (?,?,?,?,?)', (p['id'], p['name'], lat, lng, p.get('coords_status', 'to_research')))
         db.execute('INSERT INTO search VALUES (?,?,?)', (normalize(p['name']), 'place', p['id']))
+    for r in d.get('route', {}).get('refs', []):   # the route's citation, owner '<event>.route'
+        db.execute('INSERT INTO refs(owner_id,source_id,vol,page,url) VALUES (?,?,?,?,?)', (f'{eid}.route', r['book'], r['vol'], r['page'], r.get('url')))
     for st in d.get('route', {}).get('stations', []):
         lat, lng = _coords(st)
         db.execute('INSERT INTO route_stations(event_id,ord,names,lat,lng,coords_status) VALUES (?,?,?,?,?,?)', (eid, st['order'], json.dumps(st['names'], ensure_ascii=False), lat, lng, st.get('coords_status', 'to_research')))

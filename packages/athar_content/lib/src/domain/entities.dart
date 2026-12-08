@@ -89,3 +89,34 @@ final class SearchHit {
   final String targetId; // global id of the matched unit; for a verse: 'poem.<id>.<n>'
   final String? parentId; // the screen to open when it is not targetId itself (verse → its poem id)
 }
+
+/// One verse (بيت): two hemistichs. [aqwal] = the book reports more than one view on it.
+final class Verse {
+  const Verse({required this.id, required this.order, required this.sadr, required this.ajuz, required this.aqwal, this.sharh});
+  final String id; // global, 'poem.<id>.<n>'
+  final int order; // 1-based
+  final String sadr;
+  final String ajuz;
+  final bool aqwal;
+  final String? sharh; // only after review (CNT-01)
+}
+
+final class Poem {
+  const Poem({required this.id, required this.eventId, required this.title, required this.audience, required this.verses, required this.refs, this.note});
+  final String id;
+  final String eventId;
+  final String title;
+  final String audience; // 'adult' | 'all'
+  final String? note; // Ibn Hishām's note
+  final List<Verse> verses;
+  final List<SourceRef> refs;
+}
+
+/// A book edition we cite (A-Source sheet: book, edition, editors).
+final class SourceInfo {
+  const SourceInfo({required this.id, required this.title, this.edition, this.editors});
+  final String id;
+  final String title;
+  final String? edition;
+  final String? editors;
+}

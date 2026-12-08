@@ -1,4 +1,4 @@
 library;
 
-export 'src/database.dart';
-export 'src/tables.dart';
+export 'src/database.dart' show UserDatabase;
+export 'src/repositories.dart';

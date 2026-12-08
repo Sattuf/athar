@@ -28,3 +28,5 @@ final class PackMissing extends Failure { const PackMissing(super.debugMessage);
 final class PackCorrupt extends Failure { const PackCorrupt(super.debugMessage); }
 final class Offline extends Failure { const Offline(super.debugMessage); }
 final class StorageFailure extends Failure { const StorageFailure(super.debugMessage); }
+/// A pack failed a safety check (hash, meta, drafts in a release build, downgrade). It is never opened.
+final class PackRejected extends Failure { const PackRejected(super.debugMessage); }

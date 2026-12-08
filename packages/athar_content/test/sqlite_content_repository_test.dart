@@ -28,7 +28,7 @@ Database fixturePack({int fillerRows = 0}) {
     ..execute(['في الغار سر', 'item', 'e1.1.2'])
     ..execute(['ab', 'place', 'place.ab'])
     ..execute(['صدر الغار عجز', 'verse', 'poem.p.1'])
-    ..dispose();
+    ..close();
   return db;
 }
 

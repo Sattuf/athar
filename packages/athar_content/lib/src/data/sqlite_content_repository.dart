@@ -45,10 +45,42 @@ final class SqliteContentRepository implements ContentRepository {
     }
   }
 
+  /// Runs [f] on an event's pack; [PackMissing] when no installed pack holds the event.
+  Future<Result<T>> _onEvent<T>(String eventId, T Function(Database db) f) async {
+    final db = _db(eventId);
+    if (db == null) return Err(PackMissing(eventId));
+    return _guard(() => f(db));
+  }
+
+  /// Looks a single row up across all packs; [NotFound] when no pack has it.
+  Future<Result<T>> _findOne<T>(String id, T? Function(Database db) f) async {
+    Failure? firstFailure;
+    for (final db in _packs.values) {
+      switch (_guard(() => f(db))) {
+        case Ok(value: final T v):
+          return Ok(v);
+        case Err(:final failure):
+          firstFailure ??= failure; // keep looking: another pack may hold the row
+        case Ok():
+          break;
+      }
+    }
+    return Err(firstFailure ?? NotFound(id));
+  }
+
   List<SourceRef> _refs(Database db, String ownerId) => [
         for (final r in db.select('SELECT source_id, vol, page, url FROM refs WHERE owner_id = ? ORDER BY id', [ownerId]))
           SourceRef(sourceId: r['source_id'] as String, vol: r['vol'] as int, page: r['page'] as int, url: r['url'] as String?),
       ];
+
+  NarrationItem _item(Database db, Row r) => NarrationItem(
+        id: r['id'] as String, eventId: r['event_id'] as String, sectionId: r['section_id'] as String, order: r['ord'] as int,
+        text: r['text'] as String, quote: r['quote'] as String, layer: Layer.values.byName(r['layer'] as String),
+        kidsAllowed: (r['kids_allowed'] as int) == 1, refs: _refs(db, r['id'] as String),
+      );
+
+  static String _kidsClause(ReadingLevel level, [String alias = '']) =>
+      level == ReadingLevel.adult ? '' : 'AND ${alias}kids_allowed = 1';
 
   @override
   Future<Result<List<SiraEvent>>> events() async {
@@ -62,9 +94,7 @@ final class SqliteContentRepository implements ContentRepository {
 
   @override
   Future<Result<SiraEvent>> event(String eventId) async {
-    final db = _db(eventId);
-    if (db == null) return Err(PackMissing(eventId));
-    final Result<SiraEvent?> r = _guard(() {
+    final r = await _onEvent<SiraEvent?>(eventId, (db) {
       final rows = db.select('SELECT * FROM events WHERE id = ?', [eventId]);
       if (rows.isEmpty) return null;
       final e = rows.first;
@@ -85,69 +115,104 @@ final class SqliteContentRepository implements ContentRepository {
   }
 
   @override
-  Future<Result<List<NarrationItem>>> items(String eventId, {ReadingLevel level = ReadingLevel.adult}) async {
-    final db = _db(eventId);
-    if (db == null) return Err(PackMissing(eventId));
-    final kidsOnly = level != ReadingLevel.adult;
-    return _guard(() => [
-          for (final r in db.select(
-              'SELECT * FROM items WHERE event_id = ? ${kidsOnly ? 'AND kids_allowed = 1' : ''} ORDER BY ord', [eventId]))
-            NarrationItem(
-              id: r['id'] as String, eventId: eventId, sectionId: r['section_id'] as String, order: r['ord'] as int,
-              text: r['text'] as String, quote: r['quote'] as String, layer: Layer.values.byName(r['layer'] as String),
-              kidsAllowed: (r['kids_allowed'] as int) == 1, refs: _refs(db, r['id'] as String),
-            ),
-        ]);
+  Future<Result<List<NarrationItem>>> items(String eventId, {ReadingLevel level = ReadingLevel.adult}) =>
+      _onEvent(eventId, (db) => [
+            for (final r in db.select('SELECT * FROM items WHERE event_id = ? ${_kidsClause(level)} ORDER BY ord', [eventId])) _item(db, r),
+          ]);
+
+  @override
+  Future<Result<NarrationItem>> item(String itemId, {ReadingLevel level = ReadingLevel.adult}) => _findOne(itemId, (db) {
+        final rows = db.select('SELECT * FROM items WHERE id = ? ${_kidsClause(level)}', [itemId]);
+        return rows.isEmpty ? null : _item(db, rows.first);
+      });
+
+  Person _person(Row r) => Person(id: r['id'] as String, name: r['name'] as String, honorific: r['honorific'] as String?);
+
+  @override
+  Future<Result<List<Person>>> people(String eventId) =>
+      _onEvent(eventId, (db) => [for (final r in db.select('SELECT id, name, honorific FROM people ORDER BY rowid')) _person(r)]);
+
+  @override
+  Future<Result<Person>> person(String personId) => _findOne(personId, (db) {
+        final rows = db.select('SELECT id, name, honorific FROM people WHERE id = ?', [personId]);
+        return rows.isEmpty ? null : _person(rows.first);
+      });
+
+  @override
+  Future<Result<List<NarrationItem>>> itemsForPerson(String personId, {ReadingLevel level = ReadingLevel.adult}) async {
+    final out = <NarrationItem>[];
+    for (final db in _packs.values) {
+      final r = _guard(() => [
+            for (final row in db.select(
+                'SELECT i.* FROM items i JOIN item_people ip ON ip.item_id = i.id WHERE ip.person_id = ? ${_kidsClause(level, 'i.')} ORDER BY i.ord',
+                [personId]))
+              _item(db, row),
+          ]);
+      if (r case Ok(:final value)) out.addAll(value);
+    }
+    return Ok(out);
   }
 
   @override
-  Future<Result<List<Person>>> people(String eventId) async {
-    final db = _db(eventId);
-    if (db == null) return Err(PackMissing(eventId));
-    return _guard(() => [
-          for (final r in db.select('SELECT id, name, honorific FROM people ORDER BY rowid'))
-            Person(id: r['id'] as String, name: r['name'] as String, honorific: r['honorific'] as String?),
-        ]);
+  Future<Result<List<Place>>> places(String eventId) => _onEvent(eventId, (db) => [
+        for (final r in db.select('SELECT * FROM places ORDER BY rowid'))
+          Place(id: r['id'] as String, name: r['name'] as String, lat: r['lat'] as double?, lng: r['lng'] as double?,
+              coordsApproximate: r['coords_status'] != 'verified'),
+      ]);
+
+  @override
+  Future<Result<List<RouteStation>>> route(String eventId) => _onEvent(eventId, (db) => [
+        for (final r in db.select('SELECT * FROM route_stations WHERE event_id = ? ORDER BY ord', [eventId]))
+          RouteStation(order: r['ord'] as int, names: (jsonDecode(r['names'] as String) as List<Object?>).cast<String>(),
+              lat: r['lat'] as double?, lng: r['lng'] as double?),
+      ]);
+
+  @override
+  Future<Result<List<SourceRef>>> routeRefs(String eventId) => _onEvent(eventId, (db) => _refs(db, '$eventId.route'));
+
+  @override
+  Future<Result<List<Scene>>> scenes(String eventId) => _onEvent(eventId, (db) => [
+        for (final s in db.select('SELECT * FROM scenes WHERE event_id = ? ORDER BY ord', [eventId]))
+          Scene(
+            id: s['id'] as String, order: s['ord'] as int, title: s['title'] as String,
+            imageAsset: s['image_asset'] as String?, audioAsset: s['audio_asset'] as String?,
+            texts: {
+              for (final t in db.select('SELECT level, text FROM scene_texts WHERE scene_id = ?', [s['id']]))
+                ReadingLevel.values.byName(t['level'] as String): t['text'] as String,
+            },
+          ),
+      ]);
+
+  Poem _poem(Database db, Row p) {
+    final id = p['id'] as String;
+    return Poem(
+      id: id, eventId: p['event_id'] as String, title: p['title'] as String, audience: p['audience'] as String,
+      note: p['note'] as String?, refs: _refs(db, id),
+      verses: [
+        for (final v in db.select('SELECT * FROM verses WHERE poem_id = ? ORDER BY ord', [id]))
+          Verse(id: '$id.${v['ord']}', order: v['ord'] as int, sadr: v['sadr'] as String, ajuz: v['ajuz'] as String,
+              aqwal: (v['aqwal'] as int) == 1, sharh: v['sharh'] as String?),
+      ],
+    );
   }
 
   @override
-  Future<Result<List<Place>>> places(String eventId) async {
-    final db = _db(eventId);
-    if (db == null) return Err(PackMissing(eventId));
-    return _guard(() => [
-          for (final r in db.select('SELECT * FROM places ORDER BY rowid'))
-            Place(id: r['id'] as String, name: r['name'] as String, lat: r['lat'] as double?, lng: r['lng'] as double?,
-                coordsApproximate: r['coords_status'] != 'verified'),
-        ]);
-  }
+  Future<Result<List<Poem>>> poems(String eventId) =>
+      _onEvent(eventId, (db) => [for (final p in db.select('SELECT * FROM poems WHERE event_id = ? ORDER BY rowid', [eventId])) _poem(db, p)]);
 
   @override
-  Future<Result<List<RouteStation>>> route(String eventId) async {
-    final db = _db(eventId);
-    if (db == null) return Err(PackMissing(eventId));
-    return _guard(() => [
-          for (final r in db.select('SELECT * FROM route_stations WHERE event_id = ? ORDER BY ord', [eventId]))
-            RouteStation(order: r['ord'] as int, names: (jsonDecode(r['names'] as String) as List).cast<String>(),
-                lat: r['lat'] as double?, lng: r['lng'] as double?),
-        ]);
-  }
+  Future<Result<Poem>> poem(String poemId) => _findOne(poemId, (db) {
+        final rows = db.select('SELECT * FROM poems WHERE id = ?', [poemId]);
+        return rows.isEmpty ? null : _poem(db, rows.first);
+      });
 
   @override
-  Future<Result<List<Scene>>> scenes(String eventId) async {
-    final db = _db(eventId);
-    if (db == null) return Err(PackMissing(eventId));
-    return _guard(() => [
-          for (final s in db.select('SELECT * FROM scenes WHERE event_id = ? ORDER BY ord', [eventId]))
-            Scene(
-              id: s['id'] as String, order: s['ord'] as int, title: s['title'] as String,
-              imageAsset: s['image_asset'] as String?, audioAsset: s['audio_asset'] as String?,
-              texts: {
-                for (final t in db.select('SELECT level, text FROM scene_texts WHERE scene_id = ?', [s['id']]))
-                  ReadingLevel.values.byName(t['level'] as String): t['text'] as String,
-              },
-            ),
-        ]);
-  }
+  Future<Result<SourceInfo>> source(String sourceId) => _findOne(sourceId, (db) {
+        final rows = db.select('SELECT * FROM sources WHERE id = ?', [sourceId]);
+        if (rows.isEmpty) return null;
+        final s = rows.first;
+        return SourceInfo(id: sourceId, title: s['title'] as String, edition: s['edition'] as String?, editors: s['editors'] as String?);
+      });
 
   /// Result groups, in display order (docs/DATA_MODEL.md §5). BM25 within a group is DB-06.
   static const _kindOrder = ['item', 'person', 'place', 'verse'];

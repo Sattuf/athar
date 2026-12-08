@@ -8,7 +8,9 @@ dist/
 __pycache__/
 .pytest_cache/
 *.db
-!apps/athar/assets/packs/*.db
+# built packs are generated from content/ (tools/build_pack.py), never committed
+apps/athar/assets/packs/*
+!apps/athar/assets/packs/.gitkeep
 .env
 *.jks
 *.keystore
