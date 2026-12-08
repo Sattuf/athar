@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../tokens/athar_tokens.dart';
 
 /// Inline citation marker "1/485". Tap = first of the two taps to the source (opens the source sheet).
-class SourceRef extends StatelessWidget {
-  const SourceRef({super.key, required this.vol, required this.page, required this.onTap});
+class SourceRefMarker extends StatelessWidget {
+  const SourceRefMarker({super.key, required this.vol, required this.page, required this.onTap});
   final int vol;
   final int page;
   final VoidCallback onTap;
