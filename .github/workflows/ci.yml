@@ -36,5 +36,6 @@ jobs:
         run: |
           (cd packages/athar_core && dart test)
           (cd packages/athar_content && dart test)
+          (cd packages/athar_user_data && dart test)
           (cd packages/athar_design_system && flutter test)
-          (cd apps/athar && flutter test || [ $? -eq 79 ])
+          (cd apps/athar && flutter test)

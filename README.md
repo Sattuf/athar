@@ -26,11 +26,42 @@ Open-source, offline-first Flutter app teaching the life of the Prophet ﷺ to c
 | Fix a content mistake | open an issue «تصحيح محتوى» |
 
 ## Quick start
+
+Needs Flutter 3.47+ (stable), Python 3.10+, and on Windows "Desktop development with C++" (Visual Studio 2022).
+
 ```bash
 pip install -r tools/requirements.txt
 python3 -m pytest tools/tests && python3 tools/validate_content.py
-python3 tools/build_pack.py content/events/hijra/hijra.json build/packs --include-drafts   # dev pack
-flutter pub get   # workspace root
+
+# Dev pack → bundled into the app. --include-drafts is for local preview only:
+# a release build refuses draft packs and shows a gold «نسخة معاينة» banner in debug/profile.
+python3 tools/build_pack.py content/events/hijra/hijra.json apps/athar/assets/packs --version 0.1.0-dev --include-drafts
+
+flutter pub get                                                   # workspace root
+(cd packages/athar_user_data && dart run build_runner build -d)  # Drift code
+cd apps/athar && flutter run -d windows                           # or: -d android, -d chrome is not supported yet (ARC-02)
 ```
+
+Built packs are never committed (`apps/athar/assets/packs/` is ignored); they are rebuilt from `content/`.
+
+### Tests
+
+| What | Command |
+| --- | --- |
+| Content + pack builder | `python3 -m pytest tools/tests` (20) |
+| Repositories, installer (ADR-0008), normalisation | `dart test` in `packages/athar_content`, `athar_user_data`, `athar_core` |
+| Contrast (WCAG AA) | `flutter test` in `packages/athar_design_system` |
+| Every route at 360 px, RTL, light + dark; game rules; parent gate | `flutter test` in `apps/athar` (72) |
+
+### What the demo contains (phase 1, Hijra)
+
+- **Adults:** home, timeline (sections), event page (details · people · places · narrations by layer · sources), schematic route map with
+  21 stations, people, poems with hemistichs, local search (Ctrl+K), bookmarks, "about sources".
+- **Kids (4–6 / 7–9 / 10–12):** home with the guide «سَهْم», journey, 7 story scenes with word highlight, order game, walk game, reward.
+- **Parents:** word-arithmetic gate, weekly summary, level, settings (theme, text size, reduce motion, reading speed).
+- Scene art is drawn in code: places, traces and light only — no human or animal figures (AGENTS.md §1).
+- Everything is offline; no accounts, analytics or network calls.
+
+See [`docs/RELEASE.md`](docs/RELEASE.md) before shipping anything.
 
 Licences: see [`docs/LICENSING.md`](docs/LICENSING.md).
