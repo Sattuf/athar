@@ -22,9 +22,10 @@ dependencies:
   flutter_riverpod: ^2.6.0
   go_router: ^14.6.0
   path_provider: ^2.1.0
-  sqlite3_flutter_libs: ^0.5.0
-  lottie: ^3.1.0
-  just_audio: ^0.9.40
+  path: ^1.9.0 # joining app-support paths for packs and the user DB
+  drift: ^2.32.0 # NativeDatabase executor for the user DB (composition root only)
+  sqlite3: ^3.0.0 # Database handles passed from PackInstaller to the content repository
+  # lottie / just_audio removed until DS-06 / AUD-01 deliver assets (no unused native plugins).
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -33,4 +34,22 @@ flutter:
   uses-material-design: true
   assets:
     - assets/packs/
-  # fonts: see docs/DESIGN_SYSTEM.md §Fonts — files are added by task DS-02 (licences in LICENSING.md)
+  # OFL fonts from github.com/google/fonts (licences next to the files). Mushaf font: LEG-02.
+  fonts:
+    - family: IBM Plex Sans Arabic
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
+        - asset: assets/fonts/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
+          weight: 700
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/Amiri-Regular.ttf
+        - asset: assets/fonts/Amiri-Bold.ttf
+          weight: 700
+    - family: Baloo Bhaijaan 2
+      fonts:
+        - asset: assets/fonts/BalooBhaijaan2-VF.ttf
