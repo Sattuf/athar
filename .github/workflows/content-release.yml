@@ -21,6 +21,6 @@ jobs:
           idx = [json.load(open(m)) for m in sorted(glob.glob('dist/*.manifest.json'))]
           json.dump({"packs": idx}, open('dist/index.json', 'w'), indent=1)
           PY
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: dist/*
