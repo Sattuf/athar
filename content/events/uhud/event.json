@@ -1,0 +1,54 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "uhud",
+  "sort_key": 170,
+  "title": "غزوة أحد",
+  "summary": "خرجت قريش للثأر من بدر، فشاور رسول الله ﷺ أصحابه وخرج إلى أحد في سبعمائة رجل، وجعل الرماة على الجبل، فكانت الدولة للمسلمين أول النهار، ثم ترك الرماة مكانهم فأتي المسلمون من خلفهم، واستشهد حمزة رضي الله عنه، يوم السبت للنصف من شوال.",
+  "status": "draft",
+  "date": {
+   "hijri": "15 شوال، السنة الثالثة من الهجرة",
+   "refers_to": "يوم أحد"
+  },
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 2,
+    "page": 63
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "out",
+   "title": "المشورة والخروج"
+  },
+  {
+   "id": "battle",
+   "title": "يوم أحد"
+  },
+  {
+   "id": "after",
+   "title": "بعد المعركة"
+  }
+ ],
+ "people": [
+  "person.abdullah-ibn-jubayr",
+  "person.musab",
+  "person.hamza",
+  "person.anas-ibn-nadr",
+  "person.umar"
+ ],
+ "places": [
+  "place.madinah",
+  "place.uhud"
+ ]
+}

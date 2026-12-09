@@ -1,0 +1,55 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "hudaybiya",
+  "sort_key": 190,
+  "title": "صلح الحديبية",
+  "summary": "خرج رسول الله ﷺ في ذي القعدة سنة ست معتمرًا لا يريد حربًا، فصدّته قريش عن البيت، فبايعه أصحابه بيعة الرضوان تحت الشجرة، ثم صالح سهيل بن عمرو على وضع الحرب عشر سنين، ونزلت سورة الفتح في طريق عودته.",
+  "status": "draft",
+  "date": {
+   "hijri": "ذو القعدة، السنة السادسة من الهجرة",
+   "refers_to": "الخروج إلى الحديبية"
+  },
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 2,
+    "page": 308
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "out",
+   "title": "الخروج معتمرًا"
+  },
+  {
+   "id": "ridwan",
+   "title": "بيعة الرضوان"
+  },
+  {
+   "id": "sulh",
+   "title": "الصلح"
+  }
+ ],
+ "people": [
+  "person.uthman",
+  "person.umar",
+  "person.abubakr",
+  "person.ali",
+  "person.suhayl"
+ ],
+ "places": [
+  "place.madinah",
+  "place.hudaybiya",
+  "place.makkah"
+ ]
+}
