@@ -64,6 +64,8 @@ Build in this order; each = one PR with goldens + screenshot vs `docs/screens/`.
 | ID | Role | Task |
 | --- | --- | --- |
 | REV-01 | sharia reviewer | Answer the 8 questions in the content doc; set statuses in `content/events/hijra/sections/*.json` via PR (use the **review-report** artifact of the PR's CI run) |
+| REV-03 | sharia reviewer | Review the 25 events added from al-Saqqa (mawlid → wafat, 358 narrations, 68 new people/places, several `to_review` honorifics); approve per section via PR with the **review-report** artifact |
+| CNT-06 | content | Scenes, routes and poems for events beyond the Hijra, so kids' screens and the map reach them |
 | REV-02 | sharia reviewer | Write/approve «الدروس» for the event (marked as our wording) |
 | CNT-01 | content | Sharḥ for the poem verses from a named source with refs |
 | GEO-01 | content | Research coordinates for 21 route stations from كتب البلدان; mark `verified` / `approximate` with refs |

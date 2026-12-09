@@ -36,7 +36,7 @@ python3 -m pytest tools/tests && python3 tools/validate_content.py --require-sou
 
 # Dev pack → bundled into the app. --include-drafts is for local preview only:
 # a release build refuses draft packs and shows a gold «نسخة معاينة» banner in debug/profile.
-python3 tools/build_pack.py content/events/hijra apps/athar/assets/packs --version 0.1.0-dev --include-drafts
+for d in content/events/*/; do python3 tools/build_pack.py "$d" apps/athar/assets/packs --version 0.2.0-dev --include-drafts; done
 
 flutter pub get                                                   # workspace root
 (cd packages/athar_user_data && dart run build_runner build -d)  # Drift code
@@ -50,11 +50,16 @@ Built packs are never committed (`apps/athar/assets/packs/` is ignored); they ar
 | What | Command |
 | --- | --- |
 | Content, quotes on their page, shared entities, pack builder, review report, event folders, author's helper, local witness | `python3 -m pytest tools/tests` (73) |
-| Repositories, installer (ADR-0008), normalisation | `dart test` in `packages/athar_content`, `athar_user_data`, `athar_core` |
+| Repositories, installer (ADR-0008), normalisation; the built packs together, if built | `dart test` in `packages/athar_content`, `athar_user_data`, `athar_core` |
 | Contrast (WCAG AA) | `flutter test` in `packages/athar_design_system` |
-| Every route at 360 px, RTL, light + dark; game rules; parent gate | `flutter test` in `apps/athar` (72) |
+| Every route at 360 px, RTL, light + dark; game rules; parent gate | `flutter test` in `apps/athar` (82) |
 
-### What the demo contains (phase 1, Hijra)
+### What the demo contains
+
+- **The whole Sīra, birth to death ﷺ, in 26 events** (`content/events/*`, ordered by `sort_key`): 395 narrations, each
+  quote verbatim on its cited page of al-Saqqa's Ibn Hishām, 89 people/places. **All `draft`**: a release build ships none of
+  it until the sharia reviewer approves (REV-03). The Hijra keeps its route, scenes, poems and kids' games; the other events are
+  for adults (timeline, event page, people, search).
 
 - **Adults:** home, timeline (sections), event page (details · people · places · narrations by layer · sources), schematic route map with
   21 stations, people, poems with hemistichs, local search (Ctrl+K), bookmarks, "about sources".

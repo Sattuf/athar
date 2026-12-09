@@ -24,7 +24,7 @@ Two databases, never mixed (ADR-0004):
 See `content/db/content_schema.sql` (schema_version 1). Key tables:
 
 - `meta` — pack_id, pack_version, schema_version, built_at, include_drafts, events (JSON array of the event ids in the pack — the app maps event → pack from this, never from the pack id).
-- `events`, `sections`, `items` (text = our wording, quote = verbatim lafz, `layer`, `kids_allowed`, `status`).
+- `events` (with `sort_key`: place in the Sīra, ascending — the app lists events by it across all packs), `sections`, `items` (text = our wording, quote = verbatim lafz, `layer`, `kids_allowed`, `status`).
 - `refs` — `(owner_id, source_id, vol, page, url)`; many per item; also used by events and poems.
 - `people`, `places` — built from the shared files `content/people/*.json` and `content/places/*.json` (ADR-0009); `item_people`, `item_places` from each item's `people` / `places` lists (task CNT-03).
 - `route_stations` — ordered stations; `names` is a JSON array: first = primary, others = variants (فيه أقوال). Coordinates nullable with `coords_status`.
