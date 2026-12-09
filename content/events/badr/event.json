@@ -57,5 +57,270 @@
  "places": [
   "place.madinah",
   "place.badr"
- ]
+ ],
+ "scenes": [
+  {
+   "id": "scene.1",
+   "title": "الخروج",
+   "art": "coast",
+   "draw": "طريق في الصحراء وآثار إبل",
+   "text": {
+    "young": "خرج المسلمون.",
+    "kids": "سمع رسول الله ﷺ بقافلة قريش مقبلة من الشام، فخرج مع أصحابه.",
+    "teen": "سمع رسول الله ﷺ بعير قريش مقبلة من الشام فندب المسلمين إليها، ولم يظنّوا أنهم يلقون حربًا."
+   },
+   "events": [
+    "1.1"
+   ]
+  },
+  {
+   "id": "scene.2",
+   "title": "نحن معك",
+   "art": "tents",
+   "draw": "خيام في البادية وغنم بعيدة الآثار",
+   "text": {
+    "young": "قالوا: نحن معك.",
+    "kids": "سأل رسول الله ﷺ أصحابه عن رأيهم، فقال سعد بن معاذ رضي الله عنه: امضِ لما أردت، فنحن معك.",
+    "teen": "استشار رسول الله ﷺ الناس فقال: «أشيروا عليّ أيها الناس»، فقال سعد بن معاذ رضي الله عنه: فامضِ يا رسول الله ﷺ لما أردت فنحن معك، ما تخلّف منا رجل واحد."
+   },
+   "events": [
+    "2.1",
+    "2.3",
+    "2.4"
+   ]
+  },
+  {
+   "id": "scene.3",
+   "title": "عند الماء",
+   "art": "wells",
+   "draw": "آبار ماء وكثبان رمل",
+   "text": {
+    "young": "نزلوا عند الماء.",
+    "kids": "أشار الحباب بن المنذر رضي الله عنه أن ينزلوا عند أقرب ماء، فأخذ رسول الله ﷺ برأيه.",
+    "teen": "سأل الحباب بن المنذر رضي الله عنه: أهذا المنزل وحي أم الرأي؟ فقال ﷺ: «بل هو الرأي»، فأشار بالنزول عند أدنى ماء، فأخذ برأيه."
+   },
+   "events": [
+    "3.1"
+   ]
+  },
+  {
+   "id": "scene.4",
+   "title": "أبشر",
+   "art": "wells",
+   "draw": "آبار ماء وكثبان رمل",
+   "text": {
+    "young": "جاء نصر الله.",
+    "kids": "كان رسول الله ﷺ يدعو ربه، ثم قال لأبي بكر رضي الله عنه: «أبشر، أتاك نصر الله».",
+    "teen": "كان رسول الله ﷺ في العريش ومعه أبو بكر رضي الله عنه يناشد ربه ما وعده من النصر، ثم قال: «أبشر يا أبا بكر، أتاك نصر الله»."
+   },
+   "events": [
+    "3.4",
+    "3.6"
+   ]
+  }
+ ],
+ "route": {
+  "per": "ibn-ishaq",
+  "refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 613,
+    "url": "https://shamela.ws/book/23833/636"
+   },
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 614,
+    "url": "https://shamela.ws/book/23833/637"
+   },
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 615,
+    "url": "https://shamela.ws/book/23833/638"
+   },
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 616,
+    "url": "https://shamela.ws/book/23833/639"
+   }
+  ],
+  "stations": [
+   {
+    "order": 1,
+    "names": [
+     "نقب المدينة"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 2,
+    "names": [
+     "العقيق"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 3,
+    "names": [
+     "ذو الحليفة"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 4,
+    "names": [
+     "أولات الجيش",
+     "ذات الجيش"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 5,
+    "names": [
+     "تربان"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 6,
+    "names": [
+     "ملل"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 7,
+    "names": [
+     "غميس الحمام من مريين"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 8,
+    "names": [
+     "صخيرات اليمام"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 9,
+    "names": [
+     "السيالة"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 10,
+    "names": [
+     "فج الروحاء"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 11,
+    "names": [
+     "شنوكة"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 12,
+    "names": [
+     "عرق الظبية"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 13,
+    "names": [
+     "سجسج (بئر الروحاء)"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 14,
+    "names": [
+     "المنصرف"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 15,
+    "names": [
+     "النازية"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 16,
+    "names": [
+     "رحقان"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 17,
+    "names": [
+     "مضيق الصفراء"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 18,
+    "names": [
+     "ذفران"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 19,
+    "names": [
+     "ثنايا الأصافر"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 20,
+    "names": [
+     "الدبة"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 21,
+    "names": [
+     "بدر"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   }
+  ]
+ }
 }

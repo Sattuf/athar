@@ -16,6 +16,9 @@ with open(os.path.join(ROOT, 'content/schema/event.schema.json'), encoding='utf-
     SCHEMA = json.load(_f)
 # النبي / رسول الله in OUR wording must be followed by ﷺ (harakat allowed in between). Quotes from the book are exempt.
 NO_SALAWAT = re.compile(r'(?:النبي|رسول الله)[ً-ْ]*(?!\s*ﷺ)(?=\s|$|[،.؛:!؟»)])')
+# Places the app can paint for a scene until IMG-01 (apps/athar/lib/shared/scene_art.dart). Never a figure (rule 1).
+ART_KINDS = {'door', 'cave', 'cave-bag', 'cave-light', 'coast', 'hooves', 'palm', 'arbour', 'kaaba', 'build', 'stone',
+             'tents', 'cell', 'sea', 'hall', 'garden', 'roof', 'wells', 'trench', 'wind'}
 
 def check_quotes(d, pages_for):
     """[QUOTES] every item quote must be on its cited page; poem verses are checked too (warnings: variant readings).
@@ -127,6 +130,7 @@ def check_doc(path):
             errs.append(f"item {it['id']}: النبي/رسول الله without ﷺ in text [CONTENT-POLICY]")
     known = set(ids)
     for sc in d.get('scenes', []):
+        if sc.get('art') not in ART_KINDS: errs.append(f"scene {sc['id']}: art must be one of {sorted(ART_KINDS)}")
         for ev in sc.get('events', []):
             if ev not in known: errs.append(f"scene {sc['id']}: unknown item {ev}")
         for lvl in ('young', 'kids', 'teen'):
