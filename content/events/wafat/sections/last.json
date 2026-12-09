@@ -1,0 +1,85 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "لما اشتدّ به الوجع قال: «مُروا أبا بكر فليصلّ بالناس».",
+   "quote": "مروا أبا بكر فليصل بالناس",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 652
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abubakr"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "يوم الاثنين خرج رسول الله ﷺ إلى صلاة الصبح وأبو بكر يصلي بالناس، فجلس إلى جنبه.",
+   "quote": "خرج رسول الله صلى الله عليه وسلم عاصبا رأسه إلى الصبح، وأبو بكر يصلي بالناس",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 653
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abubakr"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "قالت عائشة: كان رسول الله ﷺ كثيرًا ما يقول: «إن الله لم يقبض نبيًّا حتى يخيّره».",
+   "quote": "إن الله لم يقبض نبيا حتى يخيره",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 651
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.4",
+   "text": "قالت: فكان آخر كلمة سمعتها منه: «بل الرفيق الأعلى من الجنة»، فقلت: خُيّرت فاخترت.",
+   "quote": "بل الرفيق الأعلى من الجنة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 651
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.5",
+   "text": "وقُبض رسول الله ﷺ.",
+   "quote": "وقبض رسول الله صلى الله عليه وسلم",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 655
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

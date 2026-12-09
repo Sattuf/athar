@@ -1,0 +1,53 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "tabuk",
+  "sort_key": 240,
+  "title": "غزوة تبوك",
+  "summary": "في رجب سنة تسع أمر رسول الله ﷺ الناس بالتهيؤ لغزو الروم في زمن عسرة وشدة حرّ، فأنفق أهل الغنى وجهّز عثمان جيش العسرة، وأقام بتبوك بضع عشرة ليلة ثم رجع، وتاب الله على الثلاثة الذين خُلّفوا.",
+  "status": "draft",
+  "date": {
+   "hijri": "رجب، السنة التاسعة من الهجرة",
+   "refers_to": "الخروج إلى تبوك"
+  },
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 2,
+    "page": 516
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "prep",
+   "title": "جيش العسرة"
+  },
+  {
+   "id": "road",
+   "title": "المسير"
+  },
+  {
+   "id": "three",
+   "title": "الثلاثة الذين خُلّفوا"
+  }
+ ],
+ "people": [
+  "person.uthman",
+  "person.abu-khaythama",
+  "person.kaab-ibn-malik",
+  "person.talha"
+ ],
+ "places": [
+  "place.madinah",
+  "place.tabuk"
+ ]
+}
