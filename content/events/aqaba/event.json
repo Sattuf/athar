@@ -1,0 +1,52 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "aqaba",
+  "sort_key": 130,
+  "title": "بيعتا العقبة",
+  "summary": "لقي رسول الله ﷺ عند العقبة نفرًا من الخزرج فأسلموا، ثم بايعه اثنا عشر رجلًا في العام المقبل وهي العقبة الأولى، وبعث معهم مصعب بن عمير، ثم بايعه ثلاثة وسبعون رجلًا وامرأتان في العقبة الثانية على أن يمنعوه.",
+  "status": "draft",
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 428,
+    "url": "https://shamela.ws/book/23833/451"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "first",
+   "title": "أول الأنصار"
+  },
+  {
+   "id": "aqaba1",
+   "title": "العقبة الأولى"
+  },
+  {
+   "id": "aqaba2",
+   "title": "العقبة الثانية"
+  }
+ ],
+ "people": [
+  "person.musab",
+  "person.asad-ibn-zurara",
+  "person.ubada",
+  "person.bara-ibn-marur",
+  "person.abbas"
+ ],
+ "places": [
+  "place.makkah",
+  "place.aqaba",
+  "place.madinah"
+ ]
+}

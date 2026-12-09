@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "id": "3.1",
+   "text": "اطمأن رسول الله ﷺ بالمدينة واجتمع إليه المهاجرون والأنصار، فقامت الصلاة وفُرضت الزكاة والصيام.",
+   "quote": "فلما اطمأن رسول الله صلى الله عليه وسلم بالمدينة، واجتمع إليه إخوانه من المهاجرين",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 508,
+     "url": "https://shamela.ws/book/23833/531"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.madinah"
+   ]
+  },
+  {
+   "id": "3.2",
+   "text": "كان الناس يجتمعون للصلاة في مواقيتها بغير دعوة، فهمّ أن يتخذ بوقًا ثم كرهه، ثم أُمر بالناقوس.",
+   "quote": "إنما يجتمع الناس إليه للصلاة لحين مواقيتها، بغير دعوة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 508,
+     "url": "https://shamela.ws/book/23833/531"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "3.3",
+   "text": "رأى عبد الله بن زيد رضي الله عنه النداء في منامه، فقال رسول الله ﷺ: «إنها لرؤيا حق إن شاء الله، فقم مع بلال فألقها عليه، فإنه أندى صوتًا منك».",
+   "quote": "إنها لرؤيا حق، إن شاء الله، فقم مع بلال فألقها عليه، فليؤذن بها، فإنه أندى صوتا منك",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 509,
+     "url": "https://shamela.ws/book/23833/532"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.zayd",
+    "person.bilal",
+    "person.abdullah-ibn-zayd"
+   ]
+  },
+  {
+   "id": "3.4",
+   "text": "سمع عمر رضي الله عنه أذان بلال فخرج يقول: والذي بعثك بالحق، لقد رأيت مثل الذي رأى.",
+   "quote": "يا نبي الله، والذي بعثك بالحق، لقد رأيت مثل الذي رأى",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 509,
+     "url": "https://shamela.ws/book/23833/532"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.umar",
+    "person.bilal"
+   ]
+  },
+  {
+   "id": "3.5",
+   "text": "صُرفت القبلة من الشام إلى الكعبة في رجب، على رأس سبعة عشر شهرًا من مقدم رسول الله ﷺ المدينة.",
+   "quote": "ولما صرفت القبلة عن الشام إلى الكعبة، وصرفت في رجب على رأس سبعة عشر شهرا من مقدم رسول الله صلى الله عليه وسلم المدينة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 550,
+     "url": "https://shamela.ws/book/23833/573"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.madinah",
+    "place.kaaba"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "badr",
+  "sort_key": 160,
+  "title": "غزوة بدر",
+  "summary": "خرج رسول الله ﷺ إلى عير قريش القادمة من الشام، فنجت العير وخرجت قريش لقتاله، فشاور أصحابه فأجابه المهاجرون والأنصار، والتقى الجمعان ببدر يوم الجمعة صبيحة سبع عشرة من رمضان، فنصر الله المسلمين.",
+  "status": "draft",
+  "date": {
+   "hijri": "17 رمضان، السنة الثانية من الهجرة",
+   "refers_to": "يوم بدر"
+  },
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 607,
+    "url": "https://shamela.ws/book/23833/630"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "out",
+   "title": "الخروج"
+  },
+  {
+   "id": "shura",
+   "title": "المشورة"
+  },
+  {
+   "id": "battle",
+   "title": "يوم الفرقان"
+  },
+  {
+   "id": "after",
+   "title": "بعد المعركة"
+  }
+ ],
+ "people": [
+  "person.abubakr",
+  "person.umar",
+  "person.miqdad",
+  "person.saad-ibn-muadh",
+  "person.hubab",
+  "person.abu-jahl",
+  "person.musab"
+ ],
+ "places": [
+  "place.madinah",
+  "place.badr"
+ ]
+}

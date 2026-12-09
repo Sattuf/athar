@@ -1,0 +1,54 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "muakha",
+  "sort_key": 150,
+  "title": "المؤاخاة والأذان",
+  "summary": "لما استقر رسول الله ﷺ بالمدينة كتب كتابًا بين المهاجرين والأنصار وادع فيه يهود، وآخى بين أصحابه أخوين أخوين، وشُرع الأذان، ثم صُرفت القبلة إلى الكعبة على رأس سبعة عشر شهرًا من مقدمه.",
+  "status": "draft",
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 501,
+    "url": "https://shamela.ws/book/23833/524"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "kitab",
+   "title": "الخطبة والكتاب"
+  },
+  {
+   "id": "brothers",
+   "title": "المؤاخاة"
+  },
+  {
+   "id": "adhan",
+   "title": "الأذان والقبلة"
+  }
+ ],
+ "people": [
+  "person.ali",
+  "person.hamza",
+  "person.zayd",
+  "person.abubakr",
+  "person.umar",
+  "person.bilal",
+  "person.asad-ibn-zurara",
+  "person.abdullah-ibn-zayd"
+ ],
+ "places": [
+  "place.madinah",
+  "place.kaaba"
+ ]
+}
