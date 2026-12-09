@@ -1,0 +1,42 @@
+{
+ "items": [
+  {
+   "id": "3.1",
+   "text": "رجع حتى إذا كان بنخلة قام من الليل يصلي، فاستمع له نفر من الجن فآمنوا.",
+   "quote": "حتى إذا كان بنخلة قام من جوف الليل يصلي",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 422,
+     "url": "https://shamela.ws/book/23833/445"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.nakhla"
+   ]
+  },
+  {
+   "id": "3.2",
+   "text": "قدم مكة وقومه أشدّ ما كانوا عليه، فكان يعرض نفسه في المواسم على قبائل العرب يدعوهم إلى الله.",
+   "quote": "فكان رسول الله صلى الله عليه وسلم يعرض نفسه في المواسم، إذا كانت، على قبائل العرب يدعوهم إلى الله",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 422,
+     "url": "https://shamela.ws/book/23833/445"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.makkah"
+   ]
+  }
+ ]
+}

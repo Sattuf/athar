@@ -1,0 +1,11 @@
+{
+ "id": "place.aqsa",
+ "name": "المسجد الأقصى (بيت المقدس)",
+ "coords": null,
+ "coords_status": "to_research",
+ "status": "draft",
+ "aka": [
+  "بيت المقدس",
+  "المسجد الأقصى"
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "items": [
+  {
+   "id": "1.1",
+   "text": "توفيت خديجة رضي الله عنها وأبو طالب في عام واحد، فتتابعت على رسول الله ﷺ المصائب.",
+   "quote": "ثم إن خديجة بنت خويلد وأبا طالب هلكا في عام واحد",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 416,
+     "url": "https://shamela.ws/book/23833/439"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.khadija",
+    "person.abutalib"
+   ]
+  },
+  {
+   "id": "1.2",
+   "text": "كانت خديجة له وزير صدق على الإسلام يشكو إليها، وكان أبو طالب عضدًا وناصرًا له على قومه.",
+   "quote": "وكانت له وزير صدق على الإسلام، يشكو إليها",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 416,
+     "url": "https://shamela.ws/book/23833/439"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.khadija",
+    "person.abutalib"
+   ]
+  },
+  {
+   "id": "1.3",
+   "text": "وكان ذلك قبل هجرته إلى المدينة بثلاث سنين.",
+   "quote": "وذلك قبل مهاجره إلى المدينة بثلاث سنين",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 416,
+     "url": "https://shamela.ws/book/23833/439"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.4",
+   "text": "لما توفي أبو طالب نالت قريش من رسول الله ﷺ من الأذى ما لم تكن تطمع به في حياته.",
+   "quote": "فلما هلك أبو طالب، نالت قريش من رسول الله صلى الله عليه وسلم من الأذى ما لم تكن تطمع به في حياة أبي طالب",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 416,
+     "url": "https://shamela.ws/book/23833/439"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ]
+  },
+  {
+   "id": "1.5",
+   "text": "جاء أشراف قريش إلى أبي طالب في مرضه يطلبون عهدًا، فقال رسول الله ﷺ: «كلمة واحدة تعطونيها تملكون بها العرب»، قال: «تقولون: لا إله إلا الله».",
+   "quote": "كلمة واحدة تعطونيها تملكون بها العرب، وتدين لكم بها العجم",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 417,
+     "url": "https://shamela.ws/book/23833/440"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "taif",
+  "sort_key": 120,
+  "title": "عام الحزن والطائف",
+  "summary": "توفيت خديجة وأبو طالب في عام واحد قبل الهجرة بثلاث سنين، فنالت قريش من رسول الله ﷺ ما لم تكن تنال، فخرج إلى الطائف يلتمس النصرة من ثقيف وحده، فردّوه، ثم عاد يعرض نفسه على القبائل في المواسم.",
+  "status": "draft",
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 416,
+    "url": "https://shamela.ws/book/23833/439"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "grief",
+   "title": "عام الحزن"
+  },
+  {
+   "id": "taif",
+   "title": "في الطائف"
+  },
+  {
+   "id": "return",
+   "title": "العودة"
+  }
+ ],
+ "people": [
+  "person.khadija",
+  "person.abutalib",
+  "person.addas"
+ ],
+ "places": [
+  "place.makkah",
+  "place.taif",
+  "place.nakhla"
+ ]
+}

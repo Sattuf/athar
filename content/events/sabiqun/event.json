@@ -1,0 +1,50 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "sabiqun",
+  "sort_key": 60,
+  "title": "السابقون إلى الإسلام",
+  "summary": "كان أول من آمن برسول الله ﷺ من الرجال علي بن أبي طالب وهو ابن عشر سنين، ثم زيد بن حارثة، ثم أبو بكر الذي دعا إلى الإسلام فأسلم بدعوته عثمان والزبير وعبد الرحمن بن عوف وسعد وطلحة.",
+  "status": "draft",
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 245,
+    "url": "https://shamela.ws/book/23833/268"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "ali",
+   "title": "علي بن أبي طالب"
+  },
+  {
+   "id": "zayd",
+   "title": "زيد بن حارثة"
+  },
+  {
+   "id": "abubakr",
+   "title": "أبو بكر ومن أسلم بدعوته"
+  }
+ ],
+ "people": [
+  "person.ali",
+  "person.abutalib",
+  "person.zayd",
+  "person.khadija",
+  "person.abubakr"
+ ],
+ "places": [
+  "place.makkah"
+ ]
+}

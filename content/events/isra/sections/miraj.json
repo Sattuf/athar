@@ -1,0 +1,71 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "ثم عُرج به إلى السماوات سماءً بعد سماء، ولقي فيها من لقي من الأنبياء عليهم السلام.",
+   "quote": "ثم أصعدني إلى السماء الثانية",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 406,
+     "url": "https://shamela.ws/book/23833/429"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.2",
+   "text": "وفي السماء السابعة البيت المعمور، يدخله كل يوم سبعون ألف ملك لا يعودون إليه.",
+   "quote": "إلى باب البيت المعمور، يدخله كل يوم سبعون ألف ملك",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 407,
+     "url": "https://shamela.ws/book/23833/430"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.kaaba"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "فُرضت الصلاة، فما زال رسول الله ﷺ يسأل ربه التخفيف حتى صارت خمس صلوات في كل يوم وليلة.",
+   "quote": "حتى انتهيت إلى أن وضع ذلك عني، إلا خمس صلوات في كل يوم وليلة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 408,
+     "url": "https://shamela.ws/book/23833/431"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.4",
+   "text": "فمن أدّاهن إيمانًا واحتسابًا كان له أجر خمسين صلاة.",
+   "quote": "فمن أداهن منكم إيمانا بهن، واحتسابا لهن، كان له أجر خمسين صلاة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 408,
+     "url": "https://shamela.ws/book/23833/431"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

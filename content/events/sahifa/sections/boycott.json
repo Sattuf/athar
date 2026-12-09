@@ -1,0 +1,74 @@
+{
+ "items": [
+  {
+   "id": "1.1",
+   "text": "رأت قريش أن أصحاب رسول الله ﷺ وجدوا أمنًا في الحبشة، وأن عمر وحمزة أسلما، وأن الإسلام يفشو في القبائل.",
+   "quote": "وجعل الإسلام يفشو في القبائل",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 350,
+     "url": "https://shamela.ws/book/23833/373"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.2",
+   "text": "فتعاقدوا في كتاب على بني هاشم وبني المطلب: لا يزوّجونهم ولا يتزوجون منهم، ولا يبيعونهم ولا يشترون منهم.",
+   "quote": "على أن لا ينكحوا إليهم ولا ينكحوهم، ولا يبيعوهم شيئا، ولا يبتاعوا منهم",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 350,
+     "url": "https://shamela.ws/book/23833/373"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.3",
+   "text": "كتبوه في صحيفة وعلّقوها في جوف الكعبة توكيدًا على أنفسهم.",
+   "quote": "ثم علقوا الصحيفة في جوف الكعبة توكيدا على أنفسهم",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 350,
+     "url": "https://shamela.ws/book/23833/373"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.kaaba"
+   ]
+  },
+  {
+   "id": "1.4",
+   "text": "انحاز بنو هاشم وبنو المطلب إلى أبي طالب فدخلوا معه في شعبه، وخرج أبو لهب إلى قريش فظاهرهم.",
+   "quote": "انحازت بنو هاشم وبنو المطلب إلى أبي طالب بن عبد المطلب، فدخلوا معه في شعبه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 351,
+     "url": "https://shamela.ws/book/23833/374"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ]
+  }
+ ]
+}

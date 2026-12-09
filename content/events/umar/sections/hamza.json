@@ -1,0 +1,84 @@
+{
+ "items": [
+  {
+   "id": "1.1",
+   "text": "مرّ أبو جهل برسول الله ﷺ عند الصفا فآذاه وشتمه، فلم يكلّمه رسول الله ﷺ.",
+   "quote": "أن أبا جهل مر برسول الله صلى الله عليه وسلم عند الصفا، فآذاه وشتمه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 291,
+     "url": "https://shamela.ws/book/23833/314"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abu-jahl"
+   ],
+   "places": [
+    "place.safa"
+   ]
+  },
+  {
+   "id": "1.2",
+   "text": "أقبل حمزة رضي الله عنه راجعًا من صيده، وكان أعزّ فتى في قريش وأشدّهم شكيمة، فأخبرته امرأة بما لقي ابن أخيه.",
+   "quote": "وكان أعز فتى في قريش، وأشد شكيمة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 292,
+     "url": "https://shamela.ws/book/23833/315"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.hamza"
+   ]
+  },
+  {
+   "id": "1.3",
+   "text": "خرج حمزة غاضبًا حتى وقف على أبي جهل في المسجد فضربه، وقال: أتشتمه وأنا على دينه أقول ما يقول؟",
+   "quote": "أتشتمه وأنا على دينه أقول ما يقول",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 292,
+     "url": "https://shamela.ws/book/23833/315"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.hamza",
+    "person.abu-jahl"
+   ]
+  },
+  {
+   "id": "1.4",
+   "text": "فلما أسلم حمزة عرفت قريش أن رسول الله ﷺ قد عزّ وامتنع، فكفّوا عن بعض ما كانوا ينالون منه.",
+   "quote": "فلما أسلم حمزة عرفت قريش أن رسول الله صلى الله عليه وسلم قد عز وامتنع",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 292,
+     "url": "https://shamela.ws/book/23833/315"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.hamza"
+   ]
+  }
+ ]
+}

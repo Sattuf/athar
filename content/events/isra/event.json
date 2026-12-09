@@ -1,0 +1,48 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "isra",
+  "sort_key": 110,
+  "title": "الإسراء والمعراج",
+  "summary": "أسري برسول الله ﷺ من المسجد الحرام إلى المسجد الأقصى وقد فشا الإسلام بمكة، فصلى بالأنبياء، ثم عُرج به إلى السماوات، وفُرضت الصلوات حتى صارت خمسًا في كل يوم وليلة، وصدّقه أبو بكر فسُمّي الصدّيق.",
+  "status": "draft",
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 396,
+    "url": "https://shamela.ws/book/23833/419"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "night",
+   "title": "الإسراء"
+  },
+  {
+   "id": "miraj",
+   "title": "المعراج والصلوات"
+  },
+  {
+   "id": "morning",
+   "title": "في الصباح"
+  }
+ ],
+ "people": [
+  "person.abubakr"
+ ],
+ "places": [
+  "place.makkah",
+  "place.kaaba",
+  "place.aqsa"
+ ]
+}

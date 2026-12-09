@@ -1,0 +1,47 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "umar",
+  "sort_key": 90,
+  "title": "إسلام حمزة وعمر",
+  "summary": "أسلم حمزة بن عبد المطلب غضبًا لرسول الله ﷺ حين آذاه أبو جهل، ثم أسلم عمر بن الخطاب بعد خروج المسلمين إلى الحبشة، فعزّ المسلمون بهما وصلّوا عند الكعبة.",
+  "status": "draft",
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 291,
+    "url": "https://shamela.ws/book/23833/314"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "hamza",
+   "title": "إسلام حمزة"
+  },
+  {
+   "id": "umar",
+   "title": "إسلام عمر"
+  }
+ ],
+ "people": [
+  "person.hamza",
+  "person.abu-jahl",
+  "person.umar",
+  "person.khabbab"
+ ],
+ "places": [
+  "place.makkah",
+  "place.kaaba",
+  "place.safa"
+ ]
+}

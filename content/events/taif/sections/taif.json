@@ -1,0 +1,125 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "خرج رسول الله ﷺ إلى الطائف وحده يلتمس النصرة من ثقيف، ورجاء أن يقبلوا ما جاءهم به.",
+   "quote": "فخرج رسول الله صلى الله عليه وسلم إلى الطائف، يلتمس النصرة من ثقيف",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 419,
+     "url": "https://shamela.ws/book/23833/442"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.taif"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "جلس إلى سادة ثقيف، ثلاثة إخوة، فدعاهم إلى الله، فردّوا عليه ردًّا قبيحًا.",
+   "quote": "فجلس إليهم رسول الله صلى الله عليه وسلم، فدعاهم إلى الله",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 419,
+     "url": "https://shamela.ws/book/23833/442"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.3",
+   "text": "أغروا به سفهاءهم يسبّونه ويصيحون به، حتى ألجؤوه إلى بستان فجلس في ظل كرمة عنب.",
+   "quote": "وأغروا به سفهاءهم وعبيدهم، يسبونه ويصيحون به",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 420,
+     "url": "https://shamela.ws/book/23833/443"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.4",
+   "text": "دعا رسول الله ﷺ: «اللهم إليك أشكو ضعف قوتي، وقلة حيلتي، وهواني على الناس، يا أرحم الراحمين».",
+   "quote": "اللهم إليك أشكو ضعف قوتي، وقلة حيلتي، وهواني على الناس",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 420,
+     "url": "https://shamela.ws/book/23833/443"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.5",
+   "text": "وقال: «إن لم يكن بك عليّ غضب فلا أبالي، ولكن عافيتك هي أوسع لي».",
+   "quote": "إن لم يكن بك علي غضب فلا أبالي، ولكن عافيتك هي أوسع لي",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 420,
+     "url": "https://shamela.ws/book/23833/443"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.6",
+   "text": "رقّ له صاحبا البستان فأرسلا إليه بقطف عنب مع غلام نصراني يقال له عداس، فقال ﷺ: «باسم الله» ثم أكل.",
+   "quote": "فدعوا غلاما لهما نصرانيا، يقال له عداس",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 421,
+     "url": "https://shamela.ws/book/23833/444"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.addas"
+   ]
+  },
+  {
+   "id": "2.7",
+   "text": "علم أن عداسًا من نينوى، فقال: «من قرية الرجل الصالح يونس بن متى»، فأقبل عداس عليه، وقال: لقد أخبرني بأمر لا يعلمه إلا نبي.",
+   "quote": "من قرية الرجل الصالح يونس بن متى",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 421,
+     "url": "https://shamela.ws/book/23833/444"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.addas"
+   ]
+  }
+ ]
+}

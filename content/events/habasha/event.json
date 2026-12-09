@@ -1,0 +1,46 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "habasha",
+  "sort_key": 80,
+  "title": "الهجرة إلى الحبشة",
+  "summary": "لما اشتد البلاء على أصحاب رسول الله ﷺ أشار عليهم بالخروج إلى الحبشة عند ملك لا يُظلم عنده أحد، فكانت أول هجرة في الإسلام، وأرسلت قريش في طلبهم فأبى النجاشي أن يسلمهم بعد أن سمع من جعفر.",
+  "status": "draft",
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 321,
+    "url": "https://shamela.ws/book/23833/344"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "exit",
+   "title": "الخروج"
+  },
+  {
+   "id": "najashi",
+   "title": "عند النجاشي"
+  }
+ ],
+ "people": [
+  "person.jafar",
+  "person.najashi",
+  "person.umm-salama",
+  "person.amr-ibn-alas"
+ ],
+ "places": [
+  "place.makkah",
+  "place.habasha"
+ ]
+}

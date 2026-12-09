@@ -1,0 +1,55 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "jahr",
+  "sort_key": 70,
+  "title": "الجهر بالدعوة وأذى قريش",
+  "summary": "بعد ثلاث سنين من المبعث أمر الله رسوله ﷺ أن يجهر بالدعوة، فعادته قريش ومشت إلى أبي طالب ليكفّه، فأبى رسول الله ﷺ أن يترك الأمر، وعذّبت قريش المستضعفين من المسلمين.",
+  "status": "draft",
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 262,
+    "url": "https://shamela.ws/book/23833/285"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "call",
+   "title": "الجهر بالدعوة"
+  },
+  {
+   "id": "abutalib",
+   "title": "قريش وأبو طالب"
+  },
+  {
+   "id": "harm",
+   "title": "أذى المستضعفين"
+  }
+ ],
+ "people": [
+  "person.abutalib",
+  "person.bilal",
+  "person.abubakr",
+  "person.ammar"
+ ],
+ "places": [
+  "place.makkah"
+ ],
+ "kids_rules": {
+  "exclude_items_for_kids": [
+   "3.1",
+   "3.2"
+  ]
+ }
+}

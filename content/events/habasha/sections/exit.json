@@ -1,0 +1,99 @@
+{
+ "items": [
+  {
+   "id": "1.1",
+   "text": "لما رأى رسول الله ﷺ ما يصيب أصحابه من البلاء قال لهم: «لو خرجتم إلى أرض الحبشة، فإن بها ملكًا لا يُظلم عنده أحد، وهي أرض صدق».",
+   "quote": "لو خرجتم إلى أرض الحبشة فإن بها ملكا لا يظلم عنده أحد، وهي أرض صدق",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 321,
+     "url": "https://shamela.ws/book/23833/344"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.habasha"
+   ]
+  },
+  {
+   "id": "1.2",
+   "text": "خرج المسلمون إلى الحبشة فرارًا إلى الله بدينهم، فكانت أول هجرة في الإسلام.",
+   "quote": "مخافة الفتنة، وفرارا إلى الله بدينهم، فكانت أول هجرة كانت في الإسلام",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 322,
+     "url": "https://shamela.ws/book/23833/345"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.habasha"
+   ]
+  },
+  {
+   "id": "1.3",
+   "text": "كان ممن خرج أولًا عثمان بن عفان رضي الله عنه ومعه امرأته رقية بنت رسول الله ﷺ.",
+   "quote": "عثمان بن عفان بن أبي العاص بن أمية، معه امرأته رقية بنت رسول الله صلى الله عليه وسلم",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 322,
+     "url": "https://shamela.ws/book/23833/345"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.4",
+   "text": "كان عشرة هم أول من خرج من المسلمين إلى أرض الحبشة.",
+   "quote": "فكان هؤلاء العشرة أول من خرج من المسلمين إلى أرض الحبشة",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 323,
+     "url": "https://shamela.ws/book/23833/346"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.habasha"
+   ]
+  },
+  {
+   "id": "1.5",
+   "text": "ثم خرج جعفر بن أبي طالب رضي الله عنه، وتتابع المسلمون حتى اجتمعوا بأرض الحبشة.",
+   "quote": "ثم خرج جعفر بن أبي طالب رضي الله عنه، وتتابع المسلمون حتى اجتمعوا بأرض الحبشة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 323,
+     "url": "https://shamela.ws/book/23833/346"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.jafar"
+   ],
+   "places": [
+    "place.habasha"
+   ]
+  }
+ ]
+}

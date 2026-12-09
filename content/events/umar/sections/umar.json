@@ -1,0 +1,207 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "قال عبد الله بن مسعود: ما كنا نقدر على أن نصلي عند الكعبة حتى أسلم عمر رضي الله عنه.",
+   "quote": "ما كنا نقدر على أن نصلي عند الكعبة، حتى أسلم عمر",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 342,
+     "url": "https://shamela.ws/book/23833/365"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.umar"
+   ],
+   "places": [
+    "place.kaaba"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "وقال: إن إسلام عمر كان فتحًا، وإن هجرته كانت نصرًا، وإن إمارته كانت رحمة.",
+   "quote": "إن إسلام عمر كان فتحا، وإن هجرته كانت نصرا، وإن إمارته كانت رحمة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 342,
+     "url": "https://shamela.ws/book/23833/365"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.umar"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "رأت أم عبد الله بنت أبي حثمة عمر وهي تتهيأ للخروج إلى الحبشة، فقال: صحبكم الله، ورأت له رقة لم تكن تراها.",
+   "quote": "صحبكم الله، ورأيت له رقة لم أكن أراها",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 343,
+     "url": "https://shamela.ws/book/23833/366"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.umar"
+   ]
+  },
+  {
+   "id": "2.4",
+   "text": "كانت أخته فاطمة وزوجها سعيد بن زيد قد أسلما مستخفيين، وكان خباب بن الأرت يأتيهما يُقرئهما القرآن.",
+   "quote": "وكان خباب بن الأرت يختلف إلى فاطمة بنت الخطاب يقرئها القرآن",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 343,
+     "url": "https://shamela.ws/book/23833/366"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.khabbab"
+   ]
+  },
+  {
+   "id": "2.5",
+   "text": "عرف عمر بإسلامهما فدخل عليهما وعندهما خباب معه صحيفة فيها سورة طه.",
+   "quote": "فرجع عمر عامدا إلى أخته وختنه، وعندهما خباب بن الأرت معه صحيفة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 344,
+     "url": "https://shamela.ws/book/23833/367"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.umar",
+    "person.khabbab"
+   ]
+  },
+  {
+   "id": "2.6",
+   "text": "ندم عمر على ما صنع، فأعطته أخته الصحيفة بعد أن اغتسل، فقرأ صدرًا منها فقال: ما أحسن هذا الكلام وأكرمه!",
+   "quote": "ما أحسن هذا الكلام وأكرمه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 345,
+     "url": "https://shamela.ws/book/23833/368"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.umar"
+   ]
+  },
+  {
+   "id": "2.7",
+   "text": "قال خباب: إني سمعت رسول الله ﷺ يقول: «اللهم أيّد الإسلام بأبي الحكم بن هشام أو بعمر بن الخطاب».",
+   "quote": "اللهم أيد الإسلام بأبي الحكم بن هشام، أو بعمر بن الخطاب",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 345,
+     "url": "https://shamela.ws/book/23833/368"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.umar",
+    "person.khabbab"
+   ]
+  },
+  {
+   "id": "2.8",
+   "text": "أتى عمر رسول الله ﷺ في بيت عند الصفا، فقال: جئتك لأومن بالله وبرسوله، فكبّر رسول الله ﷺ تكبيرة عرف بها أهل البيت أن عمر قد أسلم.",
+   "quote": "جئتك لأومن بالله وبرسوله، وبما جاء من عند الله",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 346,
+     "url": "https://shamela.ws/book/23833/369"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.umar"
+   ],
+   "places": [
+    "place.kaaba",
+    "place.safa"
+   ]
+  },
+  {
+   "id": "2.9",
+   "text": "عزّ أصحاب رسول الله ﷺ في أنفسهم حين أسلم عمر مع إسلام حمزة.",
+   "quote": "وقد عزوا في أنفسهم حين أسلم عمر مع إسلام حمزة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 346,
+     "url": "https://shamela.ws/book/23833/369"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.hamza",
+    "person.umar"
+   ]
+  },
+  {
+   "id": "2.10",
+   "text": "وفي رواية أخرى عند ابن إسحاق: أن عمر سمع رسول الله ﷺ يقرأ القرآن في صلاته عند الكعبة، فرقّ قلبه ودخله الإسلام.",
+   "quote": "فلما سمعت القرآن رق له قلبي، فبكيت ودخلني الإسلام",
+   "layer": "aqwal",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 347,
+     "url": "https://shamela.ws/book/23833/370"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.umar"
+   ],
+   "places": [
+    "place.kaaba"
+   ]
+  }
+ ]
+}

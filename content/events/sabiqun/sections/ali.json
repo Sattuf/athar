@@ -1,0 +1,115 @@
+{
+ "items": [
+  {
+   "id": "1.1",
+   "text": "كان أول ذكر آمن برسول الله ﷺ وصلّى معه علي بن أبي طالب رضي الله عنه، وهو يومئذ ابن عشر سنين.",
+   "quote": "علي بن أبي طالب بن عبد المطلب ابن هاشم، رضوان الله وسلامه عليه، وهو يومئذ ابن عشر سنين",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 245,
+     "url": "https://shamela.ws/book/23833/268"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.ali"
+   ]
+  },
+  {
+   "id": "1.2",
+   "text": "أصابت قريشًا أزمة شديدة، وكان أبو طالب كثير العيال، فقال رسول الله ﷺ لعمه العباس: نأخذ من بنيه رجلًا وتأخذ أنت رجلًا، فنخفف عنه.",
+   "quote": "آخذ من بنيه رجلا، وتأخذ أنت رجلا، فنكلهما عنه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 246,
+     "url": "https://shamela.ws/book/23833/269"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ]
+  },
+  {
+   "id": "1.3",
+   "text": "أخذ رسول الله ﷺ عليًّا فضمّه إليه، وأخذ العباس جعفرًا، فلم يزل علي معه حتى بُعث فاتبعه.",
+   "quote": "فأخذ رسول الله صلى الله عليه وسلم عليا، فضمه إليه، وأخذ العباس جعفرا فضمه إليه",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 246,
+     "url": "https://shamela.ws/book/23833/269"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.4",
+   "text": "رآهما أبو طالب يصليان في شعاب مكة فسأل عن هذا الدين، فقال ﷺ: «أي عم، هذا دين الله، ودين ملائكته، ودين رسله، ودين أبينا إبراهيم».",
+   "quote": "أي عم، هذا دين الله، ودين ملائكته، ودين رسله، ودين أبينا إبراهيم",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 247,
+     "url": "https://shamela.ws/book/23833/270"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ],
+   "places": [
+    "place.makkah"
+   ]
+  },
+  {
+   "id": "1.5",
+   "text": "قال أبو طالب: لا أستطيع أن أفارق دين آبائي، ولكن والله لا يُخلص إليك بشيء تكرهه ما بقيت.",
+   "quote": "ولكن والله لا يخلص إليك بشيء تكرهه ما بقيت",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 247,
+     "url": "https://shamela.ws/book/23833/270"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ]
+  },
+  {
+   "id": "1.6",
+   "text": "وقال لعلي: أما إنه لم يدعك إلا إلى خير فالزمه.",
+   "quote": "أما إنه لم يدعك إلا إلى خير فالزمه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 247,
+     "url": "https://shamela.ws/book/23833/270"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}
