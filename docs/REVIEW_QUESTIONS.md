@@ -1,6 +1,6 @@
 # Questions for the sharia reviewer — Hijra (REV-01)
 
-Answer in a PR that updates `content/events/hijra/hijra.json` (statuses, `kids_rules`, honorifics).
+Answer in a PR that updates `content/events/hijra/` (statuses in `sections/*.json`, `kids_rules` in `event.json`, honorifics in `content/people/`).
 
 | # | Question | Item(s) | Our proposal |
 | --- | --- | --- | --- |

@@ -4,9 +4,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 from build_pack import build, NotReleasable, verse_id
 from arabic_normalize import fts_match
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SRC = os.path.join(ROOT, 'content/events/hijra/hijra.json')
-with open(SRC, encoding='utf-8') as _f:
-    BASE = json.load(_f)
+import event_source
+SRC = os.path.join(ROOT, 'content/events/hijra')
+BASE = event_source.load(SRC)[0]
 
 
 def q(db, s): return {r[0] for r in db.execute('SELECT target_id FROM search WHERE search MATCH ?', (fts_match(s),))}

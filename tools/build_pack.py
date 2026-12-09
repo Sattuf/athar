@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Build a read-only SQLite content pack from content/events/<event>/<event>.json.
-Usage: build_pack.py <event_json> <out_dir> [--version 1.0.0] [--include-drafts]
+"""Build a read-only SQLite content pack from an event folder content/events/<event>/ (event.json + sections/).
+Usage: build_pack.py <event_dir> <out_dir> [--version 1.0.0] [--include-drafts]
 Release builds MUST NOT use --include-drafts: only status=approved ships (docs/CONTENT_PIPELINE.md, ADR-0008).
 A release build of an event whose own status is not approved writes NO pack (exit 0, prints 'skip')."""
 import json, sqlite3, sys, os, re, hashlib, argparse, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arabic_normalize import normalize
 import entities as ents
+import event_source
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA_VERSION = 1
 PACK_ID = re.compile(r'^[a-z0-9-]+$')
@@ -32,8 +33,8 @@ def _coords(obj):
 
 def build(src, out_dir, version, drafts, content_root=None):
     """content_root: folder holding people/ and places/ (default: the repo's content/)."""
-    with open(src, encoding='utf-8') as f:
-        d = json.load(f)
+    d, _, errs = event_source.load(src)
+    if errs: raise ValueError('; '.join(errs))
     shared, load_errs = ents.load(content_root or ents.CONTENT)
     if load_errs: raise ValueError('; '.join(load_errs))
     missing = [x for x in d['people'] + d['places'] if x not in shared]

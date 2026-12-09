@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Validate every content file. Run in CI on every PR touching content/.
 Exit code 1 on any error. Rules marked [CONTENT-POLICY] come from docs/PRODUCT.md and are non-negotiable."""
-import json, re, sys, glob, os
+import json, re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import source_text  # noqa: E402
 import entities as ents  # noqa: E402
+import event_source  # noqa: E402
 try:
     import jsonschema
 except ImportError:
@@ -67,14 +68,25 @@ def check_entity_refs(d, entities):
 
 
 def check(path):
-    errs = []
-    with open(path, encoding='utf-8') as f:
-        d = json.load(f)
+    return check_doc(path)[0]
+
+
+def check_doc(path):
+    """(errors, assembled document or None). path: an event folder (or a single assembled JSON file)."""
+    d, where, errs = event_source.load(path)
+    if errs or d is None:
+        return errs, None
     v = jsonschema.Draft202012Validator(SCHEMA)
     for e in v.iter_errors(d):
-        errs.append(f"schema: {'/'.join(map(str, e.path))}: {e.message}")
+        loc = list(e.path)
+        if len(loc) >= 2 and loc[0] == 'items' and isinstance(loc[1], int) and loc[1] < len(where):
+            it = d['items'][loc[1]]  # point at the file the author edits
+            pre = f"{where[loc[1]]}: item {it.get('id') if isinstance(it, dict) else loc[1]}"
+            errs.append(f"schema: {pre}: {'/'.join(map(str, loc[2:])) or '.'}: {e.message}")
+        else:
+            errs.append(f"schema: {'/'.join(map(str, loc))}: {e.message}")
     if errs:
-        return errs
+        return errs, None
     ids = [i['id'] for i in d['items']]
     dup = {x for x in ids if ids.count(x) > 1}
     if dup: errs.append(f"duplicate item ids: {sorted(dup)}")
@@ -99,12 +111,12 @@ def check(path):
     st = d.get('route', {}).get('stations', [])
     if st and [s['order'] for s in st] != list(range(1, len(st) + 1)):
         errs.append("route: station order must be 1..n without gaps")
-    return errs
+    return errs, d
 
 if __name__ == '__main__':
     args = sys.argv[1:]
     require = '--require-sources' in args
-    files = [a for a in args if not a.startswith('--')] or sorted(glob.glob(os.path.join(ROOT, 'content/events/*/*.json')))
+    files = [a for a in args if not a.startswith('--')] or event_source.event_dirs()
     cache = {}
 
     def pages_for(book):
@@ -119,10 +131,9 @@ if __name__ == '__main__':
     for x in entity_errs: print('   - ' + x)
     bad += bool(entity_errs)
     for f in files:
-        e = check(f)
+        e, doc = check_doc(f)
         if not e:
-            with open(f, encoding='utf-8') as fh:
-                qe, qw, n = check_quotes(json.load(fh), pages_for)
+            qe, qw, n = check_quotes(doc, pages_for)
             e += qe
             if n['unchecked'] and require:
                 e.append(f"{n['unchecked']} quotes unchecked: source not fetched (python tools/source_text.py fetch)")

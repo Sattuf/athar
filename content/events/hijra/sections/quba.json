@@ -1,0 +1,100 @@
+{
+ "items": [
+  {
+   "id": "5.1",
+   "text": "قدم قباء على بني عمرو بن عوف، يوم الاثنين 12 ربيع الأول.",
+   "quote": "لِاثْنَتَيْ عَشْرَةَ لَيْلَةٍ خَلَتْ مِنْ شَهْرِ رَبِيعٍ الْأَوَّلِ يَوْمَ الِاثْنَيْنِ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 492,
+     "url": "https://shamela.ws/book/23833/515"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "5.2",
+   "text": "كان الأنصار يخرجون بعد الصبح إلى ظاهر حرّتهم ينتظرونه حتى يغلبهم الحر.",
+   "quote": "حَتَّى تَغْلِبَنَا الشَّمْسُ عَلَى الظِّلَالِ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 492,
+     "url": "https://shamela.ws/book/23833/515"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "5.3",
+   "text": "وجدوه في ظل نخلة، فلما زال الظل أظلّه أبو بكر بردائه.",
+   "quote": "وَهُوَ فِي ظِلِّ نَخْلَةٍ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 492,
+     "url": "https://shamela.ws/book/23833/515"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "5.4",
+   "text": "نزل على كلثوم بن هدم، ويقال على سعد بن خيثمة.",
+   "quote": "فَاللَّهُ أَعْلَمُ أَيُّ ذَلِكَ كَانَ",
+   "layer": "aqwal",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 493,
+     "url": "https://shamela.ws/book/23833/516"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "5.5",
+   "text": "لحق به علي بعد ثلاث ليال أدّى فيها الودائع بمكة.",
+   "quote": "حَتَّى إذَا فَرَغَ مِنْهَا، لَحِقَ بِرَسُولِ اللَّهِ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 493,
+     "url": "https://shamela.ws/book/23833/516"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "5.6",
+   "text": "أقام بقباء من الاثنين إلى الخميس وأسس مسجده، وبنو عمرو بن عوف يقولون أكثر.",
+   "quote": "وَأَسَّسَ مَسْجِدَهُ",
+   "layer": "aqwal",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 494,
+     "url": "https://shamela.ws/book/23833/517"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

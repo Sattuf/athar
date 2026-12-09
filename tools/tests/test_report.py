@@ -7,7 +7,7 @@ from arabic_normalize import normalize
 from test_quotes import SAMPLE
 
 RAW = source_text.parse_openiti_raw(SAMPLE)
-EVENT = os.path.join(rr.ROOT, 'content', 'events', 'hijra', 'hijra.json')
+EVENT = os.path.join(rr.ROOT, 'content', 'events', 'hijra')
 
 
 def marked(html):

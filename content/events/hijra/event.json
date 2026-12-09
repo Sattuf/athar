@@ -1,0 +1,468 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "hijra",
+  "title": "الهجرة إلى المدينة",
+  "date": {
+   "hijri": "12 ربيع الأول 1 هـ",
+   "gregorian": "622 م",
+   "refers_to": "الوصول إلى قباء"
+  },
+  "summary": "أذن الله لنبيه ﷺ بالهجرة، فخرج مع أبي بكر رضي الله عنه إلى غار ثور ثلاث ليال، ثم سلكا طريق الساحل حتى بلغا قباء يوم الاثنين 12 ربيع الأول.",
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 492,
+    "url": "https://shamela.ws/book/23833/515"
+   }
+  ],
+  "status": "draft"
+ },
+ "sections": [
+  {
+   "id": "exit",
+   "title": "الإذن والخروج"
+  },
+  {
+   "id": "cave",
+   "title": "غار ثور"
+  },
+  {
+   "id": "road",
+   "title": "الطريق"
+  },
+  {
+   "id": "suraqa",
+   "title": "خبر سراقة"
+  },
+  {
+   "id": "quba",
+   "title": "قباء"
+  },
+  {
+   "id": "madinah",
+   "title": "المدينة"
+  }
+ ],
+ "route": {
+  "per": "ibn-ishaq",
+  "refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 491,
+    "url": "https://shamela.ws/book/23833/514"
+   },
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 492,
+    "url": "https://shamela.ws/book/23833/515"
+   }
+  ],
+  "stations": [
+   {
+    "order": 1,
+    "names": [
+     "أسفل مكة"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 2,
+    "names": [
+     "الساحل (أسفل عسفان)"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 3,
+    "names": [
+     "أسفل أمج"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 4,
+    "names": [
+     "بعد قديد"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 5,
+    "names": [
+     "الخرار"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 6,
+    "names": [
+     "ثنية المرة"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 7,
+    "names": [
+     "لقف",
+     "لفت"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 8,
+    "names": [
+     "مدلجة لقف"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 9,
+    "names": [
+     "مدلجة محاج",
+     "مجاج"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 10,
+    "names": [
+     "مرجح محاج"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 11,
+    "names": [
+     "مرجح ذي الغضوين",
+     "العضوين"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 12,
+    "names": [
+     "بطن ذي كشر"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 13,
+    "names": [
+     "الجداجد"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 14,
+    "names": [
+     "الأجرد"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 15,
+    "names": [
+     "ذو سلم من بطن أعداء مدلجة تعهن"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 16,
+    "names": [
+     "العبابيد",
+     "العبابيب",
+     "العثيانة"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 17,
+    "names": [
+     "الفاجة",
+     "القاحة"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 18,
+    "names": [
+     "العرج"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 19,
+    "names": [
+     "ثنية العائر",
+     "الغائر عن يمين ركوبة"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 20,
+    "names": [
+     "بطن رئم"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   },
+   {
+    "order": 21,
+    "names": [
+     "قباء"
+    ],
+    "coords": null,
+    "coords_status": "to_research"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "scene.1",
+   "title": "ليلة الخروج",
+   "draw": "باب صغير في ظهر بيت بمكة، ليل ونجوم",
+   "text": {
+    "young": "خرجا في الليل.",
+    "kids": "خرج النبي ﷺ وأبو بكر من باب صغير في الليل.",
+    "teen": "أذن الله لنبيه ﷺ بالهجرة، فنام علي رضي الله عنه في فراشه، وخرج مع أبي بكر من خوخة في ظهر بيته."
+   },
+   "events": [
+    "1.3",
+    "1.7",
+    "2.1"
+   ]
+  },
+  {
+   "id": "scene.2",
+   "title": "غار ثور",
+   "draw": "فم الغار في جبل، ليل",
+   "text": {
+    "young": "اختبآ في الغار.",
+    "kids": "بقي النبي ﷺ وصاحبه في الغار ثلاث ليالٍ.",
+    "teen": "أقاما في غار بجبل ثور أسفل مكة ثلاث ليال، وجعلت قريش مئة ناقة لمن يردّه."
+   },
+   "events": [
+    "2.1",
+    "2.3"
+   ]
+  },
+  {
+   "id": "scene.3",
+   "title": "أهل الوفاء",
+   "draw": "غنم عند سفح الجبل، أثر تمحوه الغنم، سفرة معلقة",
+   "text": {
+    "young": "جاء الطعام مساءً.",
+    "kids": "كانت أسماء رضي الله عنها تحمل الطعام، والغنم تمحو الأثر.",
+    "teen": "عبد الله بن أبي بكر ينقل الأخبار، وعامر بن فهيرة يرعى الغنم فيمحو بها الأثر، وأسماء تحمل الطعام وتشق نطاقها لتعلّق السفرة."
+   },
+   "events": [
+    "2.4",
+    "2.5",
+    "2.6"
+   ]
+  },
+  {
+   "id": "scene.4",
+   "title": "طريق الساحل",
+   "draw": "ساحل عند الفجر، آثار أخفاف إبل نحو الشمال",
+   "text": {
+    "young": "ساروا قرب البحر.",
+    "kids": "دلّهم دليل على طريق قريب من البحر.",
+    "teen": "سلك بهم الدليل عبد الله بن أرقط أسفل مكة ثم الساحل حتى قباء، وكانوا أربعة."
+   },
+   "events": [
+    "3.2",
+    "3.3"
+   ]
+  },
+  {
+   "id": "scene.5",
+   "title": "سراقة",
+   "draw": "حوافر غائصة في الرمل، غبار يعلو",
+   "text": {
+    "young": "الله حفظهما.",
+    "kids": "لحقهم فارس، فغاصت قوائم فرسه في الرمل.",
+    "teen": "طلبهم سراقة بن مالك، فعثر فرسه ثلاث مرات، فطلب الأمان، وأسلم بعد سنوات."
+   },
+   "events": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.5"
+   ]
+  },
+  {
+   "id": "scene.6",
+   "title": "قباء",
+   "draw": "نخلة وظلها في الضحى، حرّة سوداء",
+   "text": {
+    "young": "وصلا قباء!",
+    "kids": "انتظره أهل المدينة أيامًا، ثم وصل قباء في الضحى.",
+    "teen": "بلغ قباء يوم الاثنين 12 ربيع الأول، فجلس في ظل نخلة، وأسس هناك أول مسجد."
+   },
+   "events": [
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.6"
+   ]
+  },
+  {
+   "id": "scene.7",
+   "title": "المدينة",
+   "draw": "المربد ثم عريش المسجد من جذوع النخل — لا تُرسم الناقة",
+   "text": {
+    "young": "بنوا المسجد.",
+    "kids": "في المدينة بنى المسلمون المسجد معًا.",
+    "teen": "ترك النبي ﷺ الناقة تمضي حتى بركت في مربد ليتيمين، فصار مسجدًا عمل في بنائه هو والمهاجرون والأنصار."
+   },
+   "events": [
+    "5.8",
+    "5.9",
+    "5.10"
+   ]
+  }
+ ],
+ "poems": [
+  {
+   "id": "poem.umm-maabad",
+   "title": "الأبيات التي سُمعت بمكة",
+   "layer": [
+    "ishaq",
+    "poetry"
+   ],
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 487,
+     "url": "https://shamela.ws/book/23833/510"
+    },
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 488,
+     "url": "https://shamela.ws/book/23833/511"
+    }
+   ],
+   "verses": [
+    {
+     "sadr": "جَزَى اللَّهُ رَبُّ النَّاسِ خَيْرَ جَزَائِهِ",
+     "ajuz": "رَفِيقَيْنِ حَلَّا خَيْمَتَيْ أُمِّ مَعْبَدِ",
+     "aqwal": true
+    },
+    {
+     "sadr": "هُمَا نَزَلَا بِالْبَرِّ ثُمَّ تَرَوَّحَا",
+     "ajuz": "فَأَفْلَحَ مَنْ أَمْسَى رَفِيقَ مُحَمَّدٍ",
+     "aqwal": true
+    },
+    {
+     "sadr": "لِيَهْنِ بَنِي كَعْبٍ مَكَانُ فَتَاتِهِمْ",
+     "ajuz": "وَمَقْعَدُهَا لِلْمُؤْمِنَيْنِ بِمَرْصَدِ",
+     "aqwal": false
+    }
+   ],
+   "sharh": null,
+   "audience": "adult",
+   "status": "draft"
+  },
+  {
+   "id": "poem.masjid-rajaz",
+   "title": "رجز بناء المسجد",
+   "layer": [
+    "ishaq",
+    "poetry"
+   ],
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 496,
+     "url": "https://shamela.ws/book/23833/519"
+    }
+   ],
+   "verses": [
+    {
+     "sadr": "لَئِنْ قَعَدْنَا وَالنَّبِيُّ يَعْمَلُ",
+     "ajuz": "لَذَاكَ مِنَّا الْعَمَلُ الْمُضَلِّلُ"
+    },
+    {
+     "sadr": "لَا عَيْشَ إلَّا عَيْشَ الْآخِرَهْ",
+     "ajuz": "اللَّهمّ ارْحَمْ الْأَنْصَارَ وَالْمُهَاجِرَهْ"
+    }
+   ],
+   "note": "قال ابن هشام في الثاني: هذا كلام وليس برجز.",
+   "status": "draft"
+  }
+ ],
+ "people": [
+  "person.abubakr",
+  "person.ali",
+  "person.asma",
+  "person.aisha",
+  "person.abdullah-ibn-abubakr",
+  "person.amir-ibn-fuhayra",
+  "person.ibn-uraiqit",
+  "person.suraqa",
+  "person.aws-ibn-hujr",
+  "person.kulthum-ibn-hidm",
+  "person.abu-ayyub",
+  "person.abu-jahl"
+ ],
+ "places": [
+  "place.makkah",
+  "place.dar-alnadwa",
+  "place.abubakr-house",
+  "place.thawr-cave",
+  "place.umm-maabad",
+  "place.alarj",
+  "place.quba",
+  "place.ranuna",
+  "place.mirbad"
+ ],
+ "kids_rules": {
+  "exclude_items_for_kids": [
+   "1.4",
+   "2.8",
+   "3.4",
+   "4.1"
+  ],
+  "note": "pending reviewer answers 1–4 in the content doc"
+ }
+}

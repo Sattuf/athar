@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-  A[Author: research in the source<br/>edit content/events/x/x.json] --> B[Pull request]
+  A[Author: research in the source<br/>edit content/events/x/sections/*.json] --> B[Pull request]
   B --> C{CI: validate_content.py<br/>+ pytest tools/tests}
   C -- fail --> A
   C -- pass --> D[CI attaches a dev pack<br/>+ review report]
@@ -59,8 +59,17 @@ licence is confirmed (LEG-01).
 | `status: approved`, `reviewed_by` | ✗ | ✓ |
 | `kids_rules` | proposes | decides |
 
+## Where things live (ADR-0010)
+```
+content/events/<id>/event.json            event, source, sections (order), route, scenes, poems, people, places, kids_rules
+content/events/<id>/sections/<sid>.json   {"items": [...]} — the narrations of one section, in order, no "section" field
+content/people/<slug>.json, content/places/<slug>.json   shared entities (ADR-0009)
+```
+To see the whole event as one document: `python tools/event_source.py content/events/hijra`.
+
 ## Adding a new event (no code change)
-1. Copy `content/events/hijra/` to `content/events/<id>/`; keep the schema.
+1. Copy `content/events/hijra/` to `content/events/<id>/`; keep the schema. A new section = a line in `event.json`'s
+   `sections` + a file `sections/<sid>.json`.
 2. Research in the source (Shamela edition 23833 for Ibn Hishām); every item: our wording + verbatim quote + vol/page + layer.
 3. People and places: reuse the existing `content/people/*.json` / `content/places/*.json` by id, or add one file per new entity (ADR-0009); list each item's `people` / `places`.
 4. Write the three kids levels for each scene; propose `kids_rules`.

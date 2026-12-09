@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Review report for the sharia reviewer: each narration next to its source page, the quote highlighted on it.
 
-    python tools/review_report.py [content/events/<id>/<id>.json ...] [--out build/review] [--base origin/main]
+    python tools/review_report.py [content/events/<id> ...] [--out build/review] [--base origin/main]
 
 Writes <out>/<event-id>.html (open in any browser, works offline) and <out>/summary.md (CI puts it on the PR's
 check page). --base marks what this change added or edited, so the reviewer starts there.
 The page excerpt is a window around the quote, not the whole page; the full page is one click away on Shamela."""
-import glob, html, json, os, subprocess, sys
+import html, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import source_text  # noqa: E402
 import entities as ents  # noqa: E402
+import event_source  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTEXT = 300  # printed characters shown before and after the quote
@@ -71,15 +72,35 @@ def _render(raw, keys, marks):
 
 # ---------- what changed ----------
 
-def at_base(base, rel):
-    """JSON of a file at the base revision, or None (new file / no git / no base)."""
+def git_text(base, rel):
+    """Text of a file at the base revision, or None (new file / no git / no base)."""
     if not base:
         return None
     try:
         out = subprocess.run(['git', 'show', f'{base}:{rel}'], cwd=ROOT, capture_output=True, check=True)
-        return json.loads(out.stdout.decode('utf-8'))
-    except (subprocess.CalledProcessError, OSError, ValueError):
+        return out.stdout.decode('utf-8')
+    except (subprocess.CalledProcessError, OSError, UnicodeDecodeError):
         return None
+
+
+def at_base(base, rel):
+    """JSON of a file at the base revision, or None."""
+    text = git_text(base, rel)
+    try:
+        return None if text is None else json.loads(text)
+    except ValueError:
+        return None
+
+
+def event_at_base(base, folder):
+    """The assembled event at the base revision: an event folder, or the single <id>/<id>.json written before
+    the split. None when the event is new (or there is no base)."""
+    if not base:
+        return None
+    doc, _, errs = event_source.assemble(lambda rel: git_text(base, f'{folder}/{rel}'))
+    if doc is not None and not errs:
+        return doc
+    return at_base(base, f'{folder}/{folder.rsplit("/", 1)[-1]}.json')
 
 
 def changes(now, before):
@@ -158,10 +179,11 @@ def status_html(x):
 
 
 def render_event(path, raw_for, entities, base=None, changed_entities=()):
-    with open(path, encoding='utf-8') as f:
-        d = json.load(f)
+    d, _, errs = event_source.load(path)
+    if errs:
+        raise SystemExit(f'{path}: ' + '; '.join(errs))
     rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
-    ch = changes(d, at_base(base, rel))
+    ch = changes(d, event_at_base(base, rel if os.path.isdir(path) else os.path.dirname(rel)))
     counts = dict.fromkeys(VERDICTS, 0)
     secs = {s['id']: s['title'] for s in d['sections']}
     body, problems = [], []
@@ -293,7 +315,7 @@ def main(argv):
             base = next(it)
         else:
             files.append(a)
-    files = files or sorted(glob.glob(os.path.join(ROOT, 'content/events/*/*.json')))
+    files = files or event_source.event_dirs()
     cache = {}
 
     def raw_for(book):

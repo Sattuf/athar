@@ -28,7 +28,7 @@ jobs:
         with: { name: review-report, path: build/review, retention-days: 14 }
       - name: Build dev packs (preview for reviewers)
         run: |
-          for f in content/events/*/*.json; do python tools/build_pack.py "$f" build/packs --include-drafts; done
+          for f in content/events/*/; do python tools/build_pack.py "$f" build/packs --include-drafts; done
       - uses: actions/upload-artifact@v4
         with: { name: dev-packs, path: build/packs }
   flutter:

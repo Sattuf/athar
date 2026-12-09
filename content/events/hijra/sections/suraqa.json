@@ -1,0 +1,84 @@
+{
+ "items": [
+  {
+   "id": "4.1",
+   "text": "أخبر رجلٌ سراقة أنه رأى ركبًا ثلاثة، فصرفه عنهم ثم خرج في أثرهم وحده.",
+   "quote": "لَقَدْ رَأَيْتُ رَكْبَهُ ثَلَاثَةً مَرُّوا عَلَيَّ آنِفًا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 489,
+     "url": "https://shamela.ws/book/23833/512"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "4.2",
+   "text": "عثر به فرسه مرتين، ثم في الثالثة غاصت يداه في الأرض وتبعهما دخان كالإعصار.",
+   "quote": "فَذَهَبَتْ يَدَاهُ فِي الْأَرْضِ… وَتَبِعَهُمَا دُخَانٌ كَالْإِعْصَارِ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 489,
+     "url": "https://shamela.ws/book/23833/512"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "4.3",
+   "text": "ناداهم بالأمان، فأمر النبي ﷺ أبا بكر أن يكتب له كتابًا.",
+   "quote": "اُكْتُبْ لَهُ يَا أَبَا بَكْرٍ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 490,
+     "url": "https://shamela.ws/book/23833/513"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "4.4",
+   "text": "كُتب الكتاب في عظم أو رقعة أو خزفة — الراوي لم يجزم.",
+   "quote": "فِي عَظْمٍ، أَوْ فِي رُقْعَةٍ، أَوْ فِي خَزَفَةٍ",
+   "layer": "aqwal",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 490,
+     "url": "https://shamela.ws/book/23833/513"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "4.5",
+   "text": "لقيه بالجعرانة بعد حنين والطائف فأسلم، فقال له ﷺ: «يوم وفاء وبر».",
+   "quote": "يَوْمُ وَفَاءٍ وَبِرٍّ، ادْنُهْ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 490,
+     "url": "https://shamela.ws/book/23833/513"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

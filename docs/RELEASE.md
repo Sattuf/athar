@@ -5,7 +5,7 @@ Nothing ships to a store until the sharia reviewer has approved the Hijra event 
 
 ## Before a release build
 
-- [ ] `content/events/hijra/hijra.json`: event + every shipped item `status: approved`, `reviewed_by` set (CODEOWNERS review).
+- [ ] `content/events/hijra/` (`event.json` + `sections/*.json`): event + every shipped item `status: approved`, `reviewed_by` set (CODEOWNERS review).
 - [ ] `python3 tools/validate_content.py` and `python3 -m pytest tools/tests` green.
 - [ ] Pack built **without** `--include-drafts`; `manifest.include_drafts == false`; version bumped (no downgrade, ADR-0008).
 - [ ] `content-release.yml` ran from a tag that is an ancestor of `origin/main`.

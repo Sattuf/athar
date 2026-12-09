@@ -6,7 +6,7 @@
 - AGENTS.md
 - docs/PRODUCT.md §2
 - docs/CONTENT_PIPELINE.md
-- content/events/hijra/hijra.json (the model to copy)
+- content/events/hijra/ (the model to copy: `event.json` + `sections/*.json`, ADR-0010)
 
 ## How you work
 - Quote verbatim; cite vol/page of the Saqqa edition (Shamela 23833)

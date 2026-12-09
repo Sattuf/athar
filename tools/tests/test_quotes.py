@@ -74,8 +74,8 @@ def test_real_source_when_fetched():
         return
     assert len(pages) == 1385
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    with open(os.path.join(root, 'content/events/hijra/hijra.json'), encoding='utf-8') as f:
-        d = json.load(f)
+    import event_source
+    d = event_source.load(os.path.join(root, 'content/events/hijra'))[0]
     e, _, n = check_quotes(d, lambda book: pages)
     assert e == [] and n['missing'] == 0
     bad = copy.deepcopy(d)
