@@ -1,0 +1,10 @@
+{
+ "id": "place.kaaba",
+ "name": "الكعبة",
+ "coords": null,
+ "coords_status": "to_research",
+ "status": "draft",
+ "aka": [
+  "البيت"
+ ]
+}

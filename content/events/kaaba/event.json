@@ -1,0 +1,43 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "kaaba",
+  "sort_key": 40,
+  "title": "بناء الكعبة ووضع الحجر",
+  "summary": "لما بلغ رسول الله ﷺ خمسًا وثلاثين سنة اجتمعت قريش لبناء الكعبة، فلما بلغ البنيان موضع الحجر الأسود اختصمت القبائل فيمن يضعه، فحكّموا أول داخل فكان رسول الله ﷺ، فوضعه في ثوب رفعته القبائل جميعًا، ثم وضعه بيده.",
+  "status": "draft",
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 192,
+    "url": "https://shamela.ws/book/23833/215"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "rebuild",
+   "title": "الهدم والبناء"
+  },
+  {
+   "id": "stone",
+   "title": "وضع الحجر"
+  }
+ ],
+ "people": [
+  "person.walid-ibn-mughira"
+ ],
+ "places": [
+  "place.makkah",
+  "place.kaaba"
+ ]
+}

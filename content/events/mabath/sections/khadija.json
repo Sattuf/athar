@@ -1,0 +1,121 @@
+{
+ "items": [
+  {
+   "id": "3.1",
+   "text": "رجع إلى خديجة رضي الله عنها فحدّثها بما رأى، فقالت: أبشر يا ابن عم واثبت، إني لأرجو أن تكون نبيّ هذه الأمة.",
+   "quote": "أبشر يا بن عم واثبت، فو الذي نفس خديجة بيده إني لأرجو أن تكون نبي هذه الأمة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 238,
+     "url": "https://shamela.ws/book/23833/261"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.khadija"
+   ]
+  },
+  {
+   "id": "3.2",
+   "text": "انطلقت إلى ابن عمها ورقة بن نوفل، وكان قد قرأ الكتب، فقال: لقد جاءه الناموس الأكبر الذي كان يأتي موسى، وإنه لنبيّ هذه الأمة.",
+   "quote": "لقد جاءه الناموس الأكبر الذي كان يأتي موسى، وإنه لنبي هذه الأمة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 238,
+     "url": "https://shamela.ws/book/23833/261"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.waraqa"
+   ]
+  },
+  {
+   "id": "3.3",
+   "text": "لقيه ورقة وهو يطوف بالكعبة فقال: إنك لنبيّ هذه الأمة، ولتُكذَّبنّه ولتُؤذَينّه ولتُخرجنّه ولتُقاتلنّه، ولئن أدركت ذلك اليوم لأنصرنّ الله.",
+   "quote": "ولتكذبنه ولتؤذينه ولتخرجنه ولتقاتلنه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 238,
+     "url": "https://shamela.ws/book/23833/261"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.waraqa"
+   ],
+   "places": [
+    "place.kaaba"
+   ]
+  },
+  {
+   "id": "3.4",
+   "text": "امتحنت خديجة الأمر حتى قالت: يا ابن عم، اثبت وأبشر، فوالله إنه لملك وما هذا بشيطان.",
+   "quote": "يا بن عم، اثبت وأبشر، فو الله إنه لملك وما هذا بشيطان",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 239,
+     "url": "https://shamela.ws/book/23833/262"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.khadija"
+   ]
+  },
+  {
+   "id": "3.5",
+   "text": "آمنت به خديجة وصدّقت بما جاءه من الله وآزرته على أمره، وكانت أول من آمن بالله ورسوله.",
+   "quote": "وآمنت به خديجة بنت خويلد، وصدقت بما جاءه من الله، ووازرته على أمره، وكانت أول من آمن بالله وبرسوله",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 240,
+     "url": "https://shamela.ws/book/23833/263"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.khadija"
+   ]
+  },
+  {
+   "id": "3.6",
+   "text": "قال رسول الله ﷺ: «أُمرت أن أبشّر خديجة ببيت من قصب، لا صخب فيه ولا نصب».",
+   "quote": "أمرت أن أبشر خديجة ببيت من قصب، لا صخب فيه ولا نصب",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 241,
+     "url": "https://shamela.ws/book/23833/264"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.khadija"
+   ]
+  }
+ ]
+}

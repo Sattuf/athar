@@ -1,0 +1,188 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "خرج أبو طالب في ركب تاجرًا إلى الشام، فتعلّق به رسول الله ﷺ فرقّ له وأخذه معه.",
+   "quote": "ثم إن أبا طالب خرج في ركب تاجرا إلى الشام",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 180,
+     "url": "https://shamela.ws/book/23833/203"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "قال أبو طالب: والله لأخرجنّ به معي، ولا يفارقني ولا أفارقه أبدًا.",
+   "quote": "والله لأخرجن به معي، ولا يفارقني، ولا أفارقه أبدا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 180,
+     "url": "https://shamela.ws/book/23833/203"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "نزل الركب بصرى من أرض الشام، وفيها راهب يقال له بحيرى في صومعة له، عنده علم أهل الكتاب.",
+   "quote": "فلما نزل الركب بصرى من أرض الشام، وبهما راهب يقال له بحيرى في صومعة له",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 180,
+     "url": "https://shamela.ws/book/23833/203"
+    },
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 181,
+     "url": "https://shamela.ws/book/23833/204"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.bahira"
+   ],
+   "places": [
+    "place.busra"
+   ]
+  },
+  {
+   "id": "2.4",
+   "text": "صنع لهم بحيرى طعامًا كثيرًا ودعاهم جميعًا، ولم يكن يفعل ذلك من قبل.",
+   "quote": "صنع لهم طعاما كثيرا، وذلك فيما يزعمون عن شيء رآه وهو في صومعته",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 181,
+     "url": "https://shamela.ws/book/23833/204"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.bahira"
+   ]
+  },
+  {
+   "id": "2.5",
+   "text": "سأله بحيرى عن أشياء من حاله، فوافق ما أخبره به ما عنده من صفته.",
+   "quote": "فجعل يسأله عن أشياء من حاله في نومه وهيئته وأموره",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 182,
+     "url": "https://shamela.ws/book/23833/205"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.bahira"
+   ]
+  },
+  {
+   "id": "2.6",
+   "text": "سأله بحيرى باللات والعزى، فقال ﷺ: «لا تسألني باللات والعزى، فوالله ما أبغضت شيئًا قطّ بغضهما».",
+   "quote": "لا تسألني باللات والعزى، فو الله ما أبغضت شيئا قط بغضهما",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 182,
+     "url": "https://shamela.ws/book/23833/205"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.bahira"
+   ]
+  },
+  {
+   "id": "2.7",
+   "text": "نظر بحيرى إلى ظهره فرأى خاتم النبوة بين كتفيه في موضعه من الصفة التي عنده.",
+   "quote": "ثم نظر إلى ظهره، فرأى خاتم النبوة بين كتفيه على موضعه من صفته التي عنده",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 182,
+     "url": "https://shamela.ws/book/23833/205"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.bahira"
+   ]
+  },
+  {
+   "id": "2.8",
+   "text": "قال بحيرى لأبي طالب: ارجع بابن أخيك إلى بلده واحذر عليه، فإنه كائن له شأن عظيم.",
+   "quote": "فارجع بابن أخيك إلى بلده، واحذر عليه يهود",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 182,
+     "url": "https://shamela.ws/book/23833/205"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.bahira"
+   ]
+  },
+  {
+   "id": "2.9",
+   "text": "رجع به أبو طالب سريعًا إلى مكة حين فرغ من تجارته.",
+   "quote": "فخرج به عمه أبو طالب سريعا حتى أقدمه مكة حين فرغ من تجارته بالشام",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 183,
+     "url": "https://shamela.ws/book/23833/206"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ],
+   "places": [
+    "place.makkah"
+   ]
+  }
+ ]
+}

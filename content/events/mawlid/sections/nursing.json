@@ -1,0 +1,233 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "التُمست له مرضعة، فاسترضع في بني سعد بن بكر عند حليمة بنت أبي ذؤيب.",
+   "quote": "فاسترضع له امرأة من بني سعد بن بكر، يقال لها: حليمة ابنة أبي ذؤيب",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 160,
+     "url": "https://shamela.ws/book/23833/183"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.halima"
+   ],
+   "places": [
+    "place.bani-saad"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "خرجت حليمة مع نسوة من قومها يلتمسن الرضعاء، في سنة جدب لم تُبقِ لهم شيئًا.",
+   "quote": "وذلك في سنة شهباء، لم تبق لنا شيئا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 162,
+     "url": "https://shamela.ws/book/23833/185"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.halima"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "عُرض رسول الله ﷺ على المرضعات فكنّ يتركنه لأنه يتيم، ولم تجد حليمة رضيعًا غيره فأخذته.",
+   "quote": "فما منا امرأة إلا وقد عرض عليها رسول الله صلى الله عليه وسلم فتأباه، إذا قيل لها إنه يتيم",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 162,
+     "url": "https://shamela.ws/book/23833/185"
+    },
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 163,
+     "url": "https://shamela.ws/book/23833/186"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.halima"
+   ]
+  },
+  {
+   "id": "2.4",
+   "text": "لما أخذته حليمة درّ لبنها، فشرب حتى روي وشرب أخوه، وباتوا بخير ليلة بعد جوع.",
+   "quote": "فلما وضعته في حجري أقبل عليه ثدياي بما شاء من لبن، فشرب حتى روي، وشرب معه أخوه حتى روي",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 163,
+     "url": "https://shamela.ws/book/23833/186"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.halima"
+   ]
+  },
+  {
+   "id": "2.5",
+   "text": "قال لها زوجها في الصباح: لقد أخذتِ نسمة مباركة.",
+   "quote": "تعلمي والله يا حليمة، لقد أخذت نسمة مباركة",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 163,
+     "url": "https://shamela.ws/book/23833/186"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.halima"
+   ]
+  },
+  {
+   "id": "2.6",
+   "text": "رجعوا إلى بلادهم وهي أجدب أرض، فكانت غنم حليمة تعود شباعًا ممتلئة باللبن، وغنم غيرهم جائعة.",
+   "quote": "وتروح غنمي شباعا لبنا",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 164,
+     "url": "https://shamela.ws/book/23833/187"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.halima"
+   ]
+  },
+  {
+   "id": "2.7",
+   "text": "ظلوا يرون الخير والزيادة حتى مضت سنتان وفُطم.",
+   "quote": "فلم نزل نتعرف من الله الزيادة والخير حتى مضت سنتاه وفصلته",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 164,
+     "url": "https://shamela.ws/book/23833/187"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.8",
+   "text": "رجعت به إلى أمه، ثم طلبت أن يبقى عندها حتى يشتدّ، خوفًا عليه من وباء مكة، فردّته معها.",
+   "quote": "لو تركت بني عندي حتى يغلظ، فإني أخشى عليه وبأ مكة",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 164,
+     "url": "https://shamela.ws/book/23833/187"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.makkah"
+   ]
+  },
+  {
+   "id": "2.9",
+   "text": "بعد أشهر جاء أخوه من الرضاعة يقول: إن رجلين عليهما ثياب بيض أضجعاه وشقّا بطنه.",
+   "quote": "ذاك أخي القرشي قد أخذه رجلان عليهما ثياب بيض، فأضجعاه، فشقا بطنه",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 164,
+     "url": "https://shamela.ws/book/23833/187"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.10",
+   "text": "ردّته حليمة إلى أمه وقالت: قضيت الذي عليّ، وخفت عليه الأحداث.",
+   "quote": "قد بلغ الله بابني وقضيت الذي علي، وتخوفت الأحداث، عليه، فأديته إليك كما تحبين",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 165,
+     "url": "https://shamela.ws/book/23833/188"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.halima"
+   ]
+  },
+  {
+   "id": "2.11",
+   "text": "كان رسول الله ﷺ يقول: «ما من نبي إلا وقد رعى الغنم»، قيل: وأنت؟ قال: «وأنا».",
+   "quote": "ما من نبي إلا وقد رعى الغنم، قيل: وأنت يا رسول الله؟ قال: وأنا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 167,
+     "url": "https://shamela.ws/book/23833/190"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.12",
+   "text": "وكان ﷺ يقول لأصحابه: «أنا أعربكم، أنا قرشي، واسترضعت في بني سعد بن بكر».",
+   "quote": "أنا أعربكم، أنا قرشي، واسترضعت في بني سعد بن بكر",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 167,
+     "url": "https://shamela.ws/book/23833/190"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.bani-saad"
+   ]
+  }
+ ]
+}

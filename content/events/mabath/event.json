@@ -1,0 +1,58 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "mabath",
+  "sort_key": 50,
+  "title": "المبعث وبدء الوحي",
+  "summary": "لما بلغ رسول الله ﷺ أربعين سنة بعثه الله رحمة للعالمين؛ بدأ بالرؤيا الصادقة وحبّب إليه الخلوة، ثم جاءه جبريل عليه السلام بحراء في رمضان، فآمنت به خديجة وكانت أول من آمن، ثم فُرضت الصلاة.",
+  "status": "draft",
+  "date": {
+   "hijri": "رمضان، قبل الهجرة",
+   "refers_to": "بدء الوحي"
+  },
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 1,
+    "page": 233,
+    "url": "https://shamela.ws/book/23833/256"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "signs",
+   "title": "قبل الوحي"
+  },
+  {
+   "id": "hira",
+   "title": "في غار حراء"
+  },
+  {
+   "id": "khadija",
+   "title": "خديجة وورقة"
+  },
+  {
+   "id": "prayer",
+   "title": "تتابع الوحي وفرض الصلاة"
+  }
+ ],
+ "people": [
+  "person.khadija",
+  "person.waraqa",
+  "person.aisha"
+ ],
+ "places": [
+  "place.makkah",
+  "place.hira",
+  "place.kaaba"
+ ]
+}

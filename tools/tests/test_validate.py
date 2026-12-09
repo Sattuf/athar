@@ -28,7 +28,11 @@ def test_scene_unknown_item():
 ENTS = ents.load()[0]
 def test_entities_load_and_pass():
     loaded, errs = ents.load()
-    assert errs == [] and len(loaded) == len(BASE['people']) + len(BASE['places'])
+    used = set()
+    for folder in event_source.event_dirs():
+        d = event_source.load(folder)[0]
+        used |= set(d['people']) | set(d['places'])
+    assert errs == [] and set(loaded) == used  # every entity file is used by some event, and every use has a file
     assert ents.check(loaded) == []
 def test_event_entity_must_exist():
     d = copy.deepcopy(BASE); d['places'].append('place.atlantis')

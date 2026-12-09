@@ -1,0 +1,68 @@
+{
+ "items": [
+  {
+   "id": "3.1",
+   "text": "شبّ رسول الله ﷺ والله يحفظه ويصونه من أقذار الجاهلية، لما يريد به من كرامته ورسالته.",
+   "quote": "والله تعالى يكلؤه ويحفظه ويحوطه من أقذار الجاهلية",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 183,
+     "url": "https://shamela.ws/book/23833/206"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "3.2",
+   "text": "كان أفضل قومه مروءة، وأحسنهم خلقًا، وأحسنهم جوارًا، وأعظمهم حلمًا، وأصدقهم حديثًا، وأعظمهم أمانة.",
+   "quote": "وأصدقهم حديثا، وأعظمهم أمانة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 183,
+     "url": "https://shamela.ws/book/23833/206"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "3.3",
+   "text": "حتى لم يكن اسمه في قومه إلا «الأمين».",
+   "quote": "حتى ما اسمه في قومه إلا الأمين",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 183,
+     "url": "https://shamela.ws/book/23833/206"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "3.4",
+   "text": "حدّث ﷺ أنه كان صغيرًا ينقل الحجارة مع غلمان قريش وقد تعرّوا، فقيل له: «شُدّ عليك إزارك»، فشدّه، حفظًا من الله له.",
+   "quote": "شد عليك إزارك",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 183,
+     "url": "https://shamela.ws/book/23833/206"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "items": [
+  {
+   "id": "3.1",
+   "text": "لما بلغ رسول الله ﷺ ست سنين توفيت أمه آمنة بنت وهب.",
+   "quote": "فلما بلغ رسول الله صلى الله عليه وسلم ست سنين، توفيت أمه آمنة بنت وهب",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 168,
+     "url": "https://shamela.ws/book/23833/191"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.amina"
+   ]
+  },
+  {
+   "id": "3.2",
+   "text": "توفيت بالأبواء بين مكة والمدينة، وهي راجعة به من زيارة أخواله بني عدي بن النجار.",
+   "quote": "توفيت ورسول الله صلى الله عليه وسلم ابن ست سنين بالأبواء، بين مكة والمدينة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 168,
+     "url": "https://shamela.ws/book/23833/191"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.makkah",
+    "place.abwa"
+   ]
+  },
+  {
+   "id": "3.3",
+   "text": "كان جده يُجلسه معه على فراشه في ظل الكعبة، ولا يجلس عليه أحد من بنيه، ويقول: «دعوا ابني، فوالله إن له لشأنًا».",
+   "quote": "دعوا ابني، فو الله إن له لشأنا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 168,
+     "url": "https://shamela.ws/book/23833/191"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "3.4",
+   "text": "لما بلغ رسول الله ﷺ ثماني سنين توفي جده عبد المطلب.",
+   "quote": "فلما بلغ رسول الله صلى الله عليه وسلم ثماني سنين هلك عبد المطلب بن هاشم",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 169,
+     "url": "https://shamela.ws/book/23833/192"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abdulmuttalib"
+   ]
+  }
+ ]
+}
