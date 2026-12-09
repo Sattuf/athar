@@ -67,10 +67,11 @@ class _EventScreenState extends ConsumerState<EventScreen> {
       ),
       body: AsyncView(event, data: (e) {
         final items = ref.watch(itemsProvider((e.id, ReadingLevel.adult)));
+        final first = ref.watch(scenesProvider(e.id)).valueOrNull?.firstOrNull;
         return ListView(children: [
           AspectRatio(
               aspectRatio: 2.2,
-              child: EventBanner(title: e.title, drawn: ref.watch(scenesProvider(e.id)).valueOrNull?.isNotEmpty ?? false, label: 'غار ثور في جبل، ليلًا')),
+              child: EventBanner(title: e.title, art: first == null ? null : SceneArt.kindOf(first.art, 0), label: first?.title)),
           ReadingWidth(
             child: Padding(
               padding: const EdgeInsets.all(Space.s16),

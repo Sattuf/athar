@@ -83,4 +83,15 @@ void main() {
     expect(hits.last.targetId, 'poem.p.1');
     expect(hits.last.parentId, 'poem.p');
   });
+
+  test('scenes carry their drawn place (v2), and a v1 pack without the art column still reads', () async {
+    final v2 = fixturePack()..execute("INSERT INTO scenes VALUES ('e1.scene.1', 'e1', 0, 'الغار', NULL, NULL, NULL, 'cave')");
+    final v1 = fixturePack()
+      ..execute('ALTER TABLE scenes DROP COLUMN art')
+      ..execute("INSERT INTO scenes VALUES ('e1.scene.1', 'e1', 0, 'الغار', NULL, NULL, NULL)");
+    for (final (db, art) in [(v2, 'cave'), (v1, null)]) {
+      final scenes = switch (await SqliteContentRepository({'p': db}).scenes('e1')) { Ok(:final value) => value, Err() => fail('scenes failed') };
+      expect(scenes.single.art, art);
+    }
+  });
 }

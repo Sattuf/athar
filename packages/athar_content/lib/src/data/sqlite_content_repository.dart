@@ -178,6 +178,7 @@ final class SqliteContentRepository implements ContentRepository {
           Scene(
             id: s['id'] as String, order: s['ord'] as int, title: s['title'] as String,
             imageAsset: s['image_asset'] as String?, audioAsset: s['audio_asset'] as String?,
+            art: s.containsKey('art') ? s['art'] as String? : null, // v1 packs have no art column
             texts: {
               for (final t in db.select('SELECT level, text FROM scene_texts WHERE scene_id = ?', [s['id']]))
                 ReadingLevel.values.byName(t['level'] as String): t['text'] as String,

@@ -34,7 +34,7 @@ void main() {
     if (events.any((e) => e.id == 'mawlid')) expect(first, isNotEmpty);
     if (events.any((e) => e.id == 'wafat')) expect(last, isNotEmpty);
     for (final db in packs.values) {
-      db.dispose();
+      db.close();
     }
   }, skip: files.length < 2 ? 'build the packs first: python tools/build_pack.py content/events/<id> apps/athar/assets/packs --include-drafts' : false);
 }

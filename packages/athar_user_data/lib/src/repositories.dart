@@ -91,6 +91,7 @@ abstract final class SettingKeys {
   static const narrator = 'narrator'; // bool
   static const readingSpeed = 'reading_speed'; // double, 0.75–1.5
   static const currentEvent = 'current_event'; // content event id the reader is on (a pack may be gone: fall back)
+  static const kidsEvent = 'kids_event'; // the story the kids' screens show (an event with scenes); same fallback
 }
 
 /// One object that implements every repository over a [UserDatabase].

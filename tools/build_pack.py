@@ -9,7 +9,7 @@ from arabic_normalize import normalize
 import entities as ents
 import event_source
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 PACK_ID = re.compile(r'^[a-z0-9-]+$')
 SEMVER = re.compile(r'^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$')
 
@@ -96,7 +96,7 @@ def build(src, out_dir, version, drafts, content_root=None):
     for n, sc in enumerate(d.get('scenes', [])):
         if not all(x in shipped for x in sc['events']): continue   # a scene ships only when all its items are approved
         sid = f"{eid}.{sc['id']}"
-        db.execute('INSERT INTO scenes VALUES (?,?,?,?,?,?,?)', (sid, eid, n, sc['title'], sc.get('draw'), None, None))
+        db.execute('INSERT INTO scenes VALUES (?,?,?,?,?,?,?,?)', (sid, eid, n, sc['title'], sc.get('draw'), None, None, sc.get('art')))
         for lvl, t in sc['text'].items(): db.execute('INSERT INTO scene_texts VALUES (?,?,?)', (sid, lvl, t))
         for x in sc['events']: db.execute('INSERT INTO scene_items VALUES (?,?)', (sid, f"{eid}.{x}"))
     for po in d.get('poems', []):

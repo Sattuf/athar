@@ -114,12 +114,17 @@ final kidsEventsProvider = FutureProvider<List<SiraEvent>>((ref) async {
   return out;
 });
 
-/// The kids' event: the current one when it has a story, else the first that has one.
+/// The kids' story: the one chosen on the kids' home, else the reader's current event when it has a story,
+/// else the first story in the Sira's order.
 final kidsEventProvider = FutureProvider<SiraEvent?>((ref) async {
   final kids = await ref.watch(kidsEventsProvider.future);
+  final chosen = ref.watch(settingsProvider).valueOrNull?[SettingKeys.kidsEvent];
   final current = await ref.watch(currentEventProvider.future);
-  return kids.where((e) => e.id == current?.id).firstOrNull ?? kids.firstOrNull;
+  return kids.where((e) => e.id == chosen).firstOrNull ?? kids.where((e) => e.id == current?.id).firstOrNull ?? kids.firstOrNull;
 });
+
+/// Remembers the story chosen on the kids' home.
+Future<void> selectKidsEvent(WidgetRef ref, String eventId) => ref.read(userDataProvider).settings.write(SettingKeys.kidsEvent, eventId);
 
 /// Events with a drawn route (stations), and the one the map shows.
 final routeEventsProvider = FutureProvider<List<SiraEvent>>((ref) async {

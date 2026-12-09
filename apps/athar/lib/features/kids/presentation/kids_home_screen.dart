@@ -1,3 +1,4 @@
+import 'package:athar_content/athar_content.dart';
 import 'package:athar_design_system/athar_design_system.dart';
 import 'package:athar_user_data/athar_user_data.dart';
 import 'package:flutter/material.dart';
@@ -40,6 +41,8 @@ class _KidsHome extends ConsumerWidget {
       body: SafeArea(
         child: AsyncView(ref.watch(kidsEventProvider), data: (event) {
           if (event == null) return const NoContentNotice();
+          final stories = ref.watch(kidsEventsProvider).valueOrNull ?? const <SiraEvent>[];
+          final hasRoute = ref.watch(routeProvider(event.id)).valueOrNull?.isNotEmpty ?? false;
           return AsyncView(ref.watch(scenesProvider(event.id)), data: (scenes) {
             final done = ref.watch(completedScenesProvider);
             final ids = [for (final s in scenes) s.id];
@@ -56,10 +59,42 @@ class _KidsHome extends ConsumerWidget {
                       child: Container(
                         padding: const EdgeInsets.all(Space.s16),
                         decoration: BoxDecoration(color: c.bgSurface, borderRadius: BorderRadius.circular(Radii.kidsMd)),
-                        child: Text(name == null ? 'هيّا نكمل رحلة الهجرة!' : 'هيّا يا $name، نكمل رحلة الهجرة!', style: t.titleMedium),
+                        child: Text(name == null ? 'هيّا نكمل قصة ${event.title}!' : 'هيّا يا $name، نكمل قصة ${event.title}!', style: t.titleMedium),
                       ),
                     ),
                   ]),
+                  if (stories.length > 1) ...[
+                    const SizedBox(height: Space.s16),
+                    Text('القصص', style: t.titleMedium),
+                    const SizedBox(height: Space.s8),
+                    SizedBox(
+                      height: Sizes.touchKids,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: stories.length,
+                        separatorBuilder: (_, __) => const SizedBox(width: Space.s8),
+                        itemBuilder: (_, i) {
+                          final on = stories[i].id == event.id;
+                          return Semantics(
+                            selected: on,
+                            button: true,
+                            child: Material(
+                              color: on ? c.surfaceSky : c.bgSurface,
+                              borderRadius: BorderRadius.circular(Radii.kidsMd),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(Radii.kidsMd),
+                                onTap: () => selectKidsEvent(ref, stories[i].id),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: Space.s16),
+                                  child: Center(child: Text(stories[i].title, style: t.titleSmall?.copyWith(color: on ? c.textOnSand : c.textPrimary))),
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: Space.s16),
                   if (scenes.isEmpty)
                     const CalmNotice(title: 'القصة قيد المراجعة', body: 'تظهر المشاهد بعد أن يعتمدها المراجع.', icon: Icons.hourglass_empty)
@@ -71,11 +106,11 @@ class _KidsHome extends ConsumerWidget {
                       child: InkWell(
                         onTap: () => context.go('/kids/journey'),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                          AspectRatio(aspectRatio: 2.1, child: SceneArt(scene: next, label: scenes[next].title)),
+                          AspectRatio(aspectRatio: 2.1, child: SceneArt(art: scenes[next].art, scene: next, label: scenes[next].title)),
                           Padding(
                             padding: const EdgeInsets.all(Space.s16),
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              Text('رحلة الهجرة', style: t.headlineSmall),
+                              Text(event.title, style: t.headlineSmall),
                               const SizedBox(height: Space.s12),
                               SegmentedProgress(total: scenes.length, done: count, label: '$count من ${scenes.length} محطات'),
                               const SizedBox(height: Space.s8),
@@ -102,7 +137,7 @@ class _KidsHome extends ConsumerWidget {
                     Expanded(
                       child: KidsButton(
                           label: 'امشِ المسار', icon: Icons.route_rounded, tone: KidsTone.palm, vertical: true, height: Space.s64 * 2,
-                          onPressed: () => context.go('/kids/game/walk')),
+                          onPressed: hasRoute ? () => context.go('/kids/game/walk') : null),
                     ),
                   ]),
                   const SizedBox(height: Space.s24),
@@ -149,10 +184,18 @@ class _YoungHomeState extends ConsumerState<_YoungHome> {
     final event = ref.watch(kidsEventProvider).valueOrNull;
     final scenes = event == null ? null : ref.watch(scenesProvider(event.id)).valueOrNull;
     final next = scenes == null ? 0 : nextSceneIndex([for (final s in scenes) s.id], done);
+    final hasRoute = event != null && (ref.watch(routeProvider(event.id)).valueOrNull?.isNotEmpty ?? false);
+    final stories = ref.watch(kidsEventsProvider).valueOrNull ?? const <SiraEvent>[];
     final buttons = [
       ('اسمع القصة', Icons.headphones_rounded, KidsTone.sand, () => context.go('/kids/story/$next')),
       ('الرحلة', Icons.route_rounded, KidsTone.sky, () => context.go('/kids/journey')),
-      ('العب', Icons.extension_rounded, KidsTone.palm, () => context.go('/kids/game/walk')),
+      ('العب', Icons.extension_rounded, KidsTone.palm, () => context.go(hasRoute ? '/kids/game/walk' : '/kids/game/order')),
+      if (stories.length > 1)
+        ('قصة أخرى', Icons.auto_stories_rounded, KidsTone.sky, () {
+          final i = stories.indexWhere((e) => e.id == event?.id);
+          setState(() => _armed = null);
+          selectKidsEvent(ref, stories[(i + 1) % stories.length].id);
+        }),
     ];
     return Scaffold(
       body: SafeArea(

@@ -35,6 +35,7 @@ class _RewardScreenState extends ConsumerState<RewardScreen> with SingleTickerPr
     final t = Theme.of(context).textTheme;
     final name = ref.watch(activeProfileProvider).valueOrNull?.displayName ?? 'صديق سَهْم';
     final stars = widget.stars.clamp(0, 3);
+    final story = ref.watch(kidsEventProvider).valueOrNull?.title ?? 'القصة';
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -59,9 +60,9 @@ class _RewardScreenState extends ConsumerState<RewardScreen> with SingleTickerPr
                 ),
                 child: Column(children: [
                   Icon(Icons.workspace_premium_rounded, color: c.textSand, size: Sizes.touchKids),
-                  Text('وسام رفيق الهجرة', style: t.titleMedium?.copyWith(color: c.textOnSurface)),
+                  Text('وسام $story', style: t.titleMedium?.copyWith(color: c.textOnSurface)),
                   const SizedBox(height: Space.s8),
-                  Text('يشهد سَهْم أن $name أتمّ رحلة الهجرة من مكة إلى المدينة.',
+                  Text('يشهد سَهْم أن $name أتمّ قصة $story.',
                       textAlign: TextAlign.center, style: t.bodyLarge?.copyWith(color: c.textOnSurface)),
                 ]),
               ),

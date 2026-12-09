@@ -2,6 +2,7 @@ import 'package:athar/app/app.dart';
 import 'package:athar/app/providers.dart';
 import 'package:athar/app/router.dart';
 import 'package:athar_user_data/athar_user_data.dart';
+import 'package:athar_design_system/athar_design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -127,6 +128,24 @@ void main() {
     await pumpAt(tester, a, '/adult/map', ThemeMode.light);
     expect(find.textContaining('الهجرة إلى المدينة'), findsWidgets);
     await unmount(tester, a);
+  });
+
+  testWidgets('kids pick a story; one without a route has no walk game', (tester) async {
+    final s = TestServices.create(earlyStory: true);
+    await tester.runAsync(() => s.activeChild(ProfileLevel.kids));
+    await pumpAt(tester, s, '/kids', ThemeMode.light);
+    expect(find.text('القصص'), findsOneWidget);
+    expect(find.text('المولد والرضاعة'), findsWidgets); // first in the Sira's order
+    KidsButton walk() => tester.widget<KidsButton>(find.ancestor(of: find.text('امشِ المسار'), matching: find.byType(KidsButton)));
+    await tester.scrollUntilVisible(find.text('امشِ المسار'), 200, scrollable: find.byType(Scrollable).first);
+    expect(walk().onPressed, isNull);
+    await tester.runAsync(() => s.repos.write(SettingKeys.kidsEvent, 'hijra'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('امشِ المسار'), 200, scrollable: find.byType(Scrollable).first);
+    expect(walk().onPressed, isNotNull);
+    await tester.scrollUntilVisible(find.textContaining('نكمل قصة'), -200, scrollable: find.byType(Scrollable).first);
+    expect(find.textContaining('نكمل قصة الهجرة إلى المدينة'), findsOneWidget);
+    await unmount(tester, s);
   });
 
   testWidgets('people and poems gather every event', (tester) async {

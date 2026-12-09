@@ -1,4 +1,4 @@
--- Athar CONTENT pack schema (read-only on device). schema_version = 1
+-- Athar CONTENT pack schema (read-only on device). schema_version = 2
 -- One SQLite file per pack (e.g. hijra-1.0.0.db). Replaced whole on update; NEVER holds user data.
 -- IDs are global, stable strings and are never reused or renamed (see docs/DATA_MODEL.md §ID policy).
 PRAGMA foreign_keys = ON;
@@ -43,7 +43,8 @@ CREATE TABLE item_places (item_id TEXT NOT NULL REFERENCES items(id), place_id T
 CREATE TABLE route_stations (event_id TEXT NOT NULL REFERENCES events(id), ord INTEGER NOT NULL, names TEXT NOT NULL, -- JSON array: first = primary, rest = variants (فيه أقوال)
   lat REAL, lng REAL, coords_status TEXT NOT NULL DEFAULT 'to_research', PRIMARY KEY (event_id, ord));
 
-CREATE TABLE scenes (id TEXT PRIMARY KEY, event_id TEXT NOT NULL REFERENCES events(id), ord INTEGER NOT NULL, title TEXT NOT NULL, draw_note TEXT, image_asset TEXT, audio_asset TEXT);
+CREATE TABLE scenes (id TEXT PRIMARY KEY, event_id TEXT NOT NULL REFERENCES events(id), ord INTEGER NOT NULL, title TEXT NOT NULL, draw_note TEXT, image_asset TEXT, audio_asset TEXT,
+  art TEXT); -- v2: which drawn place the app paints until IMG-01 (see ART_KINDS in tools/validate_content.py)
 CREATE TABLE scene_texts (scene_id TEXT NOT NULL REFERENCES scenes(id), level TEXT NOT NULL CHECK (level IN ('young','kids','teen')), text TEXT NOT NULL, PRIMARY KEY (scene_id, level));
 CREATE TABLE scene_items (scene_id TEXT NOT NULL REFERENCES scenes(id), item_id TEXT NOT NULL REFERENCES items(id), PRIMARY KEY (scene_id, item_id));
 

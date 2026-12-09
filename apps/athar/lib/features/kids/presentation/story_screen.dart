@@ -108,7 +108,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                 Expanded(
                   flex: 5,
                   child: Stack(children: [
-                    Positioned.fill(child: SceneArt(scene: i, label: scene.title)),
+                    Positioned.fill(child: SceneArt(art: scene.art, scene: i, label: scene.title)),
                     Positioned(
                       top: 0,
                       left: 0,

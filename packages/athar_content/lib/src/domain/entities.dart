@@ -76,13 +76,15 @@ final class RouteStation {
 }
 
 final class Scene {
-  const Scene({required this.id, required this.order, required this.title, required this.texts, this.imageAsset, this.audioAsset});
+  const Scene({required this.id, required this.order, required this.title, required this.texts, this.imageAsset, this.audioAsset, this.art});
   final String id;
   final int order;
   final String title;
   final Map<ReadingLevel, String> texts; // young / kids / teen
   final String? imageAsset;
   final String? audioAsset;
+  /// Which drawn place to paint until real art exists (schema v2); null in v1 packs.
+  final String? art;
 }
 
 final class SearchHit {

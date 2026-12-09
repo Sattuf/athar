@@ -52,18 +52,18 @@ Built packs are never committed (`apps/athar/assets/packs/` is ignored); they ar
 | Content, quotes on their page, shared entities, pack builder, review report, event folders, author's helper, local witness | `python3 -m pytest tools/tests` (73) |
 | Repositories, installer (ADR-0008), normalisation; the built packs together, if built | `dart test` in `packages/athar_content`, `athar_user_data`, `athar_core` |
 | Contrast (WCAG AA) | `flutter test` in `packages/athar_design_system` |
-| Every route at 360 px, RTL, light + dark; game rules; parent gate | `flutter test` in `apps/athar` (82) |
+| Every route at 360 px, RTL, light + dark; game rules; parent gate | `flutter test` in `apps/athar` (83) |
 
 ### What the demo contains
 
 - **The whole Sīra, birth to death ﷺ, in 26 events** (`content/events/*`, ordered by `sort_key`): 395 narrations, each
   quote verbatim on its cited page of al-Saqqa's Ibn Hishām, 89 people/places. **All `draft`**: a release build ships none of
-  it until the sharia reviewer approves (REV-03). The Hijra keeps its route, scenes, poems and kids' games; the other events are
-  for adults (timeline, event page, people, search).
+  it until the sharia reviewer approves (REV-03). Kids' stories exist for 11 events, routes for the Hijra and Badr, poems for the Hijra.
 
 - **Adults:** home, timeline (sections), event page (details · people · places · narrations by layer · sources), schematic route map with
   21 stations, people, poems with hemistichs, local search (Ctrl+K), bookmarks, "about sources".
-- **Kids (4–6 / 7–9 / 10–12):** home with the guide «سَهْم», journey, 7 story scenes with word highlight, order game, walk game, reward.
+- **Kids (4–6 / 7–9 / 10–12):** home with the guide «سَهْم» and a story picker — 11 stories (the Hijra's 7 scenes, 4 each for 10 other
+  events), each scene drawn as a place; journey, word highlight, order game, walk game (the Hijra and Badr routes), reward.
 - **Parents:** word-arithmetic gate, weekly summary, level, settings (theme, text size, reduce motion, reading speed).
 - Scene art is drawn in code: places, traces and light only — no human or animal figures (AGENTS.md §1).
 - Everything is offline; no accounts, analytics or network calls.

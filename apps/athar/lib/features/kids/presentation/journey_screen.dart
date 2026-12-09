@@ -18,7 +18,7 @@ class JourneyScreen extends ConsumerWidget {
     final c = Theme.of(context).extension<KidsColors>()!;
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: KidsBar(title: 'رحلة الهجرة', onClose: () => context.go('/kids')),
+      appBar: KidsBar(title: ref.watch(kidsEventProvider).valueOrNull?.title ?? 'الرحلة', onClose: () => context.go('/kids')),
       body: AsyncView(ref.watch(kidsEventProvider), data: (event) {
         if (event == null) return const NoContentNotice();
         return AsyncView(ref.watch(scenesProvider(event.id)), data: (scenes) {

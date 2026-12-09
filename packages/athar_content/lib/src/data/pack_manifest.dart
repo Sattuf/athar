@@ -30,7 +30,7 @@ final class PackManifest {
   final List<String> events;
 
   /// Highest content schema this app build can read. Packs above it are ignored, never opened.
-  static const supportedSchemaVersion = 1;
+  static const supportedSchemaVersion = 2; // v2: scenes.art
 
   bool get isSupported => schemaVersion <= supportedSchemaVersion;
 

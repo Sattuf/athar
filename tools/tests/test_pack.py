@@ -53,7 +53,7 @@ def test_dev_pack_search():
     assert 'hijra.2.7' in q(db, 'ذات النطاقين')
     assert db.execute("SELECT count(*) FROM items WHERE kids_allowed=0").fetchone()[0] == 4
     assert db.execute("PRAGMA foreign_key_check").fetchall() == []
-    assert m['sha256'] and m['schema_version'] == 1
+    assert m['sha256'] and m['schema_version'] == 2
 
 
 def test_release_of_unapproved_event_writes_nothing():

@@ -10,8 +10,9 @@ const _ref = SourceRef(sourceId: 'ibn_hisham', vol: 1, page: 480);
 /// Small in-memory content set: the Hijra (with story, route, poem) and an earlier event with none of those, so
 /// the app's multi-event paths are exercised (tests never read a real pack).
 final class FakeContent implements ContentRepository {
-  FakeContent({this.empty = false});
+  FakeContent({this.empty = false, this.earlyStory = false});
   final bool empty;
+  final bool earlyStory;
 
   static const kEvent = SiraEvent(
     id: 'hijra',
@@ -67,6 +68,13 @@ final class FakeContent implements ContentRepository {
         ReadingLevel.young: 'كلمات قليلة $i',
         ReadingLevel.kids: 'هذه قصة المشهد $i من رحلة الهجرة',
         ReadingLevel.teen: 'نص أطول قليلًا للمشهد $i من رحلة الهجرة المباركة',
+      }),
+  ];
+  /// With [FakeContent.earlyStory]: a children's story for the early event too — drawn places, no route.
+  static final kEarlyScenes = [
+    for (var i = 1; i <= 4; i++)
+      Scene(id: 'mawlid.scene.$i', order: i, title: 'مشهد المولد $i', art: i.isEven ? 'tents' : 'kaaba', texts: {
+        ReadingLevel.young: 'مولد $i', ReadingLevel.kids: 'قصة المولد $i', ReadingLevel.teen: 'قصة المولد بتفصيل $i',
       }),
   ];
   static const kPoem = Poem(
@@ -125,7 +133,7 @@ final class FakeContent implements ContentRepository {
   @override
   Future<Result<List<SourceRef>>> routeRefs(String eventId) async => _list(_hijra(eventId) ? const [_ref] : const <SourceRef>[]);
   @override
-  Future<Result<List<Scene>>> scenes(String eventId) async => _list(_hijra(eventId) ? FakeContent.kScenes : <Scene>[]);
+  Future<Result<List<Scene>>> scenes(String eventId) async => _list(_hijra(eventId) ? FakeContent.kScenes : (earlyStory ? kEarlyScenes : <Scene>[]));
   @override
   Future<Result<List<Poem>>> poems(String eventId) async => _list(_hijra(eventId) ? const [kPoem] : const <Poem>[]);
   @override
@@ -149,11 +157,11 @@ final class TestServices {
   final DriftUserRepositories repos;
   final AppServices services;
 
-  static TestServices create({bool emptyContent = false, bool drafts = true}) {
+  static TestServices create({bool emptyContent = false, bool drafts = true, bool earlyStory = false}) {
     final db = UserDatabase(NativeDatabase.memory());
     final repos = DriftUserRepositories(db);
     return TestServices._(db, repos,
-        AppServices(content: FakeContent(empty: emptyContent), user: UserData.fromDrift(repos), draftContent: drafts, problems: const []));
+        AppServices(content: FakeContent(empty: emptyContent, earlyStory: earlyStory), user: UserData.fromDrift(repos), draftContent: drafts, problems: const []));
   }
 
   Future<Profile> activeChild(ProfileLevel level) async {
