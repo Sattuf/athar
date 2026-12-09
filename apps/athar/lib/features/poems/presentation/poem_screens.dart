@@ -14,21 +14,21 @@ class PoemsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
         appBar: AppBar(leading: const BackOrHome(), title: const Text('الشعر')),
-        body: AsyncView(ref.watch(currentEventProvider), data: (event) {
-          if (event == null) return const NoContentNotice();
-          return AsyncView(ref.watch(poemsProvider(event.id)), data: (poems) {
+        body: AsyncView(ref.watch(eventsProvider), data: (events) {
+          if (events.isEmpty) return const NoContentNotice();
+          return AsyncView(ref.watch(allPoemsProvider), data: (poems) {
             if (poems.isEmpty) {
               return const Padding(padding: EdgeInsets.all(Space.s16), child: CalmNotice(title: 'لا أبيات معتمدة بعد', icon: Icons.hourglass_empty));
             }
             return ListView(padding: const EdgeInsets.all(Space.s16), children: [
               ReadingWidth(
                 child: Column(children: [
-                  for (final p in poems)
+                  for (final (e, p) in poems)
                     Card(
                       child: ListTile(
                         leading: const Icon(Icons.format_align_justify),
                         title: Text(p.title),
-                        subtitle: Text('${p.verses.length} أبيات'),
+                        subtitle: Text('${e.title} · ${p.verses.length} أبيات'),
                         trailing: const Icon(Icons.chevron_left),
                         onTap: () => context.push('/adult/poem/${p.id}'),
                       ),

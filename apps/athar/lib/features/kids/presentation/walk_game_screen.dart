@@ -28,7 +28,7 @@ class WalkGameScreen extends ConsumerStatefulWidget {
 class _WalkGameScreenState extends ConsumerState<WalkGameScreen> {
   int _at = 0;
 
-  Future<void> _advance(List<RouteStation> stops) async {
+  Future<void> _advance(String eventId, List<RouteStation> stops) async {
     if (_at >= stops.length - 1) return;
     setState(() => _at++);
     unawaited(SemanticsService.sendAnnouncement(View.of(context), stops[_at].names.first, TextDirection.rtl));
@@ -36,7 +36,7 @@ class _WalkGameScreenState extends ConsumerState<WalkGameScreen> {
       final p = ref.read(activeProfileProvider).valueOrNull;
       if (p != null) {
         final user = ref.read(userDataProvider);
-        await user.progress.record(p.id, 'hijra.game.walk', ProgressKind.game, completed: true, stars: 3);
+        await user.progress.record(p.id, '$eventId.game.walk', ProgressKind.game, completed: true, stars: 3);
         final now = DateTime.now().toUtc().millisecondsSinceEpoch;
         await user.sessions.add(p.id, 'game:walk', startedAt: now, durationMs: 0);
       }
@@ -49,7 +49,7 @@ class _WalkGameScreenState extends ConsumerState<WalkGameScreen> {
     final t = Theme.of(context).textTheme;
     return Scaffold(
       appBar: KidsBar(title: 'امشِ المسار', onClose: () => context.go('/kids')),
-      body: AsyncView(ref.watch(currentEventProvider), data: (event) {
+      body: AsyncView(ref.watch(kidsEventProvider), data: (event) {
         if (event == null) return const NoContentNotice();
         return AsyncView(ref.watch(routeProvider(event.id)), data: (all) {
           final stops = walkStations(all);
@@ -70,7 +70,7 @@ class _WalkGameScreenState extends ConsumerState<WalkGameScreen> {
                           label: 'النجمة المضيئة: المحطة التالية',
                           excludeSemantics: true,
                           child: GestureDetector(
-                            onTap: () => _advance(stops),
+                            onTap: () => _advance(event.id, stops),
                             child: Container(
                               width: Sizes.touchYoung,
                               height: Sizes.touchYoung,

@@ -26,6 +26,15 @@ class _EventScreenState extends ConsumerState<EventScreen> {
   int _section = 0;
   static const _tabs = ['التفاصيل', 'الأشخاص', 'الأماكن', 'الروايات', 'الدروس', 'المصادر'];
 
+  @override
+  void initState() {
+    super.initState();
+    // Opening an event makes it the one «تابع القراءة» returns to.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) selectEvent(ref, widget.eventId);
+    });
+  }
+
   /// Viewing a section in Details marks its items read (progress kind 'item').
   Future<void> _markRead(List<NarrationItem> items) async {
     final p = ref.read(activeProfileProvider).valueOrNull;
@@ -59,7 +68,9 @@ class _EventScreenState extends ConsumerState<EventScreen> {
       body: AsyncView(event, data: (e) {
         final items = ref.watch(itemsProvider((e.id, ReadingLevel.adult)));
         return ListView(children: [
-          const AspectRatio(aspectRatio: 2.2, child: SceneArt(scene: -1, adult: true, label: 'غار ثور في جبل، ليلًا')),
+          AspectRatio(
+              aspectRatio: 2.2,
+              child: EventBanner(title: e.title, drawn: ref.watch(scenesProvider(e.id)).valueOrNull?.isNotEmpty ?? false, label: 'غار ثور في جبل، ليلًا')),
           ReadingWidth(
             child: Padding(
               padding: const EdgeInsets.all(Space.s16),

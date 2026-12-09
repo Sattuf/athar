@@ -89,11 +89,65 @@ final bookmarksProvider = StreamProvider<List<String>>((ref) {
 // ── content ──────────────────────────────────────────────────────────────
 final eventsProvider = FutureProvider<List<SiraEvent>>((ref) => unwrap(ref.watch(contentProvider).events()));
 
-/// Phase 1 has one event. Null when no approved pack is installed.
+/// The event the reader is on: the one opened last (settings), else the first in the Sira's order.
+/// Null when no pack is installed.
 final currentEventProvider = FutureProvider<SiraEvent?>((ref) async {
   final list = await ref.watch(eventsProvider.future);
-  return list.isEmpty ? null : list.first;
+  if (list.isEmpty) return null;
+  final id = ref.watch(settingsProvider).valueOrNull?[SettingKeys.currentEvent];
+  return list.where((e) => e.id == id).firstOrNull ?? list.first;
 });
+
+/// Remembers the event the reader opened, so «تابع القراءة» and the map follow them.
+Future<void> selectEvent(WidgetRef ref, String eventId) async {
+  final settings = ref.read(settingsProvider).valueOrNull;
+  if (settings?[SettingKeys.currentEvent] == eventId) return;
+  await ref.read(userDataProvider).settings.write(SettingKeys.currentEvent, eventId);
+}
+
+/// Events that have a children's story (scenes). Kids' screens only ever show these.
+final kidsEventsProvider = FutureProvider<List<SiraEvent>>((ref) async {
+  final out = <SiraEvent>[];
+  for (final e in await ref.watch(eventsProvider.future)) {
+    if ((await ref.watch(scenesProvider(e.id).future)).isNotEmpty) out.add(e);
+  }
+  return out;
+});
+
+/// The kids' event: the current one when it has a story, else the first that has one.
+final kidsEventProvider = FutureProvider<SiraEvent?>((ref) async {
+  final kids = await ref.watch(kidsEventsProvider.future);
+  final current = await ref.watch(currentEventProvider.future);
+  return kids.where((e) => e.id == current?.id).firstOrNull ?? kids.firstOrNull;
+});
+
+/// Events with a drawn route (stations), and the one the map shows.
+final routeEventsProvider = FutureProvider<List<SiraEvent>>((ref) async {
+  final out = <SiraEvent>[];
+  for (final e in await ref.watch(eventsProvider.future)) {
+    if ((await ref.watch(routeProvider(e.id).future)).isNotEmpty) out.add(e);
+  }
+  return out;
+});
+final mapEventProvider = FutureProvider<SiraEvent?>((ref) async {
+  final withRoute = await ref.watch(routeEventsProvider.future);
+  final current = await ref.watch(currentEventProvider.future);
+  return withRoute.where((e) => e.id == current?.id).firstOrNull ?? withRoute.firstOrNull;
+});
+
+/// Everyone and every poem across all events, in the Sira's order, each person once.
+final allPeopleProvider = FutureProvider<List<Person>>((ref) async {
+  final seen = <String>{};
+  return [
+    for (final e in await ref.watch(eventsProvider.future))
+      for (final p in await ref.watch(peopleProvider(e.id).future))
+        if (seen.add(p.id)) p,
+  ];
+});
+final allPoemsProvider = FutureProvider<List<(SiraEvent, Poem)>>((ref) async => [
+      for (final e in await ref.watch(eventsProvider.future))
+        for (final p in await ref.watch(poemsProvider(e.id).future)) (e, p),
+    ]);
 
 final itemsProvider = FutureProvider.family<List<NarrationItem>, (String, ReadingLevel)>(
     (ref, a) => unwrap(ref.watch(contentProvider).items(a.$1, level: a.$2)));

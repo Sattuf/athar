@@ -93,7 +93,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
         final t = Theme.of(context).textTheme;
         return Scaffold(
           backgroundColor: c.bgCanvas,
-          body: AsyncView(ref.watch(currentEventProvider), data: (event) {
+          body: AsyncView(ref.watch(kidsEventProvider), data: (event) {
             if (event == null) return const NoContentNotice();
             return AsyncView(ref.watch(scenesProvider(event.id)), data: (scenes) {
               if (scenes.isEmpty) return const NoContentNotice();

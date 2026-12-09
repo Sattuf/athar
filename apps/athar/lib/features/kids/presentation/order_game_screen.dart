@@ -54,7 +54,7 @@ class _OrderGameScreenState extends ConsumerState<OrderGameScreen> {
         _picked = null;
       });
 
-  Future<void> _check(List<Scene> scenes) async {
+  Future<void> _check(String eventId, List<Scene> scenes) async {
     _attempts++;
     final wrong = wrongSlots(_slots, _answer!);
     if (wrong.isEmpty) {
@@ -62,7 +62,7 @@ class _OrderGameScreenState extends ConsumerState<OrderGameScreen> {
       final p = ref.read(activeProfileProvider).valueOrNull;
       if (p != null) {
         final user = ref.read(userDataProvider);
-        await user.progress.record(p.id, 'hijra.game.order', ProgressKind.game, completed: true, stars: stars);
+        await user.progress.record(p.id, '$eventId.game.order', ProgressKind.game, completed: true, stars: stars);
         final now = DateTime.now().toUtc().millisecondsSinceEpoch;
         await user.sessions.add(p.id, 'game:order', startedAt: now, durationMs: 0);
       }
@@ -85,7 +85,7 @@ class _OrderGameScreenState extends ConsumerState<OrderGameScreen> {
     final t = Theme.of(context).textTheme;
     return Scaffold(
       appBar: KidsBar(title: 'رتّب الأحداث', onClose: () => context.go('/kids')),
-      body: AsyncView(ref.watch(currentEventProvider), data: (event) {
+      body: AsyncView(ref.watch(kidsEventProvider), data: (event) {
         if (event == null) return const NoContentNotice();
         return AsyncView(ref.watch(scenesProvider(event.id)), data: (scenes) {
           if (scenes.length < 4) return const CalmNotice(title: 'اللعبة تحتاج أربعة مشاهد معتمدة', icon: Icons.hourglass_empty);
@@ -164,7 +164,7 @@ class _OrderGameScreenState extends ConsumerState<OrderGameScreen> {
                 ),
             ]),
             const SizedBox(height: Space.s24),
-            KidsButton(label: 'تحقّق', icon: Icons.check_rounded, tone: KidsTone.palm, onPressed: full ? () => _check(scenes) : null),
+            KidsButton(label: 'تحقّق', icon: Icons.check_rounded, tone: KidsTone.palm, onPressed: full ? () => _check(event.id, scenes) : null),
           ]);
         });
       }),

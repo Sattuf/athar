@@ -153,7 +153,7 @@ if __name__ == '__main__':
         return cache[book]
 
     witness_pages = {ed: p for ed in source_text.witnesses() if (p := source_text.load_witness(ed)) is not None}
-    bad = 0
+    bad, keys = 0, {}
     entities, load_errs = ents.load()
     entity_errs = load_errs + ents.check(entities)
     print(('FAIL ' if entity_errs else 'ok   ') + f"content/people + content/places ({len(entities)} entities)")
@@ -177,4 +177,13 @@ if __name__ == '__main__':
                 print(f"     {ed} edition (local witness): {found}/{checked} quotes found")
             for x in ww: print('   ~ ' + x)
         bad += bool(e)
+        if doc is not None:
+            keys.setdefault(doc['event'].get('sort_key'), []).append(doc['event']['id'])
+    clash = {k: v for k, v in keys.items() if k is not None and len(v) > 1}
+    for k, v in clash.items():
+        print(f"FAIL events {', '.join(v)} share sort_key {k}: each event needs its own place in the Sira")
+    unordered = keys.get(None, [])
+    if len(files) > 1 and unordered:
+        print(f"FAIL events without sort_key: {', '.join(unordered)} (needed once there is more than one event)")
+    bad += bool(clash) + bool(len(files) > 1 and unordered)
     sys.exit(1 if bad else 0)

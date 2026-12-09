@@ -90,6 +90,7 @@ abstract final class SettingKeys {
   static const reduceMotion = 'reduce_motion'; // bool
   static const narrator = 'narrator'; // bool
   static const readingSpeed = 'reading_speed'; // double, 0.75–1.5
+  static const currentEvent = 'current_event'; // content event id the reader is on (a pack may be gone: fall back)
 }
 
 /// One object that implements every repository over a [UserDatabase].

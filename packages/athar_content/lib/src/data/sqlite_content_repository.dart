@@ -89,6 +89,7 @@ final class SqliteContentRepository implements ContentRepository {
       final r = await event(id);
       if (r case Ok(:final value)) out.add(value);
     }
+    out.sort((a, b) => a.sortKey != b.sortKey ? a.sortKey.compareTo(b.sortKey) : a.id.compareTo(b.id)); // the Sira's order, across packs
     return Ok(out);
   }
 
@@ -105,6 +106,7 @@ final class SqliteContentRepository implements ContentRepository {
       return SiraEvent(
         id: eventId, title: e['title'] as String, summary: e['summary'] as String, summaryRefs: _refs(db, eventId),
         dateHijri: e['date_hijri'] as String?, dateGregorian: e['date_gregorian'] as String?, sections: sections,
+        sortKey: e['sort_key'] as int? ?? 0,
       );
     });
     return switch (r) {

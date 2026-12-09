@@ -9,7 +9,8 @@ import '../../../app/providers.dart';
 import '../../../shared/async_view.dart';
 import '../../../shared/narration.dart';
 
-/// A-Map: atlas style, route per Ibn Isḥāq (21 stations). Schematic until GEO-01 verifies coordinates:
+/// A-Map: atlas style, the route of the current event when it has one (else the first event that has one), as
+/// Ibn Isḥāq gives it. Schematic until GEO-01 verifies coordinates:
 /// every station without verified coordinates is drawn as approximate (hollow marker), never as a precise point.
 class MapScreen extends ConsumerWidget {
   const MapScreen({super.key});
@@ -18,7 +19,7 @@ class MapScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = Theme.of(context).textTheme;
     return SafeArea(
-      child: AsyncView(ref.watch(currentEventProvider), data: (event) {
+      child: AsyncView(ref.watch(mapEventProvider), data: (event) {
         if (event == null) return const NoContentNotice();
         return AsyncView(ref.watch(routeProvider(event.id)), data: (stations) {
           final refs = ref.watch(routeRefsProvider(event.id)).valueOrNull ?? const <SourceRef>[];
@@ -26,7 +27,7 @@ class MapScreen extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(Space.s16, Space.s16, Space.s16, 0),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Semantics(header: true, child: Text('مسار الهجرة', style: t.headlineSmall)),
+                Semantics(header: true, child: Text('المسار · ${event.title}', style: t.headlineSmall)),
                 Text.rich(TextSpan(style: t.bodySmall, children: [
                   TextSpan(text: 'الطريق كما رواه ابن إسحاق · ${stations.length} محطة · مخطط تقريبي حتى تُحقَّق المواضع'),
                   for (final r in refs)

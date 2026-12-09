@@ -28,7 +28,8 @@
       "properties": {
         "id": {"$ref": "#/$defs/id"},
         "status": {"$ref": "#/$defs/status"},
-        "summary_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "minItems": 1}
+        "summary_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "minItems": 1},
+        "sort_key": {"type": "integer", "minimum": 0, "description": "place in the Sira, ascending: the app lists events in this order"}
       }
     },
     "sections": {"type": "array", "items": {"type": "object", "required": ["id", "title"]}},

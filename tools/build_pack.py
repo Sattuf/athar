@@ -62,7 +62,8 @@ def build(src, out_dir, version, drafts, content_root=None):
     s = d['source']
     db.execute('INSERT INTO sources VALUES (?,?,?,?,?)', (s['id'], s['title'], s.get('edition'), s.get('editors'), None))
     # Event approval covers its metadata, summary and route (ADR-0008 §1); people/places have their own (ADR-0009).
-    db.execute('INSERT INTO events VALUES (?,?,?,?,?,?,?,?)', (eid, ev['title'], ev['summary'], ev['date'].get('hijri'), ev['date'].get('gregorian'), ev['date'].get('refers_to'), 0, ev['status']))
+    date = ev.get('date') or {}
+    db.execute('INSERT INTO events VALUES (?,?,?,?,?,?,?,?)', (eid, ev['title'], ev['summary'], date.get('hijri'), date.get('gregorian'), date.get('refers_to'), ev.get('sort_key', 0), ev['status']))
     for r in ev.get('summary_refs', []):
         db.execute('INSERT INTO refs(owner_id,source_id,vol,page,url) VALUES (?,?,?,?,?)', (eid, r['book'], r['vol'], r['page'], r.get('url')))
     for n, sec in enumerate(d['sections']):

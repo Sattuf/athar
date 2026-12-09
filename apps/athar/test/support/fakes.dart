@@ -7,7 +7,8 @@ import 'package:drift/native.dart';
 
 const _ref = SourceRef(sourceId: 'ibn_hisham', vol: 1, page: 480);
 
-/// Small in-memory content set shaped like the Hijra pack (tests never read a real pack).
+/// Small in-memory content set: the Hijra (with story, route, poem) and an earlier event with none of those, so
+/// the app's multi-event paths are exercised (tests never read a real pack).
 final class FakeContent implements ContentRepository {
   FakeContent({this.empty = false});
   final bool empty;
@@ -20,7 +21,24 @@ final class FakeContent implements ContentRepository {
     dateHijri: 'ربيع الأول، 1 هـ',
     dateGregorian: '622م',
     sections: [Section(id: 'hijra.1', title: 'الإذن بالهجرة', order: 1), Section(id: 'hijra.2', title: 'الغار', order: 2)],
+    sortKey: 140,
   );
+
+  /// Earlier in the Sira, so it is first in the list; no story, no route, no poem.
+  static const kEarly = SiraEvent(
+    id: 'mawlid',
+    title: 'المولد والرضاعة',
+    summary: 'وُلد رسول الله ﷺ عام الفيل.',
+    summaryRefs: [_ref],
+    dateHijri: 'عام الفيل',
+    sections: [Section(id: 'mawlid.1', title: 'المولد', order: 1)],
+    sortKey: 10,
+  );
+  static final kEarlyItems = [
+    NarrationItem(id: 'mawlid.1.1', eventId: 'mawlid', sectionId: 'mawlid.1', order: 1, text: 'وُلد رسول الله ﷺ يوم الاثنين.',
+        quote: 'يوم الاثنين', layer: Layer.ishaq, kidsAllowed: true, refs: const [_ref]),
+  ];
+  static const kEarlyPeople = [Person(id: 'halima', name: 'حليمة السعدية', honorific: 'رضي الله عنها')];
 
   static final kItems = [
     for (var s = 1; s <= 2; s++)
@@ -68,24 +86,32 @@ final class FakeContent implements ContentRepository {
   Result<List<T>> _list<T>(List<T> v) => Ok(empty ? <T>[] : v);
 
   @override
-  Future<Result<List<SiraEvent>>> events() async => _list([kEvent]);
+  Future<Result<List<SiraEvent>>> events() async => _list([kEarly, kEvent]);
   @override
-  Future<Result<SiraEvent>> event(String eventId) async => eventId == 'hijra' && !empty ? _ok(FakeContent.kEvent) : Err(NotFound(eventId));
+  Future<Result<SiraEvent>> event(String eventId) async => switch (eventId) {
+        _ when empty => Err(NotFound(eventId)),
+        'hijra' => _ok(FakeContent.kEvent),
+        'mawlid' => _ok(FakeContent.kEarly),
+        _ => Err(NotFound(eventId)),
+      };
+  bool _hijra(String eventId) => eventId == 'hijra';
   @override
-  Future<Result<List<NarrationItem>>> items(String eventId, {ReadingLevel level = ReadingLevel.adult}) async =>
-      _list(level == ReadingLevel.adult ? items_ : items_.where((i) => i.kidsAllowed).toList());
+  Future<Result<List<NarrationItem>>> items(String eventId, {ReadingLevel level = ReadingLevel.adult}) async {
+    final all = _hijra(eventId) ? items_ : kEarlyItems;
+    return _list(level == ReadingLevel.adult ? all : all.where((i) => i.kidsAllowed).toList());
+  }
   List<NarrationItem> get items_ => kItems;
   @override
   Future<Result<NarrationItem>> item(String itemId, {ReadingLevel level = ReadingLevel.adult}) async {
-    final i = items_.where((i) => i.id == itemId).firstOrNull;
+    final i = [...items_, ...kEarlyItems].where((i) => i.id == itemId).firstOrNull;
     return i == null ? Err(NotFound(itemId)) : _ok(i);
   }
 
   @override
-  Future<Result<List<Person>>> people(String eventId) async => _list(FakeContent.kPeople);
+  Future<Result<List<Person>>> people(String eventId) async => _list(_hijra(eventId) ? FakeContent.kPeople : kEarlyPeople);
   @override
   Future<Result<Person>> person(String personId) async {
-    final p = FakeContent.kPeople.where((p) => p.id == personId).firstOrNull;
+    final p = [...FakeContent.kPeople, ...kEarlyPeople].where((p) => p.id == personId).firstOrNull;
     return p == null ? Err(NotFound(personId)) : _ok(p);
   }
 
@@ -93,15 +119,15 @@ final class FakeContent implements ContentRepository {
   Future<Result<List<NarrationItem>>> itemsForPerson(String personId, {ReadingLevel level = ReadingLevel.adult}) async =>
       _list(personId == 'abu_bakr' ? items_.take(2).toList() : const <NarrationItem>[]);
   @override
-  Future<Result<List<Place>>> places(String eventId) async => _list(FakeContent.kPlaces);
+  Future<Result<List<Place>>> places(String eventId) async => _list(_hijra(eventId) ? FakeContent.kPlaces : const <Place>[]);
   @override
-  Future<Result<List<RouteStation>>> route(String eventId) async => _list(FakeContent.kRoute);
+  Future<Result<List<RouteStation>>> route(String eventId) async => _list(_hijra(eventId) ? FakeContent.kRoute : <RouteStation>[]);
   @override
-  Future<Result<List<SourceRef>>> routeRefs(String eventId) async => _list(const [_ref]);
+  Future<Result<List<SourceRef>>> routeRefs(String eventId) async => _list(_hijra(eventId) ? const [_ref] : const <SourceRef>[]);
   @override
-  Future<Result<List<Scene>>> scenes(String eventId) async => _list(FakeContent.kScenes);
+  Future<Result<List<Scene>>> scenes(String eventId) async => _list(_hijra(eventId) ? FakeContent.kScenes : <Scene>[]);
   @override
-  Future<Result<List<Poem>>> poems(String eventId) async => _list(const [kPoem]);
+  Future<Result<List<Poem>>> poems(String eventId) async => _list(_hijra(eventId) ? const [kPoem] : const <Poem>[]);
   @override
   Future<Result<Poem>> poem(String poemId) async => poemId == kPoem.id ? _ok(FakeContent.kPoem) : Err(NotFound(poemId));
   @override

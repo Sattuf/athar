@@ -38,7 +38,7 @@ class _KidsHome extends ConsumerWidget {
     final name = ref.watch(activeProfileProvider).valueOrNull?.displayName;
     return Scaffold(
       body: SafeArea(
-        child: AsyncView(ref.watch(currentEventProvider), data: (event) {
+        child: AsyncView(ref.watch(kidsEventProvider), data: (event) {
           if (event == null) return const NoContentNotice();
           return AsyncView(ref.watch(scenesProvider(event.id)), data: (scenes) {
             final done = ref.watch(completedScenesProvider);
@@ -146,7 +146,7 @@ class _YoungHomeState extends ConsumerState<_YoungHome> {
   @override
   Widget build(BuildContext context) {
     final done = ref.watch(completedScenesProvider);
-    final event = ref.watch(currentEventProvider).valueOrNull;
+    final event = ref.watch(kidsEventProvider).valueOrNull;
     final scenes = event == null ? null : ref.watch(scenesProvider(event.id)).valueOrNull;
     final next = scenes == null ? 0 : nextSceneIndex([for (final s in scenes) s.id], done);
     final buttons = [

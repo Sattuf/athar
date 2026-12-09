@@ -23,7 +23,7 @@ final childSummaryProvider = FutureProvider.family<ChildSummary, String>((ref, p
   final progress = await user.progress.forProfile(profileId);
   final weekAgo = DateTime.now().toUtc().subtract(const Duration(days: 7)).millisecondsSinceEpoch;
   final time = await user.sessions.totalSince(profileId, weekAgo);
-  final event = await ref.watch(currentEventProvider.future);
+  final event = await ref.watch(kidsEventProvider.future);
   final scenes = event == null ? const <Scene>[] : await ref.watch(scenesProvider(event.id).future);
   final done = {for (final p in progress) if (p.kind == ProgressKind.scene && p.completed) p.contentId};
   return ChildSummary(
@@ -94,7 +94,7 @@ class DashboardScreen extends ConsumerWidget {
                     const SizedBox(height: Space.s16),
                     Text('المحطات', style: t.titleMedium),
                     Consumer(builder: (context, ref, _) {
-                      final event = ref.watch(currentEventProvider).valueOrNull;
+                      final event = ref.watch(kidsEventProvider).valueOrNull;
                       final scenes = event == null ? null : ref.watch(scenesProvider(event.id)).valueOrNull;
                       return Column(children: [
                         for (final sc in scenes ?? const <Scene>[])

@@ -8,15 +8,15 @@ import '../../../app/router.dart';
 import '../../../shared/async_view.dart';
 import '../../../shared/narration.dart';
 
-/// People of the event. Names in calligraphy, never an image (rule 1).
+/// People of every event, each once, in the Sira's order. Names in calligraphy, never an image (rule 1).
 class PeopleScreen extends ConsumerWidget {
   const PeopleScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
         appBar: AppBar(leading: const BackOrHome(), title: const Text('الأشخاص')),
-        body: AsyncView(ref.watch(currentEventProvider), data: (event) {
-          if (event == null) return const NoContentNotice();
-          return AsyncView(ref.watch(peopleProvider(event.id)), data: (people) {
+        body: AsyncView(ref.watch(eventsProvider), data: (events) {
+          if (events.isEmpty) return const NoContentNotice();
+          return AsyncView(ref.watch(allPeopleProvider), data: (people) {
             return ListView(padding: const EdgeInsets.all(Space.s16), children: [
               ReadingWidth(
                 child: Column(children: [

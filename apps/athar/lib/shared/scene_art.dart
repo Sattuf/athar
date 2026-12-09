@@ -177,3 +177,33 @@ class _ScenePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _ScenePainter old) => old.scene != scene;
 }
+
+/// The picture at the top of an event: its drawn place when the event has drawn scenes, else its title in
+/// calligraphy on a plain band. Never a person (rule 1).
+class EventBanner extends StatelessWidget {
+  const EventBanner({super.key, required this.title, required this.drawn, this.label});
+  final String title;
+  final bool drawn;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    if (drawn) return SceneArt(scene: -1, adult: true, label: label);
+    final c = Theme.of(context).extension<AdultColors>()!;
+    return Semantics(
+      label: title,
+      excludeSemantics: true,
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: c.bgSunken, border: Border(bottom: BorderSide(color: c.decorGold, width: 2))),
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(Space.s16),
+            child: Text(title,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontFamily: Fonts.adultDisplay, fontSize: AdultType.title * 1.4, color: c.textGold, fontWeight: FontWeight.w700)),
+          ),
+        ),
+      ),
+    );
+  }
+}

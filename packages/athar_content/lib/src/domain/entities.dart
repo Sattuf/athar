@@ -39,8 +39,10 @@ final class Section {
 
 final class SiraEvent {
   const SiraEvent({required this.id, required this.title, required this.summary, required this.summaryRefs,
-      this.dateHijri, this.dateGregorian, required this.sections});
+      this.dateHijri, this.dateGregorian, required this.sections, this.sortKey = 0});
   final String id;
+  /// Place in the Sira, ascending: events are listed in this order (content `event.sort_key`).
+  final int sortKey;
   final String title;
   final String summary;
   final List<SourceRef> summaryRefs;

@@ -12,7 +12,8 @@ import 'support/fakes.dart';
 /// overflow or exceptions (AGENTS.md §1.7).
 void main() {
   const adultRoutes = [
-    '/', '/age', '/adult', '/adult/map', '/adult/bookmarks', '/adult/more', '/adult/event/hijra',
+    '/', '/age', '/adult', '/adult/timeline', '/adult/map', '/adult/bookmarks', '/adult/more', '/adult/event/hijra',
+    '/adult/event/mawlid', '/adult/person/halima',
     '/adult/people', '/adult/person/abu_bakr', '/adult/person/asma', '/adult/poems', '/adult/poem/umm_mabad', '/adult/search',
     '/parents',
   ];
@@ -89,6 +90,51 @@ void main() {
     await tester.runAsync(s.activeAdult);
     await pumpAt(tester, s, '/adult/event/hijra', ThemeMode.light);
     expect(tester.takeException(), isNull);
+    await unmount(tester, s);
+  });
+
+  testWidgets('several events: home and timeline list them in the Sira order, the first is current', (tester) async {
+    final s = TestServices.create();
+    await tester.runAsync(s.activeAdult);
+    await pumpAt(tester, s, '/adult', ThemeMode.light);
+    expect(find.text('أحداث السيرة'), findsOneWidget);
+    final early = tester.getTopLeft(find.text('المولد والرضاعة').last).dy;
+    final later = tester.getTopLeft(find.text('الهجرة إلى المدينة').last).dy;
+    expect(early, lessThan(later));
+    await unmount(tester, s);
+  });
+
+  testWidgets('the event opened last is the one home continues', (tester) async {
+    final s = TestServices.create();
+    await tester.runAsync(s.activeAdult);
+    await tester.runAsync(() => s.repos.write(SettingKeys.currentEvent, 'hijra'));
+    await pumpAt(tester, s, '/adult', ThemeMode.light);
+    final card = find.ancestor(of: find.text('تابع القراءة'), matching: find.byType(Card));
+    expect(find.descendant(of: card, matching: find.text('الهجرة إلى المدينة')), findsWidgets);
+    expect(find.descendant(of: card, matching: find.text('المولد والرضاعة')), findsNothing);
+    await unmount(tester, s);
+  });
+
+  testWidgets('kids only see events with a story; the map only events with a route', (tester) async {
+    final s = TestServices.create();
+    await tester.runAsync(() => s.activeChild(ProfileLevel.kids));
+    await tester.runAsync(() => s.repos.write(SettingKeys.currentEvent, 'mawlid'));
+    await pumpAt(tester, s, '/kids', ThemeMode.light);
+    expect(find.textContaining('المولد'), findsNothing);
+    await unmount(tester, s);
+    final a = TestServices.create();
+    await tester.runAsync(a.activeAdult);
+    await pumpAt(tester, a, '/adult/map', ThemeMode.light);
+    expect(find.textContaining('الهجرة إلى المدينة'), findsWidgets);
+    await unmount(tester, a);
+  });
+
+  testWidgets('people and poems gather every event', (tester) async {
+    final s = TestServices.create();
+    await tester.runAsync(s.activeAdult);
+    await pumpAt(tester, s, '/adult/people', ThemeMode.light);
+    expect(find.text('حليمة السعدية'), findsOneWidget);
+    expect(find.text('أبو بكر الصديق'), findsOneWidget);
     await unmount(tester, s);
   });
 

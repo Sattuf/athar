@@ -5,83 +5,106 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/providers.dart';
+import '../../../app/router.dart';
 import '../../../shared/async_view.dart';
 
-/// A-Timeline: vertical on phone, horizontal ≥ 1024. Dot = event, bar = period, big dot = selected.
-/// No date that the source does not state: only the event's own date is shown; sections carry order, not dates.
+/// A-Timeline: every event of the Sira in the book's order (dot = event, big dot = the one being read). The current
+/// event shows its sections under it. No date that the source does not state: an event without one shows none.
 class TimelineScreen extends ConsumerWidget {
   const TimelineScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = Theme.of(context).textTheme;
+    final current = ref.watch(currentEventProvider).valueOrNull;
     return SafeArea(
-      child: AsyncView(ref.watch(currentEventProvider), data: (event) {
-        if (event == null) return const NoContentNotice();
-        final wide = MediaQuery.sizeOf(context).width >= 1024;
-        final steps = [for (final s in event.sections) s];
+      child: AsyncView(ref.watch(eventsProvider), data: (events) {
+        if (events.isEmpty) return const NoContentNotice();
         return ListView(padding: const EdgeInsets.all(Space.s16), children: [
-          Semantics(header: true, child: Text('الخط الزمني', style: t.headlineSmall)),
-          const SizedBox(height: Space.s4),
-          Text('${event.title} · ${event.dateHijri ?? ''}', style: t.bodyMedium),
-          Text('لا نضع تاريخًا لم يذكره المصدر؛ الأقسام مرتّبة كما في الكتاب.', style: t.bodySmall),
-          const SizedBox(height: Space.s24),
-          if (wide)
-            SizedBox(
-              height: Space.s64 * 2.5,
-              child: Row(children: [for (var i = 0; i < steps.length; i++) Expanded(child: _Step(event: event, s: steps[i], i: i, horizontal: true, last: i == steps.length - 1))]),
-            )
-          else
-            for (var i = 0; i < steps.length; i++) _Step(event: event, s: steps[i], i: i, horizontal: false, last: i == steps.length - 1),
-          const SizedBox(height: Space.s24),
-          const CalmNotice(title: 'أحداث أخرى قريبًا', body: 'يتسع الخط الزمني لبقية السيرة حين تُعتمد أحداثها.', icon: Icons.lock_outline),
+          ReadingWidth(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Semantics(header: true, child: Text('الخط الزمني', style: t.headlineSmall)),
+              const SizedBox(height: Space.s4),
+              Text('${events.length} حدثًا بترتيب السيرة', style: t.bodyMedium),
+              Text('لا نضع تاريخًا لم يذكره المصدر.', style: t.bodySmall),
+              const SizedBox(height: Space.s24),
+              for (var i = 0; i < events.length; i++)
+                _EventStep(event: events[i], first: i == 0, last: i == events.length - 1, current: events[i].id == current?.id),
+            ]),
+          ),
         ]);
       }),
     );
   }
 }
 
-class _Step extends StatelessWidget {
-  const _Step({required this.event, required this.s, required this.i, required this.horizontal, required this.last});
+class _EventStep extends ConsumerWidget {
+  const _EventStep({required this.event, required this.first, required this.last, required this.current});
   final SiraEvent event;
-  final Section s;
-  final int i;
-  final bool horizontal, last;
+  final bool first, last, current;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final c = Theme.of(context).extension<AdultColors>()!;
     final t = Theme.of(context).textTheme;
-    final selected = i == 0;
-    final dotSize = selected ? Space.s24 : Space.s16;
-    final dot = Container(
-      width: dotSize,
-      height: dotSize,
-      decoration: BoxDecoration(color: selected ? c.actionPrimary : c.bgSurface, shape: BoxShape.circle, border: Border.all(color: c.actionPrimary, width: 2)),
-    );
-    final line = Container(color: c.borderStrong, width: horizontal ? null : 2, height: horizontal ? 2 : null);
-    final label = Column(crossAxisAlignment: horizontal ? CrossAxisAlignment.center : CrossAxisAlignment.start, children: [
-      Text(s.title, style: t.titleMedium, textAlign: horizontal ? TextAlign.center : TextAlign.start),
-      Text('القسم ${i + 1}', style: t.bodySmall),
-    ]);
-    final tap = InkWell(onTap: () => context.push('/adult/event/${event.id}'), child: Padding(padding: const EdgeInsets.all(Space.s8), child: label));
-    if (horizontal) {
-      return Column(children: [
-        SizedBox(height: Space.s24, child: Row(children: [Expanded(child: i == 0 ? const SizedBox() : line), dot, Expanded(child: last ? const SizedBox() : line)])),
-        tap,
-      ]);
+    final dotSize = current ? Space.s24 : Space.s16;
+    final line = Container(color: c.borderStrong, width: 2);
+    final date = [event.dateHijri, event.dateGregorian].whereType<String>().where((s) => s.isNotEmpty).join(' · '); // hijri first
+    void open() {
+      selectEvent(ref, event.id);
+      context.push('/adult/event/${event.id}');
     }
+
     return IntrinsicHeight(
       child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         SizedBox(
           width: Space.s32,
           child: Column(children: [
-            SizedBox(height: Space.s12, child: i == 0 ? null : Center(child: line)),
-            dot,
+            SizedBox(height: Space.s12, child: first ? null : Center(child: line)),
+            Container(
+              width: dotSize,
+              height: dotSize,
+              decoration: BoxDecoration(
+                color: current ? c.actionPrimary : c.bgSurface,
+                shape: BoxShape.circle,
+                border: Border.all(color: c.actionPrimary, width: 2),
+              ),
+            ),
             Expanded(child: last ? const SizedBox() : Center(child: line)),
           ]),
         ),
-        Expanded(child: Padding(padding: const EdgeInsets.only(bottom: Space.s16), child: tap)),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: Space.s12),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Semantics(
+                button: true,
+                label: '${event.title}${current ? '، تقرأه الآن' : ''}',
+                excludeSemantics: true,
+                child: InkWell(
+                  onTap: open,
+                  borderRadius: BorderRadius.circular(Radii.adultMd),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: Sizes.touchAdult),
+                    child: Padding(
+                      padding: const EdgeInsets.all(Space.s8),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(event.title, style: t.titleMedium?.copyWith(fontWeight: current ? FontWeight.w700 : null)),
+                        if (date.isNotEmpty) Text(date, style: t.bodySmall),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
+              if (current)
+                for (final s in event.sections)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(start: Space.s16),
+                    child: Text('• ${s.title}', style: t.bodySmall),
+                  ),
+            ]),
+          ),
+        ),
       ]),
     );
   }
