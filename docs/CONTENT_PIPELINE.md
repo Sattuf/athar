@@ -33,6 +33,28 @@ python tools/validate_content.py --require-sources
 | not found | **error**: wrong page or altered quote; the validator names the page where it actually is, if any |
 | poem verse not found | warning only: verses may have variant readings (`aqwal`) |
 
+## Author's helper
+Paste the quote as it is in the book; the helper finds the page, suggests the layer and drafts the item:
+
+```bash
+python tools/author.py find "لا تعجل لعل الله يجعل لك صاحبا"          # ج1 ص480  الطبقة المقترحة: قال ابن إسحاق
+python tools/author.py add hijra exit "<quote>" --text "<our wording>"   # prints the draft item
+python tools/author.py add hijra exit "<quote>" --text "…" --write       # appends it to sections/exit.json
+python tools/author.py check hijra                                       # items whose layer differs from the marker
+```
+
+- **Page:** every place the quote is (after normalisation, «…» for elisions); two pages when it runs over. A quote
+  found in several places needs `--page vol/page`.
+- **Layer:** the last «قال ابن إسحاق:» / «قال ابن هشام:» before the quote (a marker followed by a colon or comma;
+  an aside such as «فيما قال ابن هشام» does not count), or `poetry` when the quote is a verse or half a verse.
+  `aqwal` is never guessed. On the Hijra it agrees with 32 of the 33 items written by hand; the remaining one is
+  review question 9.
+- **Item:** next free id in the section (never reuses one), refs with the Shamela link when the volume's existing
+  links give one page offset, `people`/`places` named in the text (أبو/أبي/أبا, attached و ف ب ل ك; short
+  ambiguous names such as «علي» are left to the author), `status: draft`. It warns when ﷺ is missing.
+
+Everything is a suggestion to check against the page; the validator and the reviewer still decide.
+
 ## Review report (for the sharia reviewer)
 Every CI run on a pull request writes a summary table on the run's page and attaches the **review-report** artifact
 (kept 14 days): one HTML page per event, offline, RTL, light and dark. For each narration it shows our wording and

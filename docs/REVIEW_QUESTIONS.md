@@ -12,5 +12,6 @@ Answer in a PR that updates `content/events/hijra/` (statuses in `sections/*.jso
 | 6 | «ذات النطاق» or «ذات النطاقين» in kids' text? | 2.7 | «ذات النطاقين», adults see both |
 | 7 | Stay in Qubāʾ: use Ibn Isḥāq's four days with «فيه أقوال»? | 5.6 | yes |
 | 8 | Which edition do we show as the visible citation? | all | al-Saqqa et al., with edition in the source sheet |
+| 9 | Layer of 5.1 (arrival at Qubāʾ, 12 Rabīʿ I): the route passage containing the quote opens with «قال ابن هشام: ثم هبط بهما العرج…» (vol 1 p 492), the item says `ishaq`. `hisham`, or `ishaq` because Ibn Isḥāq gives the same date elsewhere? | 5.1 | reviewer decides; found by `tools/author.py check hijra` |
 
 Also needed: «الدروس» for the event (REV-02), and the per-verse decision for any future poem (e.g. al-Būṣīrī's Burda).
