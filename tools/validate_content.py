@@ -4,6 +4,7 @@ Exit code 1 on any error. Rules marked [CONTENT-POLICY] come from docs/PRODUCT.m
 import json, re, sys, glob, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import source_text  # noqa: E402
+import entities as ents  # noqa: E402
 try:
     import jsonschema
 except ImportError:
@@ -52,6 +53,19 @@ def check_quotes(d, pages_for):
     return errs, warns, n
 
 
+def check_entity_refs(d, entities):
+    """Event people/places resolve to shared entity files; item links stay inside the event's lists (ADR-0009)."""
+    errs = []
+    for kind in ('people', 'places'):
+        for x in d[kind]:
+            if x not in entities: errs.append(f"{kind}: unknown {x} (add content/{kind}/{x.split('.', 1)[1]}.json)")
+        listed = set(d[kind])
+        for it in d['items']:
+            for x in it.get(kind, []):
+                if x not in listed: errs.append(f"item {it['id']}: {x} is not in the event's {kind}")
+    return errs
+
+
 def check(path):
     errs = []
     with open(path, encoding='utf-8') as f:
@@ -80,8 +94,7 @@ def check(path):
             elif NO_SALAWAT.search(sc['text'][lvl]): errs.append(f"scene {sc['id']}/{lvl}: missing ﷺ [CONTENT-POLICY]")
     for x in d.get('kids_rules', {}).get('exclude_items_for_kids', []):
         if x not in known: errs.append(f"kids_rules: unknown item {x}")
-    pids = [p['id'] for p in d['people']] + [p['id'] for p in d['places']]
-    if len(pids) != len(set(pids)): errs.append("duplicate person/place ids")
+    errs += check_entity_refs(d, ents.load()[0])
     if NO_SALAWAT.search(d['event']['summary']): errs.append("event summary: missing ﷺ [CONTENT-POLICY]")
     st = d.get('route', {}).get('stations', [])
     if st and [s['order'] for s in st] != list(range(1, len(st) + 1)):
@@ -100,6 +113,11 @@ if __name__ == '__main__':
         return cache[book]
 
     bad = 0
+    entities, load_errs = ents.load()
+    entity_errs = load_errs + ents.check(entities)
+    print(('FAIL ' if entity_errs else 'ok   ') + f"content/people + content/places ({len(entities)} entities)")
+    for x in entity_errs: print('   - ' + x)
+    bad += bool(entity_errs)
     for f in files:
         e = check(f)
         if not e:

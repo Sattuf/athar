@@ -6,6 +6,7 @@ A release build of an event whose own status is not approved writes NO pack (exi
 import json, sqlite3, sys, os, re, hashlib, argparse, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arabic_normalize import normalize
+import entities as ents
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA_VERSION = 1
 PACK_ID = re.compile(r'^[a-z0-9-]+$')
@@ -29,14 +30,23 @@ def _coords(obj):
     return None, None
 
 
-def build(src, out_dir, version, drafts):
+def build(src, out_dir, version, drafts, content_root=None):
+    """content_root: folder holding people/ and places/ (default: the repo's content/)."""
     with open(src, encoding='utf-8') as f:
         d = json.load(f)
+    shared, load_errs = ents.load(content_root or ents.CONTENT)
+    if load_errs: raise ValueError('; '.join(load_errs))
+    missing = [x for x in d['people'] + d['places'] if x not in shared]
+    if missing: raise ValueError(f'unknown people/places: {missing}')
     ev = d['event']; eid = ev['id']
     if not PACK_ID.match(eid): raise ValueError(f'event id {eid!r} must match {PACK_ID.pattern} (it becomes a file name)')
     if not SEMVER.match(version): raise ValueError(f'version {version!r} is not semver')
     if not drafts and ev['status'] != 'approved':
         raise NotReleasable(f"event {eid}: status is {ev['status']!r}, not 'approved' - no release pack")
+    # ADR-0009: shared people/places carry their own review; an approved event cannot ship with unreviewed ones.
+    unreviewed = [x for x in d['people'] + d['places'] if shared[x]['status'] != 'approved']
+    if not drafts and unreviewed:
+        raise NotReleasable(f"event {eid}: people/places not approved yet: {unreviewed} - no release pack")
     ok = (lambda s: True) if drafts else (lambda s: s == 'approved')
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, f'{eid}-{version}.db')
@@ -50,7 +60,7 @@ def build(src, out_dir, version, drafts):
     db.executemany('INSERT INTO meta VALUES (?,?)', meta.items())
     s = d['source']
     db.execute('INSERT INTO sources VALUES (?,?,?,?,?)', (s['id'], s['title'], s.get('edition'), s.get('editors'), None))
-    # Event approval covers its metadata, summary, people, places and route (ADR-0008 §1).
+    # Event approval covers its metadata, summary and route (ADR-0008 §1); people/places have their own (ADR-0009).
     db.execute('INSERT INTO events VALUES (?,?,?,?,?,?,?,?)', (eid, ev['title'], ev['summary'], ev['date'].get('hijri'), ev['date'].get('gregorian'), ev['date'].get('refers_to'), 0, ev['status']))
     for r in ev.get('summary_refs', []):
         db.execute('INSERT INTO refs(owner_id,source_id,vol,page,url) VALUES (?,?,?,?,?)', (eid, r['book'], r['vol'], r['page'], r.get('url')))
@@ -65,13 +75,17 @@ def build(src, out_dir, version, drafts):
         for r in it['refs']:
             db.execute('INSERT INTO refs(owner_id,source_id,vol,page,url) VALUES (?,?,?,?,?)', (gid, r['book'], r['vol'], r['page'], r.get('url')))
         db.execute('INSERT INTO search VALUES (?,?,?)', (normalize(it['text'] + ' ' + it['quote']), 'item', gid))
-    for p in d['people']:
+    for p in (shared[x] for x in d['people']):
         db.execute('INSERT INTO people VALUES (?,?,?,?)', (p['id'], p['name'], p.get('honorific') if p.get('honorific') != 'to_review' else None, None))
-        db.execute('INSERT INTO search VALUES (?,?,?)', (normalize(p['name']), 'person', p['id']))
-    for p in d['places']:
+        db.execute('INSERT INTO search VALUES (?,?,?)', (normalize(' '.join([p['name'], *p.get('aka', [])])), 'person', p['id']))
+    for p in (shared[x] for x in d['places']):
         lat, lng = _coords(p)
         db.execute('INSERT INTO places(id,name,lat,lng,coords_status) VALUES (?,?,?,?,?)', (p['id'], p['name'], lat, lng, p.get('coords_status', 'to_research')))
-        db.execute('INSERT INTO search VALUES (?,?,?)', (normalize(p['name']), 'place', p['id']))
+        db.execute('INSERT INTO search VALUES (?,?,?)', (normalize(' '.join([p['name'], *p.get('aka', [])])), 'place', p['id']))
+    for it in d['items']:   # CNT-03 links, only for shipped items
+        if it['id'] not in shipped: continue
+        for x in it.get('people', []): db.execute('INSERT INTO item_people VALUES (?,?)', (f"{eid}.{it['id']}", x))
+        for x in it.get('places', []): db.execute('INSERT INTO item_places VALUES (?,?)', (f"{eid}.{it['id']}", x))
     for r in d.get('route', {}).get('refs', []):   # the route's citation, owner '<event>.route'
         db.execute('INSERT INTO refs(owner_id,source_id,vol,page,url) VALUES (?,?,?,?,?)', (f'{eid}.route', r['book'], r['vol'], r['page'], r.get('url')))
     for st in d.get('route', {}).get('stations', []):

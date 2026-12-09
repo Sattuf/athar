@@ -26,7 +26,7 @@ See `content/db/content_schema.sql` (schema_version 1). Key tables:
 - `meta` — pack_id, pack_version, schema_version, built_at, include_drafts, events (JSON array of the event ids in the pack — the app maps event → pack from this, never from the pack id).
 - `events`, `sections`, `items` (text = our wording, quote = verbatim lafz, `layer`, `kids_allowed`, `status`).
 - `refs` — `(owner_id, source_id, vol, page, url)`; many per item; also used by events and poems.
-- `people`, `places`, `item_people`, `item_places` (join tables to fill in task CNT-03).
+- `people`, `places` — built from the shared files `content/people/*.json` and `content/places/*.json` (ADR-0009); `item_people`, `item_places` from each item's `people` / `places` lists (task CNT-03).
 - `route_stations` — ordered stations; `names` is a JSON array: first = primary, others = variants (فيه أقوال). Coordinates nullable with `coords_status`.
 - `scenes`, `scene_texts` (young/kids/teen), `scene_items`.
 - `poems`, `verses` (`aqwal` flag, `sharh`).
@@ -34,7 +34,7 @@ See `content/db/content_schema.sql` (schema_version 1). Key tables:
 - `search` — FTS5 **trigram** over normalized text.
 
 ### Release rule
-Release packs contain only `status = 'approved'`. **An event that is not approved produces no release pack at all**: event approval covers its summary, people, places and route (ADR-0008). Items and poems are gated one by one; a scene ships only if all its items are approved. `meta.include_drafts = 'true'` packs must never be bundled in a store build (CI fails the build — task DEV-03).
+Release packs contain only `status = 'approved'`. **An event that is not approved produces no release pack at all**: event approval covers its summary and route (ADR-0008), and every person and place it references must be approved in its own file (ADR-0009). Items and poems are gated one by one; a scene ships only if all its items are approved. `meta.include_drafts = 'true'` packs must never be bundled in a store build (CI fails the build — task DEV-03).
 
 ## 3. User DB schema (Drift, schemaVersion 1)
 

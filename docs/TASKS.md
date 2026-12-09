@@ -24,7 +24,9 @@ Each task: ID · role · depends on · done when. Open one GitHub issue per task
 | DB-05 | database | User repositories: profiles, progress, bookmarks, sessions, settings (interfaces in domain, Drift impl) | DB-01 | fakes for tests provided |
 | DB-06 | database | Search ranking (kind order, then BM25 within kind); short-token LIKE path | DB-04 | ranking test with 10 queries |
 | DB-07 | database | Pack update flow per ADR-0008 §3 (signed index, no downgrade, versioned files, rollback) behind a feature flag; adult/parent only | DB-03, DEV-07 | failure-injection tests, works on Windows with the old pack open |
-| CNT-03 | content | Fill `item_people` / `item_places` links in JSON + builder | — | every item linked |
+| CNT-03 | content | Fill each item's `people` / `places` lists (builder and validator ready, ADR-0009) | — | every item linked |
+| CNT-04 | sharia-reviewer | Review the 21 shared people/places (`content/people`, `content/places`): names, honorifics (2 are `to_review`) | — | all `approved` |
+| CNT-05 | content | Research coordinates for places with a named source (`coords_source`) | — | no `to_research` left |
 
 ## Phase 2 — Design system (weeks 1–3, parallel)
 

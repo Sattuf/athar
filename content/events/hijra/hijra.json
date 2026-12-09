@@ -1098,104 +1098,29 @@
   }
  ],
  "people": [
-  {
-   "id": "person.abubakr",
-   "name": "أبو بكر الصديق",
-   "honorific": "رضي الله عنه"
-  },
-  {
-   "id": "person.ali",
-   "name": "علي بن أبي طالب",
-   "honorific": "رضي الله عنه"
-  },
-  {
-   "id": "person.asma",
-   "name": "أسماء بنت أبي بكر",
-   "honorific": "رضي الله عنها"
-  },
-  {
-   "id": "person.aisha",
-   "name": "عائشة أم المؤمنين",
-   "honorific": "رضي الله عنها"
-  },
-  {
-   "id": "person.abdullah-ibn-abubakr",
-   "name": "عبد الله بن أبي بكر",
-   "honorific": "رضي الله عنه"
-  },
-  {
-   "id": "person.amir-ibn-fuhayra",
-   "name": "عامر بن فهيرة",
-   "honorific": "رضي الله عنه"
-  },
-  {
-   "id": "person.ibn-uraiqit",
-   "name": "عبد الله بن أرقط",
-   "honorific": null
-  },
-  {
-   "id": "person.suraqa",
-   "name": "سراقة بن مالك بن جعشم",
-   "honorific": "رضي الله عنه"
-  },
-  {
-   "id": "person.aws-ibn-hujr",
-   "name": "أوس بن حجر الأسلمي",
-   "honorific": "to_review"
-  },
-  {
-   "id": "person.kulthum-ibn-hidm",
-   "name": "كلثوم بن هدم",
-   "honorific": "to_review"
-  },
-  {
-   "id": "person.abu-ayyub",
-   "name": "أبو أيوب خالد بن زيد",
-   "honorific": "رضي الله عنه"
-  },
-  {
-   "id": "person.abu-jahl",
-   "name": "أبو جهل بن هشام",
-   "honorific": null
-  }
+  "person.abubakr",
+  "person.ali",
+  "person.asma",
+  "person.aisha",
+  "person.abdullah-ibn-abubakr",
+  "person.amir-ibn-fuhayra",
+  "person.ibn-uraiqit",
+  "person.suraqa",
+  "person.aws-ibn-hujr",
+  "person.kulthum-ibn-hidm",
+  "person.abu-ayyub",
+  "person.abu-jahl"
  ],
  "places": [
-  {
-   "id": "place.makkah",
-   "name": "مكة"
-  },
-  {
-   "id": "place.dar-alnadwa",
-   "name": "دار الندوة"
-  },
-  {
-   "id": "place.abubakr-house",
-   "name": "بيت أبي بكر وخوخته"
-  },
-  {
-   "id": "place.thawr-cave",
-   "name": "غار ثور"
-  },
-  {
-   "id": "place.umm-maabad",
-   "name": "خيمتا أم معبد"
-  },
-  {
-   "id": "place.alarj",
-   "name": "العرج"
-  },
-  {
-   "id": "place.quba",
-   "name": "قباء"
-  },
-  {
-   "id": "place.ranuna",
-   "name": "بطن وادي رانوناء"
-  },
-  {
-   "id": "place.mirbad",
-   "name": "المربد، موضع المسجد"
-  }
+  "place.makkah",
+  "place.dar-alnadwa",
+  "place.abubakr-house",
+  "place.thawr-cave",
+  "place.umm-maabad",
+  "place.alarj",
+  "place.quba",
+  "place.ranuna",
+  "place.mirbad"
  ],
  "kids_rules": {
   "exclude_items_for_kids": [

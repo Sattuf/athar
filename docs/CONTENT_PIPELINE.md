@@ -47,9 +47,10 @@ python tools/validate_content.py --require-sources
 ## Adding a new event (no code change)
 1. Copy `content/events/hijra/` to `content/events/<id>/`; keep the schema.
 2. Research in the source (Shamela edition 23833 for Ibn Hishām); every item: our wording + verbatim quote + vol/page + layer.
-3. Write the three kids levels for each scene; propose `kids_rules`.
-4. Open the PR with the "محتوى جديد" template. CI validates; reviewer reviews.
-5. Bundle the pack id in `apps/athar/assets/packs/` (task DEV-05 automates this from the release).
+3. People and places: reuse the existing `content/people/*.json` / `content/places/*.json` by id, or add one file per new entity (ADR-0009); list each item's `people` / `places`.
+4. Write the three kids levels for each scene; propose `kids_rules`.
+5. Open the PR with the "محتوى جديد" template. CI validates; reviewer reviews.
+6. Bundle the pack id in `apps/athar/assets/packs/` (task DEV-05 automates this from the release).
 
 ## Corrections from the public
 Anyone can open an issue with the «تصحيح محتوى» template (item id, what is wrong, source + page). A maintainer turns it into a PR; the same review applies.
