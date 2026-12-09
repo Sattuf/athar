@@ -2,6 +2,8 @@
 """Validate every content file. Run in CI on every PR touching content/.
 Exit code 1 on any error. Rules marked [CONTENT-POLICY] come from docs/PRODUCT.md and are non-negotiable."""
 import json, re, sys, glob, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import source_text  # noqa: E402
 try:
     import jsonschema
 except ImportError:
@@ -12,6 +14,43 @@ with open(os.path.join(ROOT, 'content/schema/event.schema.json'), encoding='utf-
     SCHEMA = json.load(_f)
 # النبي / رسول الله in OUR wording must be followed by ﷺ (harakat allowed in between). Quotes from the book are exempt.
 NO_SALAWAT = re.compile(r'(?:النبي|رسول الله)[ً-ْ]*(?!\s*ﷺ)(?=\s|$|[،.؛:!؟»)])')
+
+def check_quotes(d, pages_for):
+    """[QUOTES] every item quote must be on its cited page; poem verses are checked too (warnings: variant readings).
+    Returns (errors, warnings, counts). pages_for(book) -> {(vol, page): text} or None when the source is not fetched."""
+    errs, warns, n = [], [], {'ok': 0, 'spills': 0, 'missing': 0, 'unchecked': 0}
+
+    def cited(refs):
+        by_book = {}
+        for r in refs:
+            by_book.setdefault(r['book'], []).append((r['vol'], r['page']))
+        return by_book
+
+    for it in d['items']:
+        for book, pp in cited(it['refs']).items():
+            pages = pages_for(book)
+            if pages is None:
+                n['unchecked'] += 1
+                continue
+            verdict, where = source_text.locate(it['quote'], pages, pp)
+            n[verdict] += 1
+            if verdict == 'spills':
+                warns.append(f"item {it['id']}: quote continues on {where[0][0]}/{where[0][1]} — cite both pages")
+            elif verdict == 'missing':
+                hint = f" (found on {', '.join(f'{v}/{p}' for v, p in where)})" if where else ''
+                errs.append(f"item {it['id']}: quote not found on {book} {', '.join(f'{v}/{p}' for v, p in pp)}{hint} [QUOTES]")
+    for poem in d.get('poems', []):
+        for book, pp in cited(poem['refs']).items():
+            pages = pages_for(book)
+            if pages is None:
+                continue
+            for i, v in enumerate(poem['verses'], 1):
+                for half in ('sadr', 'ajuz'):
+                    if source_text.locate(v[half], pages, pp)[0] == 'missing':
+                        warns.append(f"{poem['id']} verse {i} {half}: not found verbatim on cited pages"
+                                     + (' (marked aqwal)' if v.get('aqwal') else ''))
+    return errs, warns, n
+
 
 def check(path):
     errs = []
@@ -50,11 +89,30 @@ def check(path):
     return errs
 
 if __name__ == '__main__':
-    files = sys.argv[1:] or sorted(glob.glob(os.path.join(ROOT, 'content/events/*/*.json')))
+    args = sys.argv[1:]
+    require = '--require-sources' in args
+    files = [a for a in args if not a.startswith('--')] or sorted(glob.glob(os.path.join(ROOT, 'content/events/*/*.json')))
+    cache = {}
+
+    def pages_for(book):
+        if book not in cache:
+            cache[book] = source_text.load(book)
+        return cache[book]
+
     bad = 0
     for f in files:
         e = check(f)
+        if not e:
+            with open(f, encoding='utf-8') as fh:
+                qe, qw, n = check_quotes(json.load(fh), pages_for)
+            e += qe
+            if n['unchecked'] and require:
+                e.append(f"{n['unchecked']} quotes unchecked: source not fetched (python tools/source_text.py fetch)")
         print(('FAIL ' if e else 'ok   ') + os.path.relpath(f, ROOT))
         for x in e: print('   - ' + x)
+        if not e:
+            print(f"     quotes: {n['ok']} on page, {n['spills']} continue on next page, {n['missing']} not found"
+                  + (f", {n['unchecked']} unchecked (source not fetched)" if n['unchecked'] else ''))
+            for x in qw: print('   ~ ' + x)
         bad += bool(e)
     sys.exit(1 if bad else 0)

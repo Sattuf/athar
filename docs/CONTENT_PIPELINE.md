@@ -15,6 +15,24 @@ flowchart LR
   I --> J[App: bundled in next build<br/>or downloaded when online]
 ```
 
+## Quote verification (automatic)
+Every `quote` is checked against the **printed page** it cites. The text of the edition (Ibn Hishām, al-Saqqā,
+al-Ḥalabī 1955 = Shamela 23833) comes from the OpenITI corpus, pinned to a commit and a sha256 in
+`content/sources/sources.json`. It is fetched, never committed (`content/sources/_import/` is git-ignored until the
+licence is confirmed, LEG-01):
+
+```bash
+python tools/source_text.py fetch
+python tools/validate_content.py --require-sources
+```
+
+| Result | Meaning |
+| --- | --- |
+| on page | every fragment of the quote (split at «…») is on the cited page(s), in order, after Arabic normalisation |
+| continues on next page | warning: add the next page to `refs` |
+| not found | **error**: wrong page or altered quote; the validator names the page where it actually is, if any |
+| poem verse not found | warning only: verses may have variant readings (`aqwal`) |
+
 ## Status lifecycle
 `draft` → `in_review` (PR open, reviewer assigned) → `approved` (reviewer only) or `rejected`. Editing an approved item's `text`, `quote`, `layer` or `refs` resets it to `in_review` — CI enforces this by comparing with `main` (task DEV-04).
 

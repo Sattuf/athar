@@ -31,7 +31,8 @@ Needs Flutter 3.47+ (stable), Python 3.10+, and on Windows "Desktop development 
 
 ```bash
 pip install -r tools/requirements.txt
-python3 -m pytest tools/tests && python3 tools/validate_content.py
+python3 tools/source_text.py fetch          # source text for quote checks (not committed)
+python3 -m pytest tools/tests && python3 tools/validate_content.py --require-sources
 
 # Dev pack → bundled into the app. --include-drafts is for local preview only:
 # a release build refuses draft packs and shows a gold «نسخة معاينة» banner in debug/profile.
@@ -48,7 +49,7 @@ Built packs are never committed (`apps/athar/assets/packs/` is ignored); they ar
 
 | What | Command |
 | --- | --- |
-| Content + pack builder | `python3 -m pytest tools/tests` (20) |
+| Content, quotes on their page, pack builder | `python3 -m pytest tools/tests` (29) |
 | Repositories, installer (ADR-0008), normalisation | `dart test` in `packages/athar_content`, `athar_user_data`, `athar_core` |
 | Contrast (WCAG AA) | `flutter test` in `packages/athar_design_system` |
 | Every route at 360 px, RTL, light + dark; game rules; parent gate | `flutter test` in `apps/athar` (72) |

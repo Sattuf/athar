@@ -15,3 +15,6 @@ apps/athar/assets/packs/*
 *.jks
 *.keystore
 key.properties
+
+# raw source exports stay local until their licence is confirmed
+content/sources/_import/
