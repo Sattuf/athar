@@ -5,7 +5,7 @@ flowchart LR
   A[Author: research in the source<br/>edit content/events/x/x.json] --> B[Pull request]
   B --> C{CI: validate_content.py<br/>+ pytest tools/tests}
   C -- fail --> A
-  C -- pass --> D[CI attaches a dev pack<br/>+ preview]
+  C -- pass --> D[CI attaches a dev pack<br/>+ review report]
   D --> E{Sharia reviewer<br/>CODEOWNERS on content/**}
   E -- changes requested --> A
   E -- approves: sets status approved<br/>+ reviewed_by --> F[Merge to main]
@@ -32,6 +32,21 @@ python tools/validate_content.py --require-sources
 | continues on next page | warning: add the next page to `refs` |
 | not found | **error**: wrong page or altered quote; the validator names the page where it actually is, if any |
 | poem verse not found | warning only: verses may have variant readings (`aqwal`) |
+
+## Review report (for the sharia reviewer)
+Every CI run on a pull request writes a summary table on the run's page and attaches the **review-report** artifact
+(kept 14 days): one HTML page per event, offline, RTL, light and dark. For each narration it shows our wording and
+the quote on one side and, on the other, the printed text around the quote with the quote highlighted (whole page one
+click away on Shamela), its layer, status and verdict. What the pull request added or edited is marked and listed at
+the top, so the reviewer starts there. Poems show each verse half; the people/places table shows honorifics, status
+and which items link to them.
+
+```bash
+python tools/review_report.py --base origin/main      # → build/review/<event>.html + summary.md
+```
+
+The excerpt is a window around the quote (300 characters each side), not the whole page, until the edition's
+licence is confirmed (LEG-01).
 
 ## Status lifecycle
 `draft` → `in_review` (PR open, reviewer assigned) → `approved` (reviewer only) or `rejected`. Editing an approved item's `text`, `quote`, `layer` or `refs` resets it to `in_review` — CI enforces this by comparing with `main` (task DEV-04).

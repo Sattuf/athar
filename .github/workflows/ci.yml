@@ -8,6 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }  # the review report compares with the PR's base branch
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r tools/requirements.txt
@@ -16,6 +17,15 @@ jobs:
       - run: python -m pytest -q tools/tests
       - name: Validate content (every quote must be on its cited page)
         run: python tools/validate_content.py --require-sources
+      - name: Review report (each narration beside its source page)
+        if: always()
+        env: { BASE_REF: "${{ github.base_ref }}" }
+        run: |
+          python tools/review_report.py --out build/review ${BASE_REF:+--base "origin/$BASE_REF"}
+          cat build/review/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: review-report, path: build/review, retention-days: 14 }
       - name: Build dev packs (preview for reviewers)
         run: |
           for f in content/events/*/*.json; do python tools/build_pack.py "$f" build/packs --include-drafts; done

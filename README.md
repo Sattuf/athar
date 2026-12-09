@@ -49,7 +49,7 @@ Built packs are never committed (`apps/athar/assets/packs/` is ignored); they ar
 
 | What | Command |
 | --- | --- |
-| Content, quotes on their page, shared entities, pack builder | `python3 -m pytest tools/tests` (38) |
+| Content, quotes on their page, shared entities, pack builder, review report | `python3 -m pytest tools/tests` (48) |
 | Repositories, installer (ADR-0008), normalisation | `dart test` in `packages/athar_content`, `athar_user_data`, `athar_core` |
 | Contrast (WCAG AA) | `flutter test` in `packages/athar_design_system` |
 | Every route at 360 px, RTL, light + dark; game rules; parent gate | `flutter test` in `apps/athar` (72) |

@@ -63,7 +63,7 @@ Build in this order; each = one PR with goldens + screenshot vs `docs/screens/`.
 
 | ID | Role | Task |
 | --- | --- | --- |
-| REV-01 | sharia reviewer | Answer the 8 questions in the content doc; set statuses in `hijra.json` via PR |
+| REV-01 | sharia reviewer | Answer the 8 questions in the content doc; set statuses in `hijra.json` via PR (use the **review-report** artifact of the PR's CI run) |
 | REV-02 | sharia reviewer | Write/approve «الدروس» for the event (marked as our wording) |
 | CNT-01 | content | Sharḥ for the poem verses from a named source with refs |
 | GEO-01 | content | Research coordinates for 21 route stations from كتب البلدان; mark `verified` / `approximate` with refs |
