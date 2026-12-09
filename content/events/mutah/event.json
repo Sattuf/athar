@@ -1,0 +1,53 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "mutah",
+  "sort_key": 210,
+  "title": "غزوة مؤتة",
+  "summary": "بعث رسول الله ﷺ في جمادى الأولى سنة ثمان جيشًا من ثلاثة آلاف إلى الشام، وأمّر عليهم زيد بن حارثة ثم جعفرًا ثم عبد الله بن رواحة، فلقوا جموع هرقل عند مؤتة، فاستشهد الأمراء الثلاثة، وانصرف خالد بن الوليد بالناس.",
+  "status": "draft",
+  "date": {
+   "hijri": "جمادى الأولى، السنة الثامنة من الهجرة",
+   "refers_to": "بعث مؤتة"
+  },
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 2,
+    "page": 373
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "army",
+   "title": "البعث والأمراء"
+  },
+  {
+   "id": "battle",
+   "title": "يوم مؤتة"
+  },
+  {
+   "id": "return",
+   "title": "العودة"
+  }
+ ],
+ "people": [
+  "person.zayd",
+  "person.jafar",
+  "person.ibn-rawaha",
+  "person.khalid"
+ ],
+ "places": [
+  "place.madinah",
+  "place.mutah"
+ ]
+}

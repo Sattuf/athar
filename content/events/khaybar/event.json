@@ -1,0 +1,53 @@
+{
+ "$schema_note": "status: draft → in_review → approved (set by the sharia reviewer). Only 'approved' items ship.",
+ "source": {
+  "id": "ibn-hisham",
+  "title": "السيرة النبوية لابن هشام",
+  "edition": "al-saqqa",
+  "editors": "مصطفى السقا، إبراهيم الأبياري، عبد الحفيظ شلبي",
+  "shamela_book": 23833
+ },
+ "event": {
+  "id": "khaybar",
+  "sort_key": 200,
+  "title": "فتح خيبر",
+  "summary": "خرج رسول الله ﷺ في بقية المحرم سنة سبع إلى خيبر، فحاصر حصونها حتى فتحها الله على يد علي بن أبي طالب، وصالح أهلها على النصف من ثمارها، وقدم عليه جعفر من الحبشة يوم فتحها.",
+  "status": "draft",
+  "date": {
+   "hijri": "المحرم، السنة السابعة من الهجرة",
+   "refers_to": "المسير إلى خيبر"
+  },
+  "summary_refs": [
+   {
+    "book": "ibn-hisham",
+    "edition": "al-saqqa",
+    "vol": 2,
+    "page": 328
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "march",
+   "title": "المسير"
+  },
+  {
+   "id": "fath",
+   "title": "الفتح"
+  },
+  {
+   "id": "after",
+   "title": "بعد الفتح"
+  }
+ ],
+ "people": [
+  "person.ali",
+  "person.abubakr",
+  "person.umar",
+  "person.jafar"
+ ],
+ "places": [
+  "place.madinah",
+  "place.khaybar"
+ ]
+}

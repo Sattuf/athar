@@ -1,0 +1,48 @@
+{
+ "items": [
+  {
+   "id": "3.1",
+   "text": "أخبر رسول الله ﷺ أصحابه بالمدينة بما كان: أخذ الراية زيد فقاتل حتى قُتل شهيدًا، ثم جعفر، ثم عبد الله بن رواحة.",
+   "quote": "أخذ الراية زيد بن حارثة فقاتل بها حتى قتل شهيدا، ثم أخذها جعفر فقاتل بها حتى قتل شهيدا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 380
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.zayd",
+    "person.jafar",
+    "person.ibn-rawaha"
+   ],
+   "places": [
+    "place.madinah"
+   ]
+  },
+  {
+   "id": "3.2",
+   "text": "لما دنا الجيش من المدينة تلقّاهم رسول الله ﷺ، فقال: «خذوا الصبيان فاحملوهم، وأعطوني ابن جعفر»، فحمله بين يديه.",
+   "quote": "خذوا الصبيان فاحملوهم، وأعطوني ابن جعفر",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 382
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.jafar"
+   ],
+   "places": [
+    "place.madinah"
+   ]
+  }
+ ]
+}
