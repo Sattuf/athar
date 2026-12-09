@@ -178,13 +178,40 @@ def status_html(x):
     return chip('', s + (f' — {x["reviewed_by"]}' if x.get('reviewed_by') else ''))
 
 
-def render_event(path, raw_for, entities, base=None, changed_entities=()):
+def witness_hits(d, witness_pages):
+    """({item id: {edition: (label, [(vol, page)])}}, {edition: (vol, page) where the event's unambiguous quotes
+    are}). A common phrase can be in many places: the report shows the one nearest that centre."""
+    wit, hits, centre = source_text.witnesses(), {}, {}
+    for ed, pages in witness_pages.items():
+        label, single = wit[ed].get('label', ed), []
+        for it in d['items']:
+            if any(r['book'] == wit[ed]['id'] for r in it['refs']):
+                h = source_text.find_all(it['quote'], pages)
+                hits.setdefault(it['id'], {})[ed] = (label, h)
+                if len(h) == 1:
+                    single.append(h[0])
+        single.sort()
+        centre[ed] = single[len(single) // 2] if single else None
+    return hits, centre
+
+
+def nearest(hits, centre):
+    if not hits:
+        return None
+    if centre is None:
+        return hits[0]
+    return min(hits, key=lambda k: (k[0] != centre[0], abs(k[1] - centre[1])))
+
+
+def render_event(path, raw_for, entities, base=None, changed_entities=(), witness_pages=None):
+    """witness_pages: {edition: pages} of other editions this author imported (local only; never in CI)."""
     d, _, errs = event_source.load(path)
     if errs:
         raise SystemExit(f'{path}: ' + '; '.join(errs))
     rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
     ch = changes(d, event_at_base(base, rel if os.path.isdir(path) else os.path.dirname(rel)))
     counts = dict.fromkeys(VERDICTS, 0)
+    wit_hits, wit_centre = witness_hits(d, witness_pages or {})
     secs = {s['id']: s['title'] for s in d['sections']}
     body, problems = [], []
 
@@ -203,6 +230,10 @@ def render_event(path, raw_for, entities, base=None, changed_entities=()):
                 elif v == 'spills':
                     problems.append((it['id'], VERDICTS[v]))
                 cells.append(f'<div class="src">{ex}</div>' if ex else '')
+            for ed, (label, hits) in wit_hits.get(it['id'], {}).items():
+                loc = nearest(hits, wit_centre[ed])
+                text = f'{label}: ج{loc[0]} ص{loc[1]}' + (f' (و{len(hits) - 1} مواضع أخرى)' if len(hits) > 1 else '')                     if loc else ''
+                cells.append(f'<p class="muted">{chip("", text) if loc else chip("v-spills", "ليس في " + label)}</p>')
             tag = ch.get(it['id']) if ch else None
             links = ''.join(f'<p><span class="label">{lbl}</span>{names(it[k], entities)}</p>'
                             for k, lbl in (('people', 'الأعلام'), ('places', 'الأماكن')) if it.get(k))
@@ -325,10 +356,11 @@ def main(argv):
 
     entities, _ = ents.load()
     changed = changed_entity_ids(base, entities)
+    witness_pages = {ed: p for ed in source_text.witnesses() if (p := source_text.load_witness(ed)) is not None}
     os.makedirs(out, exist_ok=True)
     summaries = []
     for f in files:
-        page, s = render_event(f, raw_for, entities, base, changed)
+        page, s = render_event(f, raw_for, entities, base, changed, witness_pages)
         with open(os.path.join(out, s['event'] + '.html'), 'w', encoding='utf-8') as fh:
             fh.write(page)
         summaries.append(s)

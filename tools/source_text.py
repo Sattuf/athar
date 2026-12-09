@@ -2,6 +2,7 @@
 """Source texts for quote verification (no network unless you run `fetch`).
 
     python tools/source_text.py fetch      # download pinned texts into content/sources/_import/, verify sha256
+    python tools/source_text.py import-witness asriyya <folder>   # copy your own copy of another edition (local only)
 
 The text itself is never committed (see content/sources/sources.json). Pages are keyed (vol, page) of the PRINTED
 edition. OpenITI format: a `PageVxxPyyy` marker closes page yyy; `#`, `~~`, `###` are line markup; `msNNN` are milestones."""
@@ -18,11 +19,88 @@ _MARKER = re.compile(r'(PageV\d+P\d+)')
 _LINE_MARKUP = re.compile(r'(?m)^(?:###\s*\|*|#|~~)\s*')
 _MILESTONE = re.compile(r'\bms\d+\b')
 ELLIPSIS = re.compile(r'…|\.\.\.')
+SEPARATOR = 'PAGE_SEPARATOR'
 
 
 def registry():
     with open(REGISTRY, encoding='utf-8') as f:
         return {s['id']: s for s in json.load(f)['sources']}
+
+
+def witnesses():
+    """Other editions used as a second witness for quotes: {edition: entry}. Local only (see sources.json)."""
+    with open(REGISTRY, encoding='utf-8') as f:
+        return {w['edition']: w for w in json.load(f).get('witnesses', [])}
+
+
+def witness_dir(w):
+    return os.path.join(IMPORT_DIR, f"{w['id']}.{w['edition']}")
+
+
+def import_witness(edition, folder):
+    """Copy an author's own copy of a witness edition: the volume files in folder, sorted by name, become
+    v1.txt … vN.txt in content/sources/_import/ (git-ignored)."""
+    w = witnesses().get(edition)
+    if not w:
+        raise SystemExit(f"unknown witness {edition!r}: {', '.join(witnesses())}")
+    files = sorted(p for p in (os.path.join(folder, n) for n in os.listdir(folder))
+                   if os.path.isfile(p) and p.lower().endswith(('.doc', '.txt')))
+    if len(files) != w['vols']:
+        raise SystemExit(f"expected {w['vols']} volume files (.doc/.txt with {SEPARATOR}) in {folder}, found {len(files)}")
+    out = witness_dir(w)
+    os.makedirs(out, exist_ok=True)
+    for n, path in enumerate(files, 1):
+        with open(path, encoding='utf-8', errors='replace') as f:
+            text = f.read()
+        if SEPARATOR not in text:
+            raise SystemExit(f'{path}: no {SEPARATOR}: not the expected OCR text')
+        with open(os.path.join(out, f'v{n}.txt'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
+    return out
+
+
+def parse_ocr_pages(volumes):
+    """{(vol, page): normalized text} from [volume text]; page n is the n-th part between separators."""
+    return {(v, n): normalize(part) for v, text in enumerate(volumes, 1)
+            for n, part in enumerate(text.split(SEPARATOR), 1)}
+
+
+def load_witness(edition):
+    """Pages of an imported witness, or None when this author has not imported it."""
+    w = witnesses().get(edition)
+    if not w:
+        return None
+    paths = [os.path.join(witness_dir(w), f'v{n}.txt') for n in range(1, w['vols'] + 1)]
+    if not all(os.path.exists(p) for p in paths):
+        return None
+    vols = []
+    for p in paths:
+        with open(p, encoding='utf-8') as f:
+            vols.append(f.read())
+    return parse_ocr_pages(vols)
+
+
+def find_all(quote, pages, limit=20):
+    """[(vol, page)] where the quote is in pages (a match across a page break counts on its first page)."""
+    frags = fragments(quote)
+    if not frags:
+        return []
+    keys, out = sorted(pages), []
+    for i, k in enumerate(keys):
+        nxt = keys[i + 1] if i + 1 < len(keys) and keys[i + 1] == (k[0], k[1] + 1) else None
+        if _in_order(frags, pages[k]) or (  # across the break only when it is on neither page alone
+                nxt and not _in_order(frags, pages[nxt])
+                and _in_order(frags, pages[k] + ' ' + pages[nxt])):
+            out.append(k)
+            if len(out) >= limit:
+                break
+    return out
+
+
+def find_anywhere(quote, pages):
+    """(vol, page) of the first place the quote is in pages, or None."""
+    hits = find_all(quote, pages, limit=1)
+    return hits[0] if hits else None
 
 
 def local_path(src):
@@ -151,7 +229,11 @@ def locate(quote, pages, cited):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] != ['fetch']:
+    args = sys.argv[1:]
+    if args[:1] == ['import-witness'] and len(args) == 3:
+        print('ok  ', os.path.relpath(import_witness(args[1], args[2]), ROOT))
+    elif args == ['fetch']:
+        for s in registry().values():
+            print('ok  ', os.path.relpath(fetch(s), ROOT))
+    else:
         raise SystemExit(__doc__)
-    for s in registry().values():
-        print('ok  ', os.path.relpath(fetch(s), ROOT))

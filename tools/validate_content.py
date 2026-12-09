@@ -54,6 +54,34 @@ def check_quotes(d, pages_for):
     return errs, warns, n
 
 
+def check_witnesses(d, witness_pages):
+    """[WITNESS] the same quotes in other editions the author keeps locally (sources.json "witnesses"). Warnings only:
+    the witness is OCR and may misread, or the edition may have another reading. witness_pages: {edition: pages}
+    for the witnesses this author imported. Returns (warnings, {edition: (found, checked)})."""
+    warns, counts = [], {}
+    books = {r['book'] for x in d['items'] + d.get('poems', []) for r in x['refs']}
+    wit = source_text.witnesses()
+    for ed, pages in witness_pages.items():
+        if wit[ed]['id'] not in books:
+            continue
+        found = checked = 0
+        for it in d['items']:
+            if not any(r['book'] == wit[ed]['id'] for r in it['refs']):
+                continue
+            checked += 1
+            if source_text.find_anywhere(it['quote'], pages):
+                found += 1
+            else:
+                warns.append(f"item {it['id']}: quote not found in the {ed} edition (OCR misreading or another reading)")
+        for poem in d.get('poems', []):
+            for i, v in enumerate(poem['verses'], 1):
+                for half in ('sadr', 'ajuz'):
+                    if not source_text.find_anywhere(v[half], pages):
+                        warns.append(f"{poem['id']} verse {i} {half}: not found in the {ed} edition")
+        counts[ed] = (found, checked)
+    return warns, counts
+
+
 def check_entity_refs(d, entities):
     """Event people/places resolve to shared entity files; item links stay inside the event's lists (ADR-0009)."""
     errs = []
@@ -124,6 +152,7 @@ if __name__ == '__main__':
             cache[book] = source_text.load(book)
         return cache[book]
 
+    witness_pages = {ed: p for ed in source_text.witnesses() if (p := source_text.load_witness(ed)) is not None}
     bad = 0
     entities, load_errs = ents.load()
     entity_errs = load_errs + ents.check(entities)
@@ -143,5 +172,9 @@ if __name__ == '__main__':
             print(f"     quotes: {n['ok']} on page, {n['spills']} continue on next page, {n['missing']} not found"
                   + (f", {n['unchecked']} unchecked (source not fetched)" if n['unchecked'] else ''))
             for x in qw: print('   ~ ' + x)
+            ww, wc = check_witnesses(doc, witness_pages)
+            for ed, (found, checked) in wc.items():
+                print(f"     {ed} edition (local witness): {found}/{checked} quotes found")
+            for x in ww: print('   ~ ' + x)
         bad += bool(e)
     sys.exit(1 if bad else 0)

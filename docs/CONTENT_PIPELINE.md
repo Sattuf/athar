@@ -33,6 +33,23 @@ python tools/validate_content.py --require-sources
 | not found | **error**: wrong page or altered quote; the validator names the page where it actually is, if any |
 | poem verse not found | warning only: verses may have variant readings (`aqwal`) |
 
+## Second edition (local witness)
+An author who owns another edition can check every quote against it too. Registered in
+`content/sources/sources.json` → `witnesses`: today the ʿAṣriyya edition (Beirut 2001, Qutb & Baltah, 4 vols).
+Its text is the publisher's copyright: it is **never committed, never shipped and never used in CI**; each author
+imports their own copy (the OCR text files, one per volume, pages separated by `PAGE_SEPARATOR`):
+
+```bash
+python tools/source_text.py import-witness asriyya "<folder with the 4 volume files>"
+python tools/validate_content.py        # adds: asriyya edition (local witness): 36/37 quotes found
+python tools/review_report.py           # each item shows «ط العصرية: ج2 ص117» or «ليس في ط العصرية»
+```
+
+The quote is looked up anywhere in the witness (its pages differ from al-Saqqa's). A miss is a **warning**, never an
+error: the text is OCR and may misread (Qur'an in the Mushaf font usually does), or the edition has another reading,
+which is worth the reviewer's look, for poems especially. A phrase found in several places is shown at the place
+nearest the event's other quotes.
+
 ## Author's helper
 Paste the quote as it is in the book; the helper finds the page, suggests the layer and drafts the item:
 
