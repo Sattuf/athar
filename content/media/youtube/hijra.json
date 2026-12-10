@@ -1,0 +1,73 @@
+{
+ "event": "hijra",
+ "fetched_at": "2026-12-10T05:30:41+00:00",
+ "source": "youtube search page (browser trial, no API key)",
+ "videos": [
+  {
+   "id": "4FXuPEbgLHQ",
+   "title": "السيرة النبوية الحلقة 12 ( الهجرة الى المدينة ) HD",
+   "channel": "الشيخ نبيل العوضي",
+   "channel_id": "UCpPZKwayH_pWPF20Ls0hgVw",
+   "thumbnail": "https://i.ytimg.com/vi/4FXuPEbgLHQ/hqdefault.jpg",
+   "duration_s": 1948,
+   "views": 1056127,
+   "audience": "adult",
+   "status": "draft"
+  },
+  {
+   "id": "-N5gc5fO8uo",
+   "title": "السيرة النبوية | الحلقة (8) | الهجرة النبوية الشريفة وما صاحبها من أحداث | د. طارق السويدان",
+   "channel": "د. طارق السويدان",
+   "channel_id": "UCTW4teojDBh2Bs2cDSMgztA",
+   "thumbnail": "https://i.ytimg.com/vi/-N5gc5fO8uo/hqdefault.jpg",
+   "duration_s": 4630,
+   "views": 458621,
+   "audience": "adult",
+   "status": "draft"
+  },
+  {
+   "id": "4A_rvW2bU-4",
+   "title": "الصحبة يا رسول الله و بطولات المهاجرين _ السيرة النبوية ( 19 ) _ م علاء حامد",
+   "channel": "Alaa Hamed - علاء حامد",
+   "channel_id": "UCwLgnvgp32d8bHtQljXqWeQ",
+   "thumbnail": "https://i.ytimg.com/vi/4A_rvW2bU-4/hqdefault.jpg",
+   "duration_s": 4955,
+   "views": 300540,
+   "audience": "adult",
+   "status": "draft"
+  },
+  {
+   "id": "sMvk9kE94uE",
+   "title": "السيرة النبوية للمصلحين 15 | الهجرة إلى المدينة | أحمد السيد",
+   "channel": "أحمد السيد",
+   "channel_id": "UC7AbKZa30XPMInZIsViiBOQ",
+   "thumbnail": "https://i.ytimg.com/vi/sMvk9kE94uE/hqdefault.jpg",
+   "duration_s": 2684,
+   "views": 279408,
+   "audience": "adult",
+   "status": "draft"
+  },
+  {
+   "id": "a8JubdmbuHY",
+   "title": "نبيل العوضي - سلسلة السيرة النبوية | الهجرة",
+   "channel": "دروس الشيخ نبيل العوضي",
+   "channel_id": "UC1NuE6xeMyyTCHq0sKjJ5IQ",
+   "thumbnail": "https://i.ytimg.com/vi/a8JubdmbuHY/hqdefault.jpg",
+   "duration_s": 2017,
+   "views": 127824,
+   "audience": "adult",
+   "status": "draft"
+  },
+  {
+   "id": "kuR-8SNb3x4",
+   "title": "سيرة رسول الله ﷺ 21 | فقه الهجرة | أحمد السيد",
+   "channel": "أحمد السيد",
+   "channel_id": "UC7AbKZa30XPMInZIsViiBOQ",
+   "thumbnail": "https://i.ytimg.com/vi/kuR-8SNb3x4/hqdefault.jpg",
+   "duration_s": 5929,
+   "views": 43991,
+   "audience": "adult",
+   "status": "draft"
+  }
+ ]
+}

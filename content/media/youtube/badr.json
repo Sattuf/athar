@@ -1,0 +1,73 @@
+{
+ "event": "badr",
+ "fetched_at": "2026-12-10T05:30:41+00:00",
+ "source": "youtube search page (browser trial, no API key)",
+ "videos": [
+  {
+   "id": "7cbMkMC2alA",
+   "title": "غزوة بدر الكبرى _ السيرة النبوية ( 25 ) _ م علاء حامد",
+   "channel": "Alaa Hamed - علاء حامد",
+   "channel_id": "UCwLgnvgp32d8bHtQljXqWeQ",
+   "thumbnail": "https://i.ytimg.com/vi/7cbMkMC2alA/hqdefault.jpg",
+   "duration_s": 5123,
+   "views": 257195,
+   "audience": "adult",
+   "status": "draft"
+  },
+  {
+   "id": "_iDDv_FZ76M",
+   "title": "بودكاست الصلابي | السيرة النبوية (غزوة بدر الكبرى) | 3 من 8",
+   "channel": "علي محمد الصلابي",
+   "channel_id": "UCs7Q5Mj-3AfvdRHUF_OUdpQ",
+   "thumbnail": "https://i.ytimg.com/vi/_iDDv_FZ76M/hqdefault.jpg",
+   "duration_s": 8059,
+   "views": 154818,
+   "audience": "adult",
+   "status": "draft"
+  },
+  {
+   "id": "cyX6mVwNmvw",
+   "title": "13- قصة غزوة بدر الكبري يوم الفرقان | الشيخ نواف السالم",
+   "channel": "أضواء الرباط",
+   "channel_id": "UCcihVAwfySu91ZByRJ_bxkg",
+   "thumbnail": "https://i.ytimg.com/vi/cyX6mVwNmvw/hqdefault.jpg",
+   "duration_s": 3282,
+   "views": 118286,
+   "audience": "adult",
+   "status": "draft"
+  },
+  {
+   "id": "cI4uXo-Acms",
+   "title": "السيرة النبوية | 58. ما لا يراه المؤرخون في غزوة بدر | محمد إلهامي",
+   "channel": "محمد إلهامي",
+   "channel_id": "UCP-PfkMcOKriSxFMH7pTxfA",
+   "thumbnail": "https://i.ytimg.com/vi/cI4uXo-Acms/hqdefault.jpg",
+   "duration_s": 4243,
+   "views": 65186,
+   "audience": "adult",
+   "status": "draft"
+  },
+  {
+   "id": "y1ekS4wU6EQ",
+   "title": "23- فقه السيرة النبوية | مرحلة الحرب الدفاعية: غزوة بدر",
+   "channel": "الإمام الشهيد البوطي",
+   "channel_id": "UC3ZeMI_oHM5-xcmPL2D0Ggg",
+   "thumbnail": "https://i.ytimg.com/vi/y1ekS4wU6EQ/hqdefault.jpg",
+   "duration_s": 3027,
+   "views": 39074,
+   "audience": "adult",
+   "status": "draft"
+  },
+  {
+   "id": "r3YpTCf-1tw",
+   "title": "(117) غزوة بدر (1) / السيرة النبوية / الشيخ أدهم العاسمي",
+   "channel": "الشيخ أدهم العاسمي",
+   "channel_id": "UCVD3hjykftErHKRXrQ8rozA",
+   "thumbnail": "https://i.ytimg.com/vi/r3YpTCf-1tw/hqdefault.jpg",
+   "duration_s": 1292,
+   "views": 6915,
+   "audience": "adult",
+   "status": "draft"
+  }
+ ]
+}
