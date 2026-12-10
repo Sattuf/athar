@@ -207,6 +207,11 @@ def check_doc(path):
     st = d.get('route', {}).get('stations', [])
     if st and [s['order'] for s in st] != list(range(1, len(st) + 1)):
         errs.append("route: station order must be 1..n without gaps")
+    for s in st:
+        has = s.get('coords') is not None
+        if has and not s.get('coords_source'): errs.append(f"route station {s['order']}: coords without coords_source")
+        if has == (s.get('coords_status', 'to_research') == 'to_research'):
+            errs.append(f"route station {s['order']}: coords_status must be to_research exactly when coords is null")
     return errs, d
 
 if __name__ == '__main__':

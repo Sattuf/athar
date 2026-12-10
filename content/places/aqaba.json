@@ -1,10 +1,14 @@
 {
  "id": "place.aqaba",
  "name": "العقبة (بمنى)",
- "coords": null,
- "coords_status": "to_research",
+ "coords": {
+  "lat": 21.4133,
+  "lng": 39.8933
+ },
+ "coords_status": "approximate",
  "status": "draft",
  "aka": [
   "العقبة"
- ]
+ ],
+ "coords_source": "Wikidata Q753276 (P625), https://www.wikidata.org/wiki/Q753276 — منى؛ العقبة في طرفها"
 }

@@ -1,7 +1,11 @@
 {
  "id": "place.khaybar",
  "name": "خيبر",
- "coords": null,
- "coords_status": "to_research",
- "status": "draft"
+ "coords": {
+  "lat": 25.6986,
+  "lng": 39.2925
+ },
+ "coords_status": "verified",
+ "status": "draft",
+ "coords_source": "Wikidata Q27125 (P625), https://www.wikidata.org/wiki/Q27125"
 }

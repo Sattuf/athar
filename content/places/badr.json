@@ -1,7 +1,11 @@
 {
  "id": "place.badr",
  "name": "بدر",
- "coords": null,
- "coords_status": "to_research",
- "status": "draft"
+ "coords": {
+  "lat": 23.78,
+  "lng": 38.7906
+ },
+ "coords_status": "approximate",
+ "status": "draft",
+ "coords_source": "Wikidata Q27256 (P625), https://www.wikidata.org/wiki/Q27256 — بلدة بدر الحالية"
 }

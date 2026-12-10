@@ -230,8 +230,12 @@
     "names": [
      "فج الروحاء"
     ],
-    "coords": null,
-    "coords_status": "to_research"
+    "coords": {
+     "lat": 24.0783,
+     "lng": 39.1615
+    },
+    "coords_status": "approximate",
+    "coords_source": "Wikidata Q16122630 (P625), https://www.wikidata.org/wiki/Q16122630 — الروحاء"
    },
    {
     "order": 11,
@@ -286,8 +290,12 @@
     "names": [
      "مضيق الصفراء"
     ],
-    "coords": null,
-    "coords_status": "to_research"
+    "coords": {
+     "lat": 24.0128,
+     "lng": 38.9228
+    },
+    "coords_status": "approximate",
+    "coords_source": "Wikidata Q12250506 (P625), https://www.wikidata.org/wiki/Q12250506 — وادي الصفراء"
    },
    {
     "order": 18,
@@ -318,8 +326,12 @@
     "names": [
      "بدر"
     ],
-    "coords": null,
-    "coords_status": "to_research"
+    "coords": {
+     "lat": 23.78,
+     "lng": 38.7906
+    },
+    "coords_status": "approximate",
+    "coords_source": "Wikidata Q27256 (P625), https://www.wikidata.org/wiki/Q27256 — بلدة بدر الحالية"
    }
   ]
  },

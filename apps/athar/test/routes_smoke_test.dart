@@ -206,6 +206,26 @@ void main() {
     await unmount(tester, s);
   });
 
+  testWidgets('the map places sourced stations on the real map and lists the rest', (tester) async {
+    final s = TestServices.create();
+    await tester.runAsync(s.activeAdult);
+    await pumpAt(tester, s, '/adult/map', ThemeMode.light);
+    final mapImage = find.byWidgetPredicate((w) => w is Image && w.semanticLabel == 'خريطة تضاريس الحجاز');
+    for (var i = 0; i < 20 && mapImage.evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    Finder label(String l) => find.byWidgetPredicate((w) => w is Semantics && w.properties.label == l);
+    expect(mapImage, findsOneWidget);
+    expect(label('المحطة 1: محطة 1، موضع تقريبي'), findsOneWidget);
+    expect(label('المحطة 21: محطة 21، موضع تقريبي'), findsOneWidget);
+    expect(label('المحطة 2: محطة 2، موضع تقريبي'), findsNothing, reason: 'no point without a source');
+    expect(find.textContaining('منها 2 على الخريطة'), findsOneWidget);
+    expect(find.textContaining('وليس مسار الطريق الفعلي'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await unmount(tester, s);
+  });
+
   testWidgets('a person page shows the lineage quoted from the book, with its page', (tester) async {
     final s = TestServices.create();
     await tester.runAsync(s.activeAdult);

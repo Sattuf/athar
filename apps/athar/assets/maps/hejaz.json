@@ -1,0 +1,11 @@
+{
+ "west": 37.5,
+ "east": 41.0,
+ "south": 20.75,
+ "north": 25.0,
+ "projection": "equirectangular (WGS84)",
+ "width": 840,
+ "height": 1020,
+ "source": "Natural Earth I with Shaded Relief, Water, and Drainages (NE1_HR_LC_SR_W_DR, v2.0.0), naturalearthdata.com",
+ "licence": "Public domain (Natural Earth)"
+}

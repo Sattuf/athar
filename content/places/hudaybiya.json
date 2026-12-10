@@ -1,7 +1,11 @@
 {
  "id": "place.hudaybiya",
  "name": "الحديبية",
- "coords": null,
- "coords_status": "to_research",
- "status": "draft"
+ "coords": {
+  "lat": 21.5833,
+  "lng": 39.6833
+ },
+ "coords_status": "approximate",
+ "status": "draft",
+ "coords_source": "Wikidata Q1647162 (P625), https://www.wikidata.org/wiki/Q1647162 — موضع صلح الحديبية كما في ويكي بيانات"
 }

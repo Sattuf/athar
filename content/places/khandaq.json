@@ -1,7 +1,11 @@
 {
  "id": "place.khandaq",
  "name": "الخندق",
- "coords": null,
- "coords_status": "to_research",
- "status": "draft"
+ "coords": {
+  "lat": 24.4667,
+  "lng": 39.6
+ },
+ "coords_status": "approximate",
+ "status": "draft",
+ "coords_source": "Wikidata Q826083 (P625), https://www.wikidata.org/wiki/Q826083 — موضع غزوة الخندق كما في ويكي بيانات"
 }

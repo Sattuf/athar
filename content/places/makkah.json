@@ -1,7 +1,11 @@
 {
   "id": "place.makkah",
   "name": "مكة",
-  "coords": null,
-  "coords_status": "to_research",
-  "status": "draft"
+  "coords": {
+    "lat": 21.4225,
+    "lng": 39.8261
+  },
+  "coords_status": "verified",
+  "status": "draft",
+  "coords_source": "Wikidata Q5806 (P625), https://www.wikidata.org/wiki/Q5806"
 }

@@ -1,7 +1,11 @@
 {
  "id": "place.abwa",
  "name": "الأبواء",
- "coords": null,
- "coords_status": "to_research",
- "status": "draft"
+ "coords": {
+  "lat": 23.1093,
+  "lng": 39.0943
+ },
+ "coords_status": "approximate",
+ "status": "draft",
+ "coords_source": "Wikidata Q1051781 (P625), https://www.wikidata.org/wiki/Q1051781 — قرية الأبواء الحالية"
 }

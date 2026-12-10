@@ -38,6 +38,8 @@ flutter:
     # Pictures at fixed paths (IMAGES_NEEDED.md): drop a file in and rebuild — no code change.
     - assets/images/events/
     - assets/images/scenes/
+    # Real base map: Natural Earth shaded relief (public domain), cropped by tools/; its box is in hejaz.json.
+    - assets/maps/
   # OFL fonts from github.com/google/fonts (licences next to the files). Mushaf font: LEG-02.
   fonts:
     - family: IBM Plex Sans Arabic

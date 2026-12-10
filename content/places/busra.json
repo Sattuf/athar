@@ -1,10 +1,14 @@
 {
  "id": "place.busra",
  "name": "بصرى من أرض الشام",
- "coords": null,
- "coords_status": "to_research",
+ "coords": {
+  "lat": 32.5167,
+  "lng": 36.4833
+ },
+ "coords_status": "verified",
  "status": "draft",
  "aka": [
   "بصرى"
- ]
+ ],
+ "coords_source": "Wikidata Q272680 (P625), https://www.wikidata.org/wiki/Q272680"
 }

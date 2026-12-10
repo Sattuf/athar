@@ -79,7 +79,12 @@ final class FakeContent implements ContentRepository {
     Place(id: 'quba', name: 'قباء', coordsApproximate: true)
   ];
   static final kRoute = [
-    for (var i = 1; i <= 21; i++) RouteStation(order: i, names: i == 5 ? ['محطة $i', 'اسم آخر'] : ['محطة $i']),
+    for (var i = 1; i <= 21; i++)
+      RouteStation(
+          order: i,
+          names: i == 5 ? ['محطة $i', 'اسم آخر'] : ['محطة $i'],
+          lat: i == 1 ? 21.4225 : (i == 21 ? 24.4392 : null),
+          lng: i == 1 ? 39.8261 : (i == 21 ? 39.6172 : null)),
   ];
   static final kScenes = [
     for (var i = 1; i <= 7; i++)

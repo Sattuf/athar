@@ -1,7 +1,11 @@
 {
  "id": "place.taif",
  "name": "الطائف",
- "coords": null,
- "coords_status": "to_research",
- "status": "draft"
+ "coords": {
+  "lat": 21.2667,
+  "lng": 40.4167
+ },
+ "coords_status": "verified",
+ "status": "draft",
+ "coords_source": "Wikidata Q182640 (P625), https://www.wikidata.org/wiki/Q182640"
 }

@@ -1,10 +1,14 @@
 {
  "id": "place.uhud",
  "name": "جبل أحد",
- "coords": null,
- "coords_status": "to_research",
+ "coords": {
+  "lat": 24.5103,
+  "lng": 39.6139
+ },
+ "coords_status": "verified",
  "status": "draft",
  "aka": [
   "أحد"
- ]
+ ],
+ "coords_source": "Wikidata Q1436040 (P625), https://www.wikidata.org/wiki/Q1436040"
 }

@@ -43,7 +43,7 @@ def test_item_link_must_be_in_event_lists():
     d['items'][0]['people'] = [BASE['people'][0]]
     assert check_entity_refs(d, ENTS) == []
 def test_entity_rules():
-    e = dict(ENTS['place.quba']); e.update(coords={'lat': 24.44, 'lng': 39.62}, coords_status='approximate')
+    e = dict(ENTS['place.quba']); e.pop('coords_source', None); e.update(coords={'lat': 24.44, 'lng': 39.62}, coords_status='approximate')
     assert any('coords_source' in x for x in ents.check({e['id']: e}))
     e.update(coords_source='test'); assert ents.check({e['id']: e}) == []
     e.update(coords_status='to_research'); assert any('coords_status' in x for x in ents.check({e['id']: e}))
