@@ -1,0 +1,27 @@
+{
+ "event": "hudaybiya",
+ "links": [
+  {
+   "id": "book",
+   "kind": "book",
+   "title": "السيرة النبوية لابن هشام — الجزء 2، ص 308",
+   "publisher": "المكتبة الشاملة",
+   "url": "https://shamela.ws/book/23833",
+   "summary": null,
+   "licence": null,
+   "fetched_at": "2026-12-10T03:40:42+00:00",
+   "status": "draft"
+  },
+  {
+   "id": "wikipedia",
+   "kind": "article",
+   "title": "صلح الحديبية",
+   "publisher": "ويكيبيديا العربية",
+   "url": "https://ar.wikipedia.org/wiki/%D8%B5%D9%84%D8%AD_%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%A8%D9%8A%D8%A9",
+   "summary": "صُلْحُ ٱلْحُدَيْبِيَةِ صلحٌ عُقد قربَ مكةَ في الحديبيَة، وهي بئر طرف الحرم على تسعة أميال من مكة، وكان سنةَ 6 هـ في ذي القَعدة ، بين المسلمين ومشركي قريش، وعليه عُقدت بينهما هدنة مدتها عشر سنوات.",
+   "licence": "CC BY-SA 4.0",
+   "fetched_at": "2026-12-10T03:40:42+00:00",
+   "status": "draft"
+  }
+ ]
+}

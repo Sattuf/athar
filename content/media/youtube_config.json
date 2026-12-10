@@ -1,0 +1,29 @@
+{
+ "$note": "Settings for tools/youtube_search.py. Queries use {title} = the event's title. Results are drafts until the sharia reviewer approves each video (status). Kids videos are listed only in the parents' area and must pass the depiction and no-music checks (AGENTS.md rules 1 and 5).",
+ "max_results_per_query": 25,
+ "keep_per_track": 6,
+ "region_code": "SA",
+ "tracks": {
+  "adult": {
+   "queries": ["{title} السيرة النبوية", "{title} محاضرة في السيرة", "سلسلة السيرة النبوية {title}"],
+   "safe_search": "moderate",
+   "min_duration_s": 300,
+   "max_duration_s": 10800,
+   "min_views": 1000
+  },
+  "kids": {
+   "queries": ["قصة {title} للأطفال", "{title} السيرة النبوية للأطفال"],
+   "safe_search": "strict",
+   "min_duration_s": 60,
+   "max_duration_s": 1800,
+   "min_views": 500
+  }
+ },
+ "query_overrides": {
+  "hijra": {"kids": ["قصة الهجرة للأطفال", "الهجرة النبوية للأطفال"]},
+  "badr": {"adult": ["غزوة بدر السيرة النبوية", "غزوة بدر الكبرى محاضرة"]}
+ },
+ "whitelist_channels": [],
+ "$whitelist_note": "Channel ids the reviewer trusts, e.g. {\"id\": \"UC...\", \"name\": \"...\"}. Whitelisted channels rank first; with only_whitelisted true nothing else is kept.",
+ "only_whitelisted": false
+}

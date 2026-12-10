@@ -5,7 +5,8 @@ import json, re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import source_text  # noqa: E402
 import entities as ents  # noqa: E402
-import event_source  # noqa: E402
+import event_source
+import media  # noqa: E402
 try:
     import jsonschema
 except ImportError:
@@ -18,7 +19,53 @@ with open(os.path.join(ROOT, 'content/schema/event.schema.json'), encoding='utf-
 NO_SALAWAT = re.compile(r'(?:النبي|رسول الله)[ً-ْ]*(?!\s*ﷺ)(?=\s|$|[،.؛:!؟»)])')
 # Places the app can paint for a scene until IMG-01 (apps/athar/lib/shared/scene_art.dart). Never a figure (rule 1).
 ART_KINDS = {'door', 'cave', 'cave-bag', 'cave-light', 'coast', 'hooves', 'palm', 'arbour', 'kaaba', 'build', 'stone',
-             'tents', 'cell', 'sea', 'hall', 'garden', 'roof', 'wells', 'trench', 'wind'}
+             'tents', 'cell', 'sea', 'hall', 'garden', 'roof', 'wells', 'trench', 'wind', 'ravine', 'sky', 'scroll', 'aqsa',
+             'mountain', 'tree', 'fort', 'valley', 'plain'}
+# Text that must never reach users: placeholders, unfinished work (checked over every string of an event).
+PLACEHOLDER = re.compile(r'\b(?:TODO|TBD|FIXME|XXX|lorem|ipsum)\b|سيتم لاحق|نص تجريبي|نص مؤقت', re.IGNORECASE)
+
+
+def _strings(o):
+    if isinstance(o, str): yield o
+    elif isinstance(o, dict):
+        for v in o.values(): yield from _strings(v)
+    elif isinstance(o, list):
+        for v in o: yield from _strings(v)
+
+
+def check_story_and_lessons(d, known):
+    """Every event: a kids' story (>=4 scenes, a moral, >=3 quiz questions) and >=2 adult lessons, all tied to its items."""
+    errs = []
+    excluded = set(d.get('kids_rules', {}).get('exclude_items_for_kids', []))
+    if len(d.get('scenes', [])) < 4: errs.append('kids story: needs at least 4 scenes (the order game needs 4)')
+    ks = d.get('kids_story') or {}
+    moral = ks.get('moral') or {}
+    if not moral.get('text', '').strip(): errs.append('kids story: empty moral')
+    quiz = ks.get('quiz', [])
+    if len(quiz) < 3: errs.append('kids story: needs at least 3 quiz questions')
+    for q in quiz:
+        if len(q.get('choices', [])) < 2 or not 0 <= q.get('answer', -1) < len(q.get('choices', [])):
+            errs.append(f"quiz {q.get('id')}: needs >=2 choices and a valid answer index")
+        if len(set(q.get('choices', []))) != len(q.get('choices', [])): errs.append(f"quiz {q.get('id')}: duplicate choices")
+        if not q.get('items'): errs.append(f"quiz {q.get('id')}: must cite the items it asks about")
+        for x in q.get('items', []):
+            if x not in known: errs.append(f"quiz {q.get('id')}: unknown item {x}")
+            elif x in excluded: errs.append(f"quiz {q.get('id')}: item {x} is excluded for kids")
+        for t in [q.get('question', ''), *q.get('choices', [])]:
+            if NO_SALAWAT.search(t): errs.append(f"quiz {q.get('id')}: missing ﷺ [CONTENT-POLICY]")
+    lessons = d.get('lessons', [])
+    if len(lessons) < 2: errs.append('lessons: needs at least 2 adult lessons')
+    for l in [*lessons, moral]:
+        lid = l.get('id', 'moral')
+        if not l.get('text', '').strip(): errs.append(f'{lid}: empty text')
+        if NO_SALAWAT.search(l.get('text', '')): errs.append(f'{lid}: missing ﷺ [CONTENT-POLICY]')
+        if not l.get('items'): errs.append(f'{lid}: must cite the items it is drawn from')
+        for x in l.get('items', []):
+            if x not in known: errs.append(f'{lid}: unknown item {x}')
+        if l and l.get('status') not in ('draft', 'in_review', 'approved'): errs.append(f'{lid}: bad status')
+    for t in _strings(d):
+        if PLACEHOLDER.search(t): errs.append(f'placeholder or unfinished text: {t[:40]!r}')
+    return errs
 
 def check_quotes(d, pages_for):
     """[QUOTES] every item quote must be on its cited page; poem verses are checked too (warnings: variant readings).
@@ -136,6 +183,7 @@ def check_doc(path):
         for lvl in ('young', 'kids', 'teen'):
             if lvl not in sc.get('text', {}): errs.append(f"scene {sc['id']}: missing text level {lvl}")
             elif NO_SALAWAT.search(sc['text'][lvl]): errs.append(f"scene {sc['id']}/{lvl}: missing ﷺ [CONTENT-POLICY]")
+    errs += check_story_and_lessons(d, known)
     for x in d.get('kids_rules', {}).get('exclude_items_for_kids', []):
         if x not in known: errs.append(f"kids_rules: unknown item {x}")
     errs += check_entity_refs(d, ents.load()[0])
@@ -190,4 +238,8 @@ if __name__ == '__main__':
     if len(files) > 1 and unordered:
         print(f"FAIL events without sort_key: {', '.join(unordered)} (needed once there is more than one event)")
     bad += bool(clash) + bool(len(files) > 1 and unordered)
+    media_errs = media.check({ids for v in keys.values() for ids in v})
+    print(('FAIL ' if media_errs else 'ok   ') + 'content/media/youtube + content/external (caches)')
+    for x in media_errs: print('   - ' + x)
+    bad += bool(media_errs)
     sys.exit(1 if bad else 0)

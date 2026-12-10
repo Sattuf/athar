@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arabic_normalize import normalize
 import entities as ents
 import event_source
+import media
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA_VERSION = 2
 PACK_ID = re.compile(r'^[a-z0-9-]+$')
@@ -16,6 +17,15 @@ SEMVER = re.compile(r'^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$')
 
 class NotReleasable(Exception):
     """The event is not approved, so a release build must not produce a pack for it."""
+
+
+def scene_image(event_id, n):
+    """Fixed path of scene n's picture (1-based). The app shows the file once it exists; IMAGES_NEEDED.md lists them."""
+    return f'assets/images/scenes/{event_id}-{n}.jpg'
+
+
+def event_image(event_id):
+    return f'assets/images/events/{event_id}.jpg'
 
 
 def verse_id(poem_id, n):
@@ -57,7 +67,8 @@ def build(src, out_dir, version, drafts, content_root=None):
         db.executescript(f.read())
     meta = {'pack_id': eid, 'pack_version': version, 'schema_version': str(SCHEMA_VERSION),
             'built_at': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
-            'include_drafts': str(drafts).lower(), 'events': json.dumps([eid])}
+            'include_drafts': str(drafts).lower(), 'events': json.dumps([eid]),
+            'videos_fetched': str(media.videos_fetched()).lower()}   # false: tools/youtube_search.py has not run with a key
     db.executemany('INSERT INTO meta VALUES (?,?)', meta.items())
     s = d['source']
     db.execute('INSERT INTO sources VALUES (?,?,?,?,?)', (s['id'], s['title'], s.get('edition'), s.get('editors'), None))
@@ -96,9 +107,32 @@ def build(src, out_dir, version, drafts, content_root=None):
     for n, sc in enumerate(d.get('scenes', [])):
         if not all(x in shipped for x in sc['events']): continue   # a scene ships only when all its items are approved
         sid = f"{eid}.{sc['id']}"
-        db.execute('INSERT INTO scenes VALUES (?,?,?,?,?,?,?,?)', (sid, eid, n, sc['title'], sc.get('draw'), None, None, sc.get('art')))
+        db.execute('INSERT INTO scenes VALUES (?,?,?,?,?,?,?,?)', (sid, eid, n, sc['title'], sc.get('draw'), scene_image(eid, n + 1), None, sc.get('art')))
         for lvl, t in sc['text'].items(): db.execute('INSERT INTO scene_texts VALUES (?,?,?)', (sid, lvl, t))
         for x in sc['events']: db.execute('INSERT INTO scene_items VALUES (?,?)', (sid, f"{eid}.{x}"))
+    # Lessons, the moral and the quiz are our wording: each ships when approved itself AND all the items it cites ship.
+    def lesson_ok(x): return ok(x.get('status', 'draft')) and all(i in shipped for i in x.get('items', []))
+    story = d.get('kids_story') or {}
+    rows = [('kids', 0, story['moral'])] if story.get('moral') else []
+    rows += [('adult', n, l) for n, l in enumerate(d.get('lessons', []), start=1)]
+    for audience, n, l in rows:
+        if not lesson_ok(l): continue
+        lid = f"{eid}.{l.get('id', 'moral')}"
+        db.execute('INSERT INTO lessons VALUES (?,?,?,?,?,?)', (lid, eid, audience, n, l['text'], l.get('status', 'draft')))
+        for x in l['items']: db.execute('INSERT INTO lesson_items VALUES (?,?)', (lid, f'{eid}.{x}'))
+    for n, q in enumerate(story.get('quiz', [])):
+        if not lesson_ok(q): continue
+        qid = f"{eid}.{q['id']}"
+        db.execute('INSERT INTO quiz VALUES (?,?,?,?,?,?,?)', (qid, eid, n, q['question'], json.dumps(q['choices'], ensure_ascii=False), q['answer'], q['status']))
+        for x in q['items']: db.execute('INSERT INTO quiz_items VALUES (?,?)', (qid, f'{eid}.{x}'))
+    for v in media.load_videos(eid):   # content/media/youtube/<event>.json, written by tools/youtube_search.py
+        if not ok(v['status']): continue
+        db.execute('INSERT INTO lectures VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', (f"{eid}.yt.{v['id']}", eid, v['title'], v['channel'], 'youtube', v['id'],
+                   v.get('duration_s'), None, v['status'], v['audience'], v.get('thumbnail'), v.get('views')))
+    for x in media.load_links(eid):    # content/external/<event>.json, written by tools/fetch_external.py
+        if not ok(x['status']): continue
+        db.execute('INSERT INTO links VALUES (?,?,?,?,?,?,?,?,?,?)', (f"{eid}.link.{x['id']}", eid, x['kind'], x['title'], x['publisher'], x['url'],
+                   x.get('summary'), x.get('licence'), x.get('fetched_at'), x['status']))
     for po in d.get('poems', []):
         if not ok(po['status']): continue
         db.execute('INSERT INTO poems VALUES (?,?,?,?,?,?)', (po['id'], eid, po['title'], po.get('audience', 'adult'), po.get('note'), po['status']))

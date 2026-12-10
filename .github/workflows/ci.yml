@@ -15,6 +15,7 @@ jobs:
       - name: Fetch source texts (pinned commit + sha256; never committed)
         run: python tools/source_text.py fetch
       - run: python -m pytest -q tools/tests
+      - run: python tools/images_needed.py --check
       - name: Validate content (every quote must be on its cited page)
         run: python tools/validate_content.py --require-sources
       - name: Review report (each narration beside its source page)
