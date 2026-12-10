@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "زيد"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "زيد بن حارثة بن شرحبيل بن كعب بن عبد العزى ابن امرئ القيس الكلبي",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 247
+  }
+ }
 }

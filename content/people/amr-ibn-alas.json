@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "عمرو بن العاص"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "وعمرو بن العاص بن وائل بن هشام",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 606
+  }
+ }
 }

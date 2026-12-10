@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "ميسرة"
- ]
+ ],
+ "lineage": {
+  "kind": "identity",
+  "quote": "مع غلام لها يقال له ميسرة",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 188
+  }
+ }
 }

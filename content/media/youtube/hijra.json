@@ -12,7 +12,10 @@
    "duration_s": 1948,
    "views": 1056127,
    "audience": "adult",
-   "status": "draft"
+   "status": "approved",
+   "reviewed_by": "Sattuf",
+   "reviewed_at": "2026-12-10",
+   "review_note": "لا تجسيد ولا موسيقى (مراجعة المالك في المحادثة)"
   },
   {
    "id": "-N5gc5fO8uo",
@@ -23,7 +26,10 @@
    "duration_s": 4630,
    "views": 458621,
    "audience": "adult",
-   "status": "draft"
+   "status": "approved",
+   "reviewed_by": "Sattuf",
+   "reviewed_at": "2026-12-10",
+   "review_note": "لا تجسيد ولا موسيقى (مراجعة المالك في المحادثة)"
   },
   {
    "id": "4A_rvW2bU-4",
@@ -34,7 +40,10 @@
    "duration_s": 4955,
    "views": 300540,
    "audience": "adult",
-   "status": "draft"
+   "status": "approved",
+   "reviewed_by": "Sattuf",
+   "reviewed_at": "2026-12-10",
+   "review_note": "لا تجسيد ولا موسيقى (مراجعة المالك في المحادثة)"
   },
   {
    "id": "sMvk9kE94uE",
@@ -45,7 +54,10 @@
    "duration_s": 2684,
    "views": 279408,
    "audience": "adult",
-   "status": "draft"
+   "status": "approved",
+   "reviewed_by": "Sattuf",
+   "reviewed_at": "2026-12-10",
+   "review_note": "لا تجسيد ولا موسيقى (مراجعة المالك في المحادثة)"
   },
   {
    "id": "a8JubdmbuHY",
@@ -56,7 +68,10 @@
    "duration_s": 2017,
    "views": 127824,
    "audience": "adult",
-   "status": "draft"
+   "status": "approved",
+   "reviewed_by": "Sattuf",
+   "reviewed_at": "2026-12-10",
+   "review_note": "لا تجسيد ولا موسيقى (مراجعة المالك في المحادثة)"
   },
   {
    "id": "kuR-8SNb3x4",
@@ -67,7 +82,10 @@
    "duration_s": 5929,
    "views": 43991,
    "audience": "adult",
-   "status": "draft"
+   "status": "approved",
+   "reviewed_by": "Sattuf",
+   "reviewed_at": "2026-12-10",
+   "review_note": "لا تجسيد ولا موسيقى (مراجعة المالك في المحادثة)"
   }
  ]
 }

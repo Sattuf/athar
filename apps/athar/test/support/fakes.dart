@@ -36,8 +36,16 @@ final class FakeContent implements ContentRepository {
     sortKey: 10,
   );
   static final kEarlyItems = [
-    NarrationItem(id: 'mawlid.1.1', eventId: 'mawlid', sectionId: 'mawlid.1', order: 1, text: 'وُلد رسول الله ﷺ يوم الاثنين.',
-        quote: 'يوم الاثنين', layer: Layer.ishaq, kidsAllowed: true, refs: const [_ref]),
+    NarrationItem(
+        id: 'mawlid.1.1',
+        eventId: 'mawlid',
+        sectionId: 'mawlid.1',
+        order: 1,
+        text: 'وُلد رسول الله ﷺ يوم الاثنين.',
+        quote: 'يوم الاثنين',
+        layer: Layer.ishaq,
+        kidsAllowed: true,
+        refs: const [_ref]),
   ];
   static const kEarlyPeople = [Person(id: 'halima', name: 'حليمة السعدية', honorific: 'رضي الله عنها')];
 
@@ -57,8 +65,19 @@ final class FakeContent implements ContentRepository {
         ),
   ];
 
-  static const kPeople = [Person(id: 'abu_bakr', name: 'أبو بكر الصديق', honorific: 'رضي الله عنه'), Person(id: 'asma', name: 'أسماء بنت أبي بكر', honorific: 'رضي الله عنها')];
-  static const kPlaces = [Place(id: 'thawr', name: 'غار ثور', lat: 21.37, lng: 39.85, coordsApproximate: true), Place(id: 'quba', name: 'قباء', coordsApproximate: true)];
+  static const kPeople = [
+    Person(
+        id: 'abu_bakr',
+        name: 'أبو بكر الصديق',
+        honorific: 'رضي الله عنه',
+        lineage:
+            Lineage(isNasab: true, quote: 'أبو بكر بن أبي قحافة، واسمه عتيق', layer: Layer.ishaq, ref: SourceRef(sourceId: 'ibn-hisham', vol: 1, page: 249))),
+    Person(id: 'asma', name: 'أسماء بنت أبي بكر', honorific: 'رضي الله عنها')
+  ];
+  static const kPlaces = [
+    Place(id: 'thawr', name: 'غار ثور', lat: 21.37, lng: 39.85, coordsApproximate: true),
+    Place(id: 'quba', name: 'قباء', coordsApproximate: true)
+  ];
   static final kRoute = [
     for (var i = 1; i <= 21; i++) RouteStation(order: i, names: i == 5 ? ['محطة $i', 'اسم آخر'] : ['محطة $i']),
   ];
@@ -70,11 +89,14 @@ final class FakeContent implements ContentRepository {
         ReadingLevel.teen: 'نص أطول قليلًا للمشهد $i من رحلة الهجرة المباركة',
       }),
   ];
+
   /// With [FakeContent.earlyStory]: a children's story for the early event too — drawn places, no route.
   static final kEarlyScenes = [
     for (var i = 1; i <= 4; i++)
       Scene(id: 'mawlid.scene.$i', order: i, title: 'مشهد المولد $i', art: i.isEven ? 'tents' : 'kaaba', texts: {
-        ReadingLevel.young: 'مولد $i', ReadingLevel.kids: 'قصة المولد $i', ReadingLevel.teen: 'قصة المولد بتفصيل $i',
+        ReadingLevel.young: 'مولد $i',
+        ReadingLevel.kids: 'قصة المولد $i',
+        ReadingLevel.teen: 'قصة المولد بتفصيل $i',
       }),
   ];
   static const kPoem = Poem(
@@ -108,6 +130,7 @@ final class FakeContent implements ContentRepository {
     final all = _hijra(eventId) ? items_ : kEarlyItems;
     return _list(level == ReadingLevel.adult ? all : all.where((i) => i.kidsAllowed).toList());
   }
+
   List<NarrationItem> get items_ => kItems;
   @override
   Future<Result<NarrationItem>> item(String itemId, {ReadingLevel level = ReadingLevel.adult}) async {
@@ -142,8 +165,14 @@ final class FakeContent implements ContentRepository {
     QuizQuestion(id: 'hijra.q.2', order: 1, question: 'كم ليلة أقاما؟', choices: ['ليلة', 'ثلاثًا', 'عشرًا'], answer: 1, itemIds: ['hijra.2.2']),
   ];
   static const kVideo = Video(id: 'hijra.yt.abc', youtubeId: 'abc', title: 'درس في الهجرة', channel: 'قناة', audience: 'adult', durationS: 1800);
-  static final kLink = ExternalLink(id: 'hijra.link.wikipedia', kind: 'article', title: 'الهجرة النبوية', publisher: 'ويكيبيديا العربية',
-      url: Uri.parse('https://ar.wikipedia.org/wiki/x'), summary: 'ملخص المقال.', licence: 'CC BY-SA 4.0');
+  static final kLink = ExternalLink(
+      id: 'hijra.link.wikipedia',
+      kind: 'article',
+      title: 'الهجرة النبوية',
+      publisher: 'ويكيبيديا العربية',
+      url: Uri.parse('https://ar.wikipedia.org/wiki/x'),
+      summary: 'ملخص المقال.',
+      licence: 'CC BY-SA 4.0');
 
   @override
   Future<Result<List<Lesson>>> lessons(String eventId, {String audience = 'adult'}) async =>
@@ -185,8 +214,11 @@ final class TestServices {
   static TestServices create({bool emptyContent = false, bool drafts = true, bool earlyStory = false}) {
     final db = UserDatabase(NativeDatabase.memory());
     final repos = DriftUserRepositories(db);
-    return TestServices._(db, repos,
-        AppServices(content: FakeContent(empty: emptyContent, earlyStory: earlyStory), user: UserData.fromDrift(repos), draftContent: drafts, problems: const []));
+    return TestServices._(
+        db,
+        repos,
+        AppServices(
+            content: FakeContent(empty: emptyContent, earlyStory: earlyStory), user: UserData.fromDrift(repos), draftContent: drafts, problems: const []));
   }
 
   Future<Profile> activeChild(ProfileLevel level) async {

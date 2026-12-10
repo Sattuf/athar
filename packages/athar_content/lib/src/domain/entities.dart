@@ -52,10 +52,21 @@ final class SiraEvent {
 }
 
 final class Person {
-  const Person({required this.id, required this.name, this.honorific});
+  const Person({required this.id, required this.name, this.honorific, this.lineage});
   final String id;
   final String name;
   final String? honorific; // shown after the name on first mention per screen
+  final Lineage? lineage; // null in packs built before person_lineage existed
+}
+
+/// A person's lineage (nasab) — or, when the book gives none, how it identifies them — quoted verbatim from its page.
+final class Lineage {
+  const Lineage({required this.isNasab, required this.quote, required this.layer, required this.ref, this.note});
+  final bool isNasab;
+  final String quote;
+  final Layer layer;
+  final SourceRef ref;
+  final String? note; // our wording (e.g. taken from a son's lineage)
 }
 
 final class Place {

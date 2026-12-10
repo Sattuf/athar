@@ -61,3 +61,27 @@ def test_every_picture_has_a_prompt_and_images_needed_is_current():
         positive = re.sub(r'\b(?:without|no) \w+', '', prompt.lower())   # "camels without riders" names a ban, not a figure
         assert not any(w in positive for w in ('man ', 'woman', 'person', 'people', 'rider', 'prophet', 'face')), prompt
     assert images_needed.main(['--check']) == 0
+
+
+def test_every_person_has_a_lineage_quoted_on_its_page():
+    import copy, entities, source_text
+    from validate_content import check_lineage
+    people, _ = entities.load()
+    people = {k: v for k, v in people.items() if k.startswith('person.')}
+    assert people and all(p.get('lineage') for p in people.values()), [k for k, p in people.items() if not p.get('lineage')]
+    pages = source_text.load('ibn-hisham')
+    if pages is None:
+        pytest.skip('source not fetched')
+    assert check_lineage(people, lambda b: pages) == []
+    wrong = copy.deepcopy(people['person.abubakr']); wrong['lineage']['ref']['page'] = 10
+    assert 'not found on 1/10' in ' '.join(check_lineage({'person.abubakr': wrong}, lambda b: pages))
+
+
+def test_lineage_reaches_the_pack(tmp_path):
+    import sqlite3
+    from build_pack import build
+    p, _ = build(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'content/events/hijra'),
+                 str(tmp_path), '0.0.0-test', True)
+    db = sqlite3.connect(p)
+    kind, quote, vol, page = db.execute("SELECT kind, quote, vol, page FROM person_lineage WHERE person_id='person.abubakr'").fetchone()
+    assert kind == 'nasab' and quote.startswith('أبو بكر بن أبي قحافة') and (vol, page) == (1, 249)

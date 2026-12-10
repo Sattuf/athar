@@ -206,6 +206,17 @@ void main() {
     await unmount(tester, s);
   });
 
+  testWidgets('a person page shows the lineage quoted from the book, with its page', (tester) async {
+    final s = TestServices.create();
+    await tester.runAsync(s.activeAdult);
+    await pumpAt(tester, s, '/adult/person/abu_bakr', ThemeMode.light);
+    expect(find.text('النسب'), findsOneWidget);
+    expect(find.text('«أبو بكر بن أبي قحافة، واسمه عتيق»'), findsOneWidget);
+    expect(find.text('سيرة ابن هشام'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await unmount(tester, s);
+  });
+
   testWidgets('kids videos live only in the parents area', (tester) async {
     final s = TestServices.create();
     await tester.runAsync(s.activeAdult);

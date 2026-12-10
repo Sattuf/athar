@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "الحباب"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "الحباب بن المنذر بن الجموح",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 620
+  }
+ }
 }

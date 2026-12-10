@@ -93,6 +93,42 @@
             "$ref": "#/$defs/ref"
           },
           "description": "where the source names or describes this entity"
+        },
+        "lineage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "quote",
+            "layer",
+            "ref"
+          ],
+          "description": "the person's lineage (nasab) or, when the book gives none, how it identifies them — verbatim from the source, checked on its page",
+          "properties": {
+            "kind": {
+              "enum": [
+                "nasab",
+                "identity"
+              ]
+            },
+            "quote": {
+              "type": "string",
+              "minLength": 3
+            },
+            "layer": {
+              "enum": [
+                "ishaq",
+                "hisham"
+              ]
+            },
+            "ref": {
+              "$ref": "#/$defs/ref"
+            },
+            "note": {
+              "type": "string",
+              "description": "our wording, e.g. why the lineage is taken from a relative"
+            }
+          }
         }
       }
     },

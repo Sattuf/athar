@@ -91,6 +91,9 @@ def build(src, out_dir, version, drafts, content_root=None):
     for p in (shared[x] for x in d['people']):
         db.execute('INSERT INTO people VALUES (?,?,?,?)', (p['id'], p['name'], p.get('honorific') if p.get('honorific') != 'to_review' else None, None))
         db.execute('INSERT INTO search VALUES (?,?,?)', (normalize(' '.join([p['name'], *p.get('aka', [])])), 'person', p['id']))
+        if (lin := p.get('lineage')):
+            r = lin['ref']
+            db.execute('INSERT INTO person_lineage VALUES (?,?,?,?,?,?,?,?)', (p['id'], lin['kind'], lin['quote'], lin['layer'], r['book'], r['vol'], r['page'], lin.get('note')))
     for p in (shared[x] for x in d['places']):
         lat, lng = _coords(p)
         db.execute('INSERT INTO places(id,name,lat,lng,coords_status) VALUES (?,?,?,?,?)', (p['id'], p['name'], lat, lng, p.get('coords_status', 'to_research')))

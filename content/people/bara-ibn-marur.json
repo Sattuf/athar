@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "البراء"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "البراء بن معرور ابن صخر بن خنساء بن سنان بن عبيد بن عدي بن غنم",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 460
+  }
+ }
 }

@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "عبد الله بن جبير"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "عبد الله بن جبير بن النعمان بن أمية بن البرك",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 689
+  }
+ }
 }

@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "طلحة"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "وطلحة بن عبيد الله بن عثمان بن عمرو بن كعب ابن سعد بن تيم بن مرة بن كعب بن لؤي",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 251
+  }
+ }
 }

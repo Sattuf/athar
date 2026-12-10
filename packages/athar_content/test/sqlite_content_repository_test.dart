@@ -129,4 +129,23 @@ void main() {
     expect(value(await old.links('e1')), isEmpty);
     expect(value(await old.videosFetched('e1')), isFalse);
   });
+
+  test('a person carries the lineage quoted from its page; packs without the table give none', () async {
+    final db = fixturePack()
+      ..execute('''
+        INSERT INTO people VALUES ('person.x', 'فلان', 'رضي الله عنه', NULL);
+        INSERT INTO person_lineage VALUES ('person.x', 'nasab', 'فلان بن فلان', 'ishaq', 'ibn-hisham', 1, 249, NULL);
+        INSERT INTO people VALUES ('person.y', 'علان', NULL, NULL);
+      ''');
+    final repo = SqliteContentRepository({'p': db});
+    T value<T>(Result<T> r) => switch (r) { Ok(:final value) => value, Err(:final failure) => fail(failure.debugMessage) };
+    final x = value(await repo.person('person.x')).lineage!;
+    expect(x.isNasab, isTrue);
+    expect(x.quote, 'فلان بن فلان');
+    expect(x.layer, Layer.ishaq);
+    expect((x.ref.vol, x.ref.page), (1, 249));
+    expect(value(await repo.person('person.y')).lineage, isNull);
+    final old = fixturePack()..execute('DROP TABLE person_lineage; INSERT INTO people VALUES (\'person.x\', \'فلان\', NULL, NULL);');
+    expect(value(await SqliteContentRepository({'p': old}).person('person.x')).lineage, isNull);
+  });
 }

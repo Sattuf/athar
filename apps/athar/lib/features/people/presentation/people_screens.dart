@@ -1,3 +1,4 @@
+import 'package:athar_content/athar_content.dart';
 import 'package:athar_design_system/athar_design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -72,6 +73,7 @@ class PersonScreen extends ConsumerWidget {
                   if (p.honorific != null) Text(p.honorific!, style: t.titleMedium?.copyWith(color: c.textGold)),
                 ]),
               ),
+              if (p.lineage != null) ...[const SizedBox(height: Space.s24), _LineageCard(p.lineage!)],
               const SizedBox(height: Space.s24),
               Text('ورد في', style: t.titleMedium),
               AsyncView(items, data: (list) {
@@ -91,6 +93,45 @@ class PersonScreen extends ConsumerWidget {
           ),
         ]);
       }),
+    );
+  }
+}
+
+/// «النسب» as the book gives it, verbatim with its layer and page; when the book gives no lineage, how it identifies the person.
+class _LineageCard extends StatelessWidget {
+  const _LineageCard(this.lineage);
+  final Lineage lineage;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final c = Theme.of(context).extension<AdultColors>()!;
+    final r = lineage.ref;
+    return Container(
+      padding: const EdgeInsets.all(Space.s16),
+      decoration: BoxDecoration(
+        color: c.bgSurface,
+        borderRadius: BorderRadius.circular(Radii.adultMd),
+        border: BorderDirectional(start: BorderSide(color: c.decorGold, width: 3)),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Expanded(child: Text(lineage.isNasab ? 'النسب' : 'التعريف به في الكتاب', style: t.titleMedium)),
+          LayerBadge(layerOf(lineage.layer)),
+        ]),
+        const SizedBox(height: Space.s8),
+        Text('«${lineage.quote}»', style: t.bodyLarge),
+        const SizedBox(height: Space.s8),
+        Row(children: [
+          Text('سيرة ابن هشام', style: t.bodySmall),
+          const SizedBox(width: Space.s8),
+          SourceRefMarker(vol: r.vol, page: r.page, onTap: () => showSourceSheet(context, r, quote: lineage.quote)),
+        ]),
+        if (lineage.note != null) ...[
+          const SizedBox(height: Space.s4),
+          Text(lineage.note!, style: t.bodySmall?.copyWith(color: c.textSecondary)),
+        ],
+      ]),
     );
   }
 }

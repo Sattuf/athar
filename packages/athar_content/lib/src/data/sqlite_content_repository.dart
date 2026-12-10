@@ -128,16 +128,31 @@ final class SqliteContentRepository implements ContentRepository {
         return rows.isEmpty ? null : _item(db, rows.first);
       });
 
-  Person _person(Row r) => Person(id: r['id'] as String, name: r['name'] as String, honorific: r['honorific'] as String?);
+  Person _person(Database db, Row r) =>
+      Person(id: r['id'] as String, name: r['name'] as String, honorific: r['honorific'] as String?, lineage: _lineage(db, r['id'] as String));
+
+  Lineage? _lineage(Database db, String personId) {
+    if (!_has(db, 'person_lineage')) return null; // packs built before lineages
+    final rows = db.select('SELECT * FROM person_lineage WHERE person_id = ?', [personId]);
+    if (rows.isEmpty) return null;
+    final r = rows.first;
+    return Lineage(
+      isNasab: r['kind'] == 'nasab',
+      quote: r['quote'] as String,
+      layer: Layer.values.byName(r['layer'] as String),
+      ref: SourceRef(sourceId: r['source_id'] as String, vol: r['vol'] as int, page: r['page'] as int),
+      note: r['note'] as String?,
+    );
+  }
 
   @override
   Future<Result<List<Person>>> people(String eventId) =>
-      _onEvent(eventId, (db) => [for (final r in db.select('SELECT id, name, honorific FROM people ORDER BY rowid')) _person(r)]);
+      _onEvent(eventId, (db) => [for (final r in db.select('SELECT id, name, honorific FROM people ORDER BY rowid')) _person(db, r)]);
 
   @override
   Future<Result<Person>> person(String personId) => _findOne(personId, (db) {
         final rows = db.select('SELECT id, name, honorific FROM people WHERE id = ?', [personId]);
-        return rows.isEmpty ? null : _person(rows.first);
+        return rows.isEmpty ? null : _person(db, rows.first);
       });
 
   @override

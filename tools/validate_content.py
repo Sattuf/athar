@@ -132,6 +132,22 @@ def check_witnesses(d, witness_pages):
     return warns, counts
 
 
+def check_lineage(entities, pages_for):
+    """[QUOTES] a person's lineage is quoted verbatim from its cited page, like any item quote."""
+    errs = []
+    for eid, e in sorted(entities.items()):
+        lin = e.get('lineage')
+        if not lin: continue
+        pages = pages_for(lin['ref']['book'])
+        if pages is None: continue
+        verdict, _ = source_text.locate(lin['quote'], pages, [(lin['ref']['vol'], lin['ref']['page'])])
+        if verdict == 'missing':
+            errs.append(f"{e['_file']}: lineage quote not found on {lin['ref']['vol']}/{lin['ref']['page']} [QUOTES]")
+        if PLACEHOLDER.search(lin['quote'] + lin.get('note', '')):
+            errs.append(f"{e['_file']}: placeholder text in lineage")
+    return errs
+
+
 def check_entity_refs(d, entities):
     """Event people/places resolve to shared entity files; item links stay inside the event's lists (ADR-0009)."""
     errs = []
@@ -207,7 +223,7 @@ if __name__ == '__main__':
     witness_pages = {ed: p for ed in source_text.witnesses() if (p := source_text.load_witness(ed)) is not None}
     bad, keys = 0, {}
     entities, load_errs = ents.load()
-    entity_errs = load_errs + ents.check(entities)
+    entity_errs = load_errs + ents.check(entities) + check_lineage(entities, pages_for)
     print(('FAIL ' if entity_errs else 'ok   ') + f"content/people + content/places ({len(entities)} entities)")
     for x in entity_errs: print('   - ' + x)
     bad += bool(entity_errs)

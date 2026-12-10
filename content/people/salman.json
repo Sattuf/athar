@@ -5,5 +5,16 @@
  "status": "draft",
  "aka": [
   "سلمان"
- ]
+ ],
+ "lineage": {
+  "kind": "identity",
+  "quote": "كنت رجلا فارسيا من أهل أصبهان من قرية يقال لها جي",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 214
+  },
+  "note": "من قول سلمان رضي الله عنه عن نفسه."
+ }
 }

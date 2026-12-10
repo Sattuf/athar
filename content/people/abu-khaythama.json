@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "أبو خيثمة"
- ]
+ ],
+ "lineage": {
+  "kind": "identity",
+  "quote": "وأبو خيثمة، أخو بني سالم بن عوف",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 2,
+   "page": 519
+  }
+ }
 }

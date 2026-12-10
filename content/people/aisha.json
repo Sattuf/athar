@@ -2,5 +2,15 @@
   "id": "person.aisha",
   "name": "عائشة أم المؤمنين",
   "honorific": "رضي الله عنها",
-  "status": "draft"
+  "status": "draft",
+  "lineage": {
+    "kind": "nasab",
+    "quote": "وكن تسعا: عائشة بنت أبي بكر",
+    "layer": "hisham",
+    "ref": {
+      "book": "ibn-hisham",
+      "vol": 2,
+      "page": 643
+    }
+  }
 }

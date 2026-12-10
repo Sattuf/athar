@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "المطعم"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "المطعم بن عدي بن نوفل بن عبد مناف بن قصي",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 267
+  }
+ }
 }

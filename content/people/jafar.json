@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "جعفر"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "جعفر بن أبي طالب بن عبد المطلب بن هاشم",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 323
+  }
+ }
 }

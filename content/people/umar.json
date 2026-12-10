@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "عمر"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "عمر بن الخطاب بن نفيل بن عبد العزى بن رياح ابن عبد الله بن قرط بن رزاح بن عدي",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 683
+  }
+ }
 }

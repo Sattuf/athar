@@ -2,5 +2,15 @@
   "id": "person.kulthum-ibn-hidm",
   "name": "كلثوم بن هدم",
   "honorific": "to_review",
-  "status": "draft"
+  "status": "draft",
+  "lineage": {
+    "kind": "identity",
+    "quote": "كلثوم بن هدم، أخي بني عمرو بن عوف، ثم أحد بني عبيد",
+    "layer": "ishaq",
+    "ref": {
+      "book": "ibn-hisham",
+      "vol": 1,
+      "page": 493
+    }
+  }
 }

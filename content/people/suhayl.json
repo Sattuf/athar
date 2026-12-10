@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "سهيل"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "سهيل بن عمرو بن عبد شمس بن عبد ود بن نصر ابن مالك بن حسل بن عامر",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 666
+  }
+ }
 }

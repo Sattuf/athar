@@ -6,5 +6,15 @@
  "aka": [
   "عمار",
   "آل ياسر"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "عمار بن ياسر عنسي من مذحج",
+  "layer": "hisham",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 261
+  }
+ }
 }

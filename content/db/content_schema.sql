@@ -36,6 +36,9 @@ CREATE TABLE refs (                          -- citation; many per item
 CREATE INDEX refs_owner ON refs(owner_id);
 
 CREATE TABLE people (id TEXT PRIMARY KEY, name TEXT NOT NULL, honorific TEXT, role_note TEXT);
+-- A person's lineage (nasab) or, when the book gives none, how it identifies them: a verbatim quote with its page.
+CREATE TABLE person_lineage (person_id TEXT PRIMARY KEY REFERENCES people(id), kind TEXT NOT NULL CHECK (kind IN ('nasab','identity')),
+  quote TEXT NOT NULL, layer TEXT NOT NULL, source_id TEXT NOT NULL, vol INTEGER NOT NULL, page INTEGER NOT NULL, note TEXT);
 CREATE TABLE places (id TEXT PRIMARY KEY, name TEXT NOT NULL, lat REAL, lng REAL, coords_status TEXT NOT NULL DEFAULT 'to_research');
 CREATE TABLE item_people (item_id TEXT NOT NULL REFERENCES items(id), person_id TEXT NOT NULL REFERENCES people(id), PRIMARY KEY (item_id, person_id));
 CREATE TABLE item_places (item_id TEXT NOT NULL REFERENCES items(id), place_id TEXT NOT NULL REFERENCES places(id), PRIMARY KEY (item_id, place_id));

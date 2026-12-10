@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "عبادة"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "عبادة بن الصامت بن قيس بن أصرم بن فهر بن ثعلبة ابن غنم بن سالم بن عوف",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 464
+  }
+ }
 }

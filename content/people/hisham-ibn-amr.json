@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "هشام بن عمرو"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "وهشام بن عمرو بن ربيعة بن الحارث بن حبيب",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 2,
+   "page": 495
+  }
+ }
 }

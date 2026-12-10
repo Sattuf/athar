@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "أم هانئ"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "أم هانئ بنت أبي طالب رضي الله عنها، واسمها هند",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 402
+  }
+ }
 }

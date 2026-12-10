@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "سعد بن معاذ"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "سعد بن معاذ بن النعمان بن امرئ القيس بن زيد بن عبد الأشهل",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 435
+  }
+ }
 }

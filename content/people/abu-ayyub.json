@@ -2,5 +2,15 @@
   "id": "person.abu-ayyub",
   "name": "أبو أيوب خالد بن زيد",
   "honorific": "رضي الله عنه",
-  "status": "draft"
+  "status": "draft",
+  "lineage": {
+    "kind": "nasab",
+    "quote": "أبو أيوب خالد بن زيد بن كليب بن ثعلبة",
+    "layer": "ishaq",
+    "ref": {
+      "book": "ibn-hisham",
+      "vol": 1,
+      "page": 701
+    }
+  }
 }

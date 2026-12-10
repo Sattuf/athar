@@ -5,5 +5,15 @@
  "status": "draft",
  "aka": [
   "ورقة"
- ]
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "ورقة بن نوفل بن أسد بن عبد العزى",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 222
+  }
+ }
 }
