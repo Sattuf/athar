@@ -1,0 +1,78 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "أبطأت النية بنفر من المسلمين حتى تخلّفوا عن غير شك ولا ارتياب، منهم كعب بن مالك وأبو خيثمة.",
+   "quote": "حتى تخلفوا عنه، عن غير شك ولا ارتياب",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 519
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abu-khaythama",
+    "person.kaab-ibn-malik"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "رجع أبو خيثمة رضي الله عنه إلى أهله في يوم حار فوجد الظل والماء البارد والطعام، فقال: رسول الله ﷺ في الحرّ وأنا في ظل بارد! ما هذا بالنصف.",
+   "quote": "ما هذا بالنصف",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 520
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abu-khaythama"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "ثم خرج في طلب رسول الله ﷺ حتى أدركه حين نزل تبوك.",
+   "quote": "ثم خرج في طلب رسول الله صلى الله عليه وسلم حتى أدركه حين نزل تبوك",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 520
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.tabuk"
+   ]
+  },
+  {
+   "id": "2.4",
+   "text": "أقام رسول الله ﷺ بتبوك بضع عشرة ليلة لم يجاوزها، ثم انصرف راجعًا إلى المدينة.",
+   "quote": "فأقام رسول الله صلى الله عليه وسلم بتبوك بضع عشرة ليلة، لم يجاوزها، ثم انصرف قافلا إلى المدينة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 527
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.madinah",
+    "place.tabuk"
+   ]
+  }
+ ]
+}

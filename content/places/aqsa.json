@@ -1,0 +1,15 @@
+{
+ "id": "place.aqsa",
+ "name": "المسجد الأقصى (بيت المقدس)",
+ "coords": {
+  "lat": 31.778,
+  "lng": 35.236
+ },
+ "coords_status": "verified",
+ "status": "draft",
+ "aka": [
+  "بيت المقدس",
+  "المسجد الأقصى"
+ ],
+ "coords_source": "Wikidata Q121610806 (P625), https://www.wikidata.org/wiki/Q121610806"
+}

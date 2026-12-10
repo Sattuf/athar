@@ -1,0 +1,16 @@
+{
+  "id": "person.abu-jahl",
+  "name": "أبو جهل بن هشام",
+  "honorific": null,
+  "status": "draft",
+  "lineage": {
+    "kind": "nasab",
+    "quote": "أبو جهل بن هشام- واسمه عمرو بن هشام بن المغيرة بن عبد الله بن عمرو بن مخزوم",
+    "layer": "ishaq",
+    "ref": {
+      "book": "ibn-hisham",
+      "vol": 1,
+      "page": 710
+    }
+  }
+}

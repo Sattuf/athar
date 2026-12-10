@@ -1,0 +1,14 @@
+{
+ "id": "place.kaaba",
+ "name": "الكعبة",
+ "coords": {
+  "lat": 21.4225,
+  "lng": 39.8262
+ },
+ "coords_status": "verified",
+ "status": "draft",
+ "aka": [
+  "البيت"
+ ],
+ "coords_source": "Wikidata Q29466 (P625), https://www.wikidata.org/wiki/Q29466"
+}

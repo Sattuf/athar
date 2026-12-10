@@ -1,0 +1,20 @@
+{
+ "id": "person.ammar",
+ "name": "عمار بن ياسر",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "عمار",
+  "آل ياسر"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "عمار بن ياسر عنسي من مذحج",
+  "layer": "hisham",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 261
+  }
+ }
+}

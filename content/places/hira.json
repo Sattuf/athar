@@ -1,0 +1,14 @@
+{
+ "id": "place.hira",
+ "name": "غار حراء",
+ "coords": {
+  "lat": 21.4576,
+  "lng": 39.8594
+ },
+ "coords_status": "verified",
+ "status": "draft",
+ "aka": [
+  "حراء"
+ ],
+ "coords_source": "Wikidata Q850602 (P625), https://www.wikidata.org/wiki/Q850602"
+}

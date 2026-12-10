@@ -1,0 +1,14 @@
+{
+ "id": "place.hunayn",
+ "name": "وادي حنين",
+ "coords": {
+  "lat": 21.4333,
+  "lng": 40.35
+ },
+ "coords_status": "approximate",
+ "status": "draft",
+ "aka": [
+  "حنين"
+ ],
+ "coords_source": "Wikidata Q4502362 (P625), https://www.wikidata.org/wiki/Q4502362 — موضع في وادي حنين"
+}

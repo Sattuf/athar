@@ -1,0 +1,140 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "قام نفر من قريش في نقض الصحيفة، وكان أحسنهم أثرًا هشام بن عمرو، وكان واصلًا لبني هاشم.",
+   "quote": "ولم يبل فيها أحد أحسن من بلاء هشام بن عمرو",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 374,
+     "url": "https://shamela.ws/book/23833/397"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.hisham-ibn-amr"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "كان يأتي بالبعير ليلًا محمّلًا طعامًا حتى إذا بلغ فم الشعب أطلقه فدخل عليهم.",
+   "quote": "يأتي بالبعير، وبنو هاشم وبنو المطلب في الشعب ليلا، قد أوقره طعاما",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 375,
+     "url": "https://shamela.ws/book/23833/398"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.3",
+   "text": "مشى هشام إلى زهير بن أبي أمية فقال: أرضيت أن تأكل الطعام وتلبس الثياب وأخوالك حيث قد علمت؟",
+   "quote": "أقد رضيت أن تأكل الطعام، وتلبس الثياب، وتنكح النساء، وأخوالك حيث قد علمت",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 375,
+     "url": "https://shamela.ws/book/23833/398"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.hisham-ibn-amr"
+   ]
+  },
+  {
+   "id": "2.4",
+   "text": "جمع هشام زهيرًا والمطعم بن عدي وأبا البختري وزمعة بن الأسود، فاجتمعوا ليلًا بأعلى مكة وتعاقدوا على نقضها.",
+   "quote": "فاتعدوا خطم الحجون ليلا بأعلى مكة، فاجتمعوا هنالك",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 376,
+     "url": "https://shamela.ws/book/23833/399"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.hisham-ibn-amr",
+    "person.mutim"
+   ],
+   "places": [
+    "place.makkah"
+   ]
+  },
+  {
+   "id": "2.5",
+   "text": "طاف زهير بالبيت ثم قال: يا أهل مكة، أنأكل الطعام ونلبس الثياب وبنو هاشم هلكى؟ والله لا أقعد حتى تُشقّ هذه الصحيفة القاطعة الظالمة.",
+   "quote": "والله لا أقعد حتى تشق هذه الصحيفة القاطعة الظالمة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 376,
+     "url": "https://shamela.ws/book/23833/399"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.makkah",
+    "place.kaaba"
+   ]
+  },
+  {
+   "id": "2.6",
+   "text": "قام المطعم بن عدي إلى الصحيفة ليشقها، فوجد الأرضة قد أكلتها إلا «باسمك اللهم».",
+   "quote": "فقام المطعم إلى الصحيفة ليشقها، فوجد الأرضة قد أكلتها، إلا «باسمك اللهم»",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 376,
+     "url": "https://shamela.ws/book/23833/399"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.mutim"
+   ]
+  },
+  {
+   "id": "2.7",
+   "text": "وذكر ابن هشام عن بعض أهل العلم أن رسول الله ﷺ أخبر عمه أبا طالب أن الأرضة أكلت صحيفة قريش، فخرج إليهم فوجدوها كما قال.",
+   "quote": "يا عم، إن ربي الله قد سلط الأرضة على صحيفة قريش",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 377,
+     "url": "https://shamela.ws/book/23833/400"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib",
+    "person.hisham-ibn-amr"
+   ]
+  }
+ ]
+}

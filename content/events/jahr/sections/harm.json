@@ -1,0 +1,99 @@
+{
+ "items": [
+  {
+   "id": "3.1",
+   "text": "وثبت كل قبيلة على من أسلم منها، يحبسونهم ويؤذونهم بالجوع والعطش وحرّ رمضاء مكة، ليردّوهم عن دينهم.",
+   "quote": "فجعلوا يحبسونهم ويعذبونهم بالضرب والجوع والعطش، وبرمضاء مكة إذا اشتد الحر",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 317,
+     "url": "https://shamela.ws/book/23833/340"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.makkah"
+   ]
+  },
+  {
+   "id": "3.2",
+   "text": "كان بلال رضي الله عنه يُؤذى في بطحاء مكة ليترك الإسلام، فيقول: أحدٌ أحد.",
+   "quote": "فيقول وهو في ذلك البلاء: أحد أحد",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 318,
+     "url": "https://shamela.ws/book/23833/341"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.bilal"
+   ],
+   "places": [
+    "place.makkah"
+   ]
+  },
+  {
+   "id": "3.3",
+   "text": "مرّ به أبو بكر رضي الله عنه فاشتراه بغلام له وأعتقه، وأعتق معه على الإسلام ست رقاب.",
+   "quote": "فأعطاه أبو بكر الصديق رضي الله عنه غلامه ذلك، وأخذه فأعتقه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 318,
+     "url": "https://shamela.ws/book/23833/341"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abubakr"
+   ]
+  },
+  {
+   "id": "3.4",
+   "text": "لامه أبوه أنه يعتق الضعفاء، فقال: يا أبت، إني إنما أريد ما أريد لله.",
+   "quote": "يا أبت، إني إنما أريد ما أريد ، لله (عز وجل)",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 319,
+     "url": "https://shamela.ws/book/23833/342"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "3.5",
+   "text": "كان رسول الله ﷺ يمرّ بآل ياسر وهم يؤذَون فيقول: «صبرًا آل ياسر، موعدكم الجنة».",
+   "quote": "صبرا آل ياسر، موعدكم الجنة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 320,
+     "url": "https://shamela.ws/book/23833/343"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.ammar"
+   ]
+  }
+ ]
+}

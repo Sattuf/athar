@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared entity: one person or one place, referenced by id from any event (ADR-0009)",
+  "$defs": {
+    "status": {
+      "enum": [
+        "draft",
+        "in_review",
+        "approved",
+        "rejected"
+      ]
+    },
+    "ref": {
+      "type": "object",
+      "required": [
+        "book",
+        "vol",
+        "page"
+      ],
+      "properties": {
+        "book": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "edition": {
+          "type": "string"
+        },
+        "vol": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "honorific",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^person\\.[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "honorific": {
+          "description": "shown after the first mention per screen; null = none; to_review = reviewer decides",
+          "enum": [
+            "رضي الله عنه",
+            "رضي الله عنها",
+            "رضي الله عنهما",
+            "رضي الله عنهم",
+            "عليه السلام",
+            "عليها السلام",
+            null,
+            "to_review"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "reviewed_by": {
+          "type": "string"
+        },
+        "aka": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "other names or spellings; searchable"
+        },
+        "note": {
+          "type": "string"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          },
+          "description": "where the source names or describes this entity"
+        },
+        "lineage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "quote",
+            "layer",
+            "ref"
+          ],
+          "description": "the person's lineage (nasab) or, when the book gives none, how it identifies them — verbatim from the source, checked on its page",
+          "properties": {
+            "kind": {
+              "enum": [
+                "nasab",
+                "identity"
+              ]
+            },
+            "quote": {
+              "type": "string",
+              "minLength": 3
+            },
+            "layer": {
+              "enum": [
+                "ishaq",
+                "hisham"
+              ]
+            },
+            "ref": {
+              "$ref": "#/$defs/ref"
+            },
+            "note": {
+              "type": "string",
+              "description": "our wording, e.g. why the lineage is taken from a relative"
+            }
+          }
+        }
+      }
+    },
+    "place": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "coords",
+        "coords_status",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^place\\.[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "city",
+            "district",
+            "building",
+            "cave",
+            "valley",
+            "mountain",
+            "well",
+            "road",
+            "other"
+          ]
+        },
+        "coords": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "lat",
+                "lng"
+              ],
+              "properties": {
+                "lat": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lng": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                }
+              }
+            }
+          ]
+        },
+        "coords_status": {
+          "enum": [
+            "to_research",
+            "approximate",
+            "verified"
+          ]
+        },
+        "coords_source": {
+          "type": "string",
+          "description": "where the coordinates come from (required when coords is set)"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "reviewed_by": {
+          "type": "string"
+        },
+        "aka": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "other names or spellings; searchable"
+        },
+        "note": {
+          "type": "string"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          },
+          "description": "where the source names or describes this entity"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/person"
+    },
+    {
+      "$ref": "#/$defs/place"
+    }
+  ]
+}

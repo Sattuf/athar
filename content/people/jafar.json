@@ -1,0 +1,19 @@
+{
+ "id": "person.jafar",
+ "name": "جعفر بن أبي طالب",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "جعفر"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "جعفر بن أبي طالب بن عبد المطلب بن هاشم",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 323
+  }
+ }
+}

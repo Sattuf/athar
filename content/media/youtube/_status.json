@@ -1,0 +1,5 @@
+{
+ "key_present": false,
+ "checked_at": "2026-12-10T03:43:36+00:00",
+ "message": "YOUTUBE_API_KEY is missing: put it in .env (see .env.example) and run tools/youtube_search.py"
+}

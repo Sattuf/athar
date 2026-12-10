@@ -1,0 +1,20 @@
+{
+ "id": "person.najashi",
+ "name": "النجاشي ملك الحبشة",
+ "honorific": "to_review",
+ "status": "draft",
+ "aka": [
+  "النجاشي"
+ ],
+ "lineage": {
+  "kind": "identity",
+  "quote": "لما نزلنا أرض الحبشة، جاورنا بها خير جار النجاشي",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 334
+  },
+  "note": "من قول أم سلمة رضي الله عنها؛ لا يذكر الكتاب اسمه في هذا الموضع."
+ }
+}

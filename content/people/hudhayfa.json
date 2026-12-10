@@ -1,0 +1,19 @@
+{
+ "id": "person.hudhayfa",
+ "name": "حذيفة بن اليمان",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "حذيفة"
+ ],
+ "lineage": {
+  "kind": "identity",
+  "quote": "وحذيفة بن اليمان، أخو بني عبد عبس، حليف بني عبد الأشهل",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 506
+  }
+ }
+}

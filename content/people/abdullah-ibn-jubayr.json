@@ -1,0 +1,19 @@
+{
+ "id": "person.abdullah-ibn-jubayr",
+ "name": "عبد الله بن جبير",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "عبد الله بن جبير"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "عبد الله بن جبير بن النعمان بن أمية بن البرك",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 689
+  }
+ }
+}

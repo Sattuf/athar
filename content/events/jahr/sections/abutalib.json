@@ -1,0 +1,112 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "عطف عليه عمه أبو طالب ومنعه وقام دونه، ومضى رسول الله ﷺ على أمر الله لا يردّه شيء.",
+   "quote": "وحدب على رسول الله صلى الله عليه وسلم عمه أبو طالب، ومنعه وقام دونه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 264,
+     "url": "https://shamela.ws/book/23833/287"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "مشى أشراف قريش إلى أبي طالب وقالوا: إن ابن أخيك عاب ديننا، فإما أن تكفّه عنا وإما أن تخلي بيننا وبينه.",
+   "quote": "فإما أن تكفه عنا، وإما أن تخلي بيننا وبينه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 265,
+     "url": "https://shamela.ws/book/23833/288"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "فقال لهم أبو طالب قولًا رفيقًا وردّهم ردًّا جميلًا.",
+   "quote": "فقال لهم أبو طالب قولا رفيقا، وردهم ردا جميلا، فانصرفوا عنه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 265,
+     "url": "https://shamela.ws/book/23833/288"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ]
+  },
+  {
+   "id": "2.4",
+   "text": "ثم عادوا إليه، فبعث إلى رسول الله ﷺ وقال: أبقِ عليّ وعلى نفسك، ولا تحمّلني من الأمر ما لا أطيق.",
+   "quote": "فأبق علي وعلى نفسك، ولا تحملني من الأمر ما لا أطيق",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 266,
+     "url": "https://shamela.ws/book/23833/289"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.5",
+   "text": "قال رسول الله ﷺ: «يا عم، والله لو وضعوا الشمس في يميني والقمر في يساري على أن أترك هذا الأمر حتى يظهره الله أو أهلك فيه، ما تركته».",
+   "quote": "يا عم، والله لو وضعوا الشمس في يميني، والقمر في يساري على أن أترك هذا الأمر حتى يظهره الله، أو أهلك فيه، ما تركته",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 266,
+     "url": "https://shamela.ws/book/23833/289"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.6",
+   "text": "فناداه أبو طالب: اذهب يا ابن أخي فقل ما أحببت، فوالله لا أُسلمك لشيء أبدًا.",
+   "quote": "اذهب يا بن أخي، فقل ما أحببت، فو الله لا أسلمك لشيء أبدا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 266,
+     "url": "https://shamela.ws/book/23833/289"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ]
+  }
+ ]
+}

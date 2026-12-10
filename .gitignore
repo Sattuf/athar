@@ -8,8 +8,15 @@ dist/
 __pycache__/
 .pytest_cache/
 *.db
-!apps/athar/assets/packs/*.db
+# built packs are generated from content/ (tools/build_pack.py), never committed
+apps/athar/assets/packs/*
+!apps/athar/assets/packs/.gitkeep
 .env
 *.jks
 *.keystore
 key.properties
+
+# raw source exports stay local until their licence is confirmed
+content/sources/_import/
+# Other editions kept locally for cross-checking (publisher's copyright: never commit)
+/Serah*/

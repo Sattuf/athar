@@ -1,0 +1,27 @@
+{
+ "event": "taif",
+ "links": [
+  {
+   "id": "book",
+   "kind": "book",
+   "title": "السيرة النبوية لابن هشام — الجزء 1، ص 416",
+   "publisher": "المكتبة الشاملة",
+   "url": "https://shamela.ws/book/23833/439",
+   "summary": null,
+   "licence": null,
+   "fetched_at": "2026-12-10T03:40:42+00:00",
+   "status": "draft"
+  },
+  {
+   "id": "wikipedia",
+   "kind": "article",
+   "title": "عام الحزن",
+   "publisher": "ويكيبيديا العربية",
+   "url": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A7%D9%85_%D8%A7%D9%84%D8%AD%D8%B2%D9%86",
+   "summary": "عام الحزن، هو العام الذي توفي فيه عم الرسول أبو طالب الذي كان يدفع عنه أذى قريش ثم زوجته خديجة بنت خويلد التي كانت تسانده في الدعوة. وهو ما يقارب العام العاشر للبعثة.",
+   "licence": "CC BY-SA 4.0",
+   "fetched_at": "2026-12-10T03:40:42+00:00",
+   "status": "draft"
+  }
+ ]
+}

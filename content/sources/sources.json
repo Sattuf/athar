@@ -1,0 +1,32 @@
+{
+  "$note": "Registry of source texts used to verify quotes. Only metadata is committed: the text is fetched from the pinned URL, checked against sha256 and kept in content/sources/_import/ (git-ignored) until its licence is confirmed (docs/LICENSING.md, LEG-01). Witnesses are other editions kept only on an author's machine to cross-check quotes (warnings only).",
+  "sources": [
+    {
+      "id": "ibn-hisham",
+      "edition": "al-saqqa",
+      "title": "السيرة النبوية لابن هشام",
+      "edition_note": "ط2، مصطفى البابي الحلبي، 1375هـ/1955م؛ تحقيق السقا والأبياري وشلبي. Shamela 23833 — page numbers match the print.",
+      "format": "openiti",
+      "openiti_uri": "0213IbnHisham.SiraNabawiyya.Shamela0023833-ara1",
+      "url": "https://raw.githubusercontent.com/OpenITI/0225AH/07def6018dda1882bb0029a256d624d5eff97be3/data/0213IbnHisham/0213IbnHisham.SiraNabawiyya/0213IbnHisham.SiraNabawiyya.Shamela0023833-ara1.completed",
+      "sha256": "8e0d274c7bf5433d0c160aceca7e446f545be02a054035239b2dd349b5c399cd",
+      "pages": {
+        "1": 716,
+        "2": 671
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "ibn-hisham",
+      "edition": "asriyya",
+      "title": "السيرة النبوية لابن هشام",
+      "edition_note": "المكتبة العصرية، صيدا–بيروت، 1421هـ/2001م؛ ضبط وتحقيق محمد علي القطب ومحمد الدالي بلطه؛ 4 أجزاء.",
+      "format": "ocr-pages",
+      "format_note": "One text file per volume, pages separated by PAGE_SEPARATOR; page n of the print is the n-th part. OCR of the scans: expect misreadings, so a quote not found here is a warning, never an error.",
+      "copyright": "publisher — all rights reserved. Never committed, never shipped, never in CI: each author imports their own copy (python tools/source_text.py import-witness asriyya <folder>).",
+      "label": "ط العصرية",
+      "vols": 4
+    }
+  ]
+}

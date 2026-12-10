@@ -1,0 +1,19 @@
+{
+ "id": "person.anas-ibn-nadr",
+ "name": "أنس بن النضر",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "أنس بن النضر"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "أنس بن النضر بن ضمضم ابن زيد بن حرام بن جندب بن عامر بن غنم بن عدي بن النجار",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 2,
+   "page": 124
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "person.hamza",
+ "name": "حمزة بن عبد المطلب",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "حمزة"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "حمزة بن عبد المطلب بن هاشم",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 595
+  }
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "items": [
+  {
+   "id": "1.1",
+   "text": "لما بلغ رسول الله ﷺ خمسًا وثلاثين سنة اجتمعت قريش لبناء الكعبة.",
+   "quote": "فلما بلغ رسول الله صلى الله عليه وسلم خمسا وثلاثين سنة، اجتمعت قريش لبنيان الكعبة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 192,
+     "url": "https://shamela.ws/book/23833/215"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.kaaba"
+   ]
+  },
+  {
+   "id": "1.2",
+   "text": "كانت الكعبة حجارة مرصوصة فوق القامة بلا سقف، فأرادوا رفعها وتسقيفها.",
+   "quote": "وإنما كانت رضما فوق القامة، فأرادوا رفعها وتسقيفها",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 193,
+     "url": "https://shamela.ws/book/23833/216"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.kaaba"
+   ]
+  },
+  {
+   "id": "1.3",
+   "text": "تحطمت سفينة لتاجر من الروم عند جدة، فأخذوا خشبها وأعدّوه لسقفها، وكان بمكة نجار.",
+   "quote": "وكان البحر قد رمى بسفينة إلى جدة لرجل من تجار الروم، فتحطمت، فأخذوا خشبها، فأعدوه لتسقيفها",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 193,
+     "url": "https://shamela.ws/book/23833/216"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.makkah"
+   ]
+  },
+  {
+   "id": "1.4",
+   "text": "قال أبو وهب بن عمرو: يا معشر قريش، لا تُدخلوا في بنائها من كسبكم إلا طيبًا: لا مهر بغيّ، ولا بيع ربا، ولا مظلمة أحد.",
+   "quote": "لا تدخلوا في بنائها من كسبكم إلا طيبا، لا يدخل فيها مهر بغي، ولا بيع ربا، ولا مظلمة أحد من الناس",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 194,
+     "url": "https://shamela.ws/book/23833/217"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.5",
+   "text": "قسمت قريش جوانب الكعبة بين قبائلها، لكل قبيلة جانب تبنيه.",
+   "quote": "ثم إن قريشا جزأت الكعبة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 195,
+     "url": "https://shamela.ws/book/23833/218"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.kaaba"
+   ]
+  },
+  {
+   "id": "1.6",
+   "text": "هاب الناس هدمها، فقال الوليد بن المغيرة: أنا أبدؤكم في هدمها، وقال: اللهم إنا لا نريد إلا الخير.",
+   "quote": "ثم إن الناس هابوا هدمها وفرقوا منه، فقال الوليد بن المغيرة: أنا أبدؤكم في هدمها",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 195,
+     "url": "https://shamela.ws/book/23833/218"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.walid-ibn-mughira"
+   ]
+  },
+  {
+   "id": "1.7",
+   "text": "انتظر الناس ليلة، فلما لم يُصب الوليد بشيء أصبح يهدم وهدم الناس معه.",
+   "quote": "فأصبح الوليد من ليلته غاديا على عمله، فهدم وهدم الناس معه",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 195,
+     "url": "https://shamela.ws/book/23833/218"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.walid-ibn-mughira"
+   ]
+  },
+  {
+   "id": "1.8",
+   "text": "حتى انتهى الهدم إلى أساس إبراهيم عليه السلام، حجارة خضر متداخلة بعضها في بعض، فتركوه.",
+   "quote": "حتى إذا انتهى الهدم بهم إلى الأساس، أساس إبراهيم عليه السلام، أفضوا إلى حجارة خضر كالأسنمة آخذ بعضها بعضا",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 195,
+     "url": "https://shamela.ws/book/23833/218"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

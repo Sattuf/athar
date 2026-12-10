@@ -1,0 +1,93 @@
+{
+ "items": [
+  {
+   "id": "1.1",
+   "text": "كان رسول الله ﷺ يعرض نفسه على القبائل في الموسم، فلقي عند العقبة رهطًا من الخزرج.",
+   "quote": "فبينما هو عند العقبة لقي رهطا من الخزرج أراد الله بهم خيرا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 428,
+     "url": "https://shamela.ws/book/23833/451"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.aqaba"
+   ]
+  },
+  {
+   "id": "1.2",
+   "text": "دعاهم إلى الله، فقال بعضهم لبعض: إنه النبي ﷺ الذي توعدكم به يهود، فلا يسبقنكم إليه، فأسلموا.",
+   "quote": "يا قوم، تعلموا والله إنه للنبي الذي توعدكم به يهود، فلا تسبقنكم إليه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 429,
+     "url": "https://shamela.ws/book/23833/452"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.3",
+   "text": "قالوا: تركنا قومنا وبينهم من العداوة ما بينهم، فعسى أن يجمعهم الله بك.",
+   "quote": "فعسى أن يجمعهم الله بك",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 429,
+     "url": "https://shamela.ws/book/23833/452"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.4",
+   "text": "كانوا ستة نفر من الخزرج، منهم أسعد بن زرارة رضي الله عنه.",
+   "quote": "ستة نفر من الخزرج",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 429,
+     "url": "https://shamela.ws/book/23833/452"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.asad-ibn-zurara"
+   ]
+  },
+  {
+   "id": "1.5",
+   "text": "رجعوا إلى المدينة فدعوا قومهم حتى لم يبق دار من دور الأنصار إلا وفيها ذكر رسول الله ﷺ.",
+   "quote": "فلم يبق دار من دور الأنصار إلا وفيها ذكر من رسول الله صلى الله عليه وسلم",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 430,
+     "url": "https://shamela.ws/book/23833/453"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.madinah"
+   ]
+  }
+ ]
+}

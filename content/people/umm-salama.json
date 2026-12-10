@@ -1,0 +1,19 @@
+{
+ "id": "person.umm-salama",
+ "name": "أم سلمة بنت أبي أمية",
+ "honorific": "رضي الله عنها",
+ "status": "draft",
+ "aka": [
+  "أم سلمة"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "أم سلمة بنت أبي أمية بن المغيرة بن عبد الله بن عمر بن مخزوم",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 322
+  }
+ }
+}

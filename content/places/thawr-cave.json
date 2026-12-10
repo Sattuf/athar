@@ -1,0 +1,11 @@
+{
+  "id": "place.thawr-cave",
+  "name": "غار ثور",
+  "coords": {
+    "lat": 21.3768,
+    "lng": 39.85
+  },
+  "coords_status": "verified",
+  "status": "draft",
+  "coords_source": "Wikidata Q6025084 (P625), https://www.wikidata.org/wiki/Q6025084"
+}

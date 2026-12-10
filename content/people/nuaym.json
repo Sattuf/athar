@@ -1,0 +1,19 @@
+{
+ "id": "person.nuaym",
+ "name": "نعيم بن مسعود",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "نعيم بن مسعود"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "نعيم بن مسعود بن عامر بن أنيف بن ثعلبة بن قنفد بن هلال بن خلاوة بن أشجع بن ريث بن غطفان",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 2,
+   "page": 229
+  }
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "خرجا من خوخة في ظهر بيت أبي بكر، ثم قصدا غارًا بثور، جبل بأسفل مكة.",
+   "quote": "فَخَرَجَا مِنْ خَوْخَةٍ لِأَبِي بَكْرٍ فِي ظَهْرِ بَيْتِهِ، ثُمَّ عَمَدَ إلَى غَارٍ بِثَوْرٍ- جَبَلٍ بِأَسْفَلِ مَكَّةَ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 485,
+     "url": "https://shamela.ws/book/23833/508"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.2",
+   "text": "دخل أبو بكر الغار قبله ليلًا يتلمّسه، يقيه بنفسه من سبع أو حية.",
+   "quote": "فَلَمَسَ الْغَارَ، لِيَنْظُرَ أَفِيهِ سَبُعٌ أَوْ حَيَّةٌ",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 486,
+     "url": "https://shamela.ws/book/23833/509"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.3",
+   "text": "أقاما في الغار ثلاثًا، وجعلت قريش مئة ناقة لمن يردّه.",
+   "quote": "فَأَقَامَ… فِي الْغَارِ ثَلَاثًا وَمَعَهُ أَبُو بَكْرٍ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 486,
+     "url": "https://shamela.ws/book/23833/509"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.4",
+   "text": "عبد الله بن أبي بكر يسمع أخبار قريش نهارًا ويأتيهما بها مساءً.",
+   "quote": "يَسْمَعُ مَا يَأْتَمِرُونَ بِهِ… ثُمَّ يَأْتِيهِمَا إذَا أَمْسَى",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 486,
+     "url": "https://shamela.ws/book/23833/509"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.5",
+   "text": "عامر بن فهيرة يرعى الغنم ويريحها عليهما، ثم يمحو بها أثر عبد الله.",
+   "quote": "اتَّبَعَ عَامِرُ بْنُ فُهَيْرَةَ أَثَرَهُ بِالْغَنَمِ حَتَّى يُعَفِّيَ عَلَيْهِ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 486,
+     "url": "https://shamela.ws/book/23833/509"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.6",
+   "text": "أسماء بنت أبي بكر تأتيهما بالطعام مساءً، وشقّت نطاقها لتعلّق السفرة.",
+   "quote": "فَتَحِلُّ نِطَاقَهَا فَتَجْعَلُهُ عِصَامًا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 485,
+     "url": "https://shamela.ws/book/23833/508"
+    },
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 486,
+     "url": "https://shamela.ws/book/23833/509"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.7",
+   "text": "لقبها «ذات النطاق»، وسمعه ابن هشام «ذات النطاقين».",
+   "quote": "وَسَمِعْتُ غَيْرَ وَاحِدٍ مِنْ أَهْلِ الْعِلْمِ يَقُولُ: ذَاتُ النِّطَاقَيْنِ",
+   "layer": "aqwal",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 486,
+     "url": "https://shamela.ws/book/23833/509"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.8",
+   "text": "جاء أبو جهل في نفر إلى بيت أبي بكر يسأل أسماء عن أبيها، فلطمها.",
+   "quote": "فَلَطَمَ خَدِّي لَطْمَةً طُرِحَ مِنْهَا قُرْطِي",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 487,
+     "url": "https://shamela.ws/book/23833/510"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

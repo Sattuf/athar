@@ -19,12 +19,14 @@ Each task: ID · role · depends on · done when. Open one GitHub issue per task
 | ID | Role | Task | Depends | Done when |
 | --- | --- | --- | --- | --- |
 | DB-02 | database | Bundle the dev pack: CI builds `hijra` pack and copies it to `apps/athar/assets/packs/` for debug builds only | DEV-02 | debug app opens the pack |
-| DB-03 | database | `PackInstaller`: copy bundled pack on first run to app support dir, record in `installed_packs`, open read-only | DB-01, DB-02 | survives reinstall/upgrade; unit tests |
+| DB-03 | database | `PackInstaller` per ADR-0008 §3: copy bundled pack on first run to `packs/<id>/<id>-<version>.db`, verify, record in `installed_packs`, open read-only | DB-01, DB-02 | survives reinstall/upgrade; unit tests incl. bad meta / path / size |
 | DB-04 | database | Integration test: Dart `SqliteContentRepository.search` == Python `tools/tests/test_pack.py` results on the same pack | DB-02 | test green in CI |
 | DB-05 | database | User repositories: profiles, progress, bookmarks, sessions, settings (interfaces in domain, Drift impl) | DB-01 | fakes for tests provided |
 | DB-06 | database | Search ranking (kind order, then BM25 within kind); short-token LIKE path | DB-04 | ranking test with 10 queries |
-| DB-07 | database | Pack update flow (download, verify, swap, rollback) behind a feature flag; adult/parent only | DB-03 | failure-injection tests |
-| CNT-03 | content | Fill `item_people` / `item_places` links in JSON + builder | — | every item linked |
+| DB-07 | database | Pack update flow per ADR-0008 §3 (signed index, no downgrade, versioned files, rollback) behind a feature flag; adult/parent only | DB-03, DEV-07 | failure-injection tests, works on Windows with the old pack open |
+| CNT-03 | content | Fill each item's `people` / `places` lists (builder and validator ready, ADR-0009) | — | every item linked |
+| CNT-04 | sharia-reviewer | Review the 21 shared people/places (`content/people`, `content/places`): names, honorifics (2 are `to_review`) | — | all `approved` |
+| CNT-05 | content | Research coordinates for places with a named source (`coords_source`) | — | no `to_research` left |
 
 ## Phase 2 — Design system (weeks 1–3, parallel)
 
@@ -61,11 +63,15 @@ Build in this order; each = one PR with goldens + screenshot vs `docs/screens/`.
 
 | ID | Role | Task |
 | --- | --- | --- |
-| REV-01 | sharia reviewer | Answer the 8 questions in the content doc; set statuses in `hijra.json` via PR |
-| REV-02 | sharia reviewer | Write/approve «الدروس» for the event (marked as our wording) |
+| REV-01 | sharia reviewer | Answer the 8 questions in the content doc; set statuses in `content/events/hijra/sections/*.json` via PR (use the **review-report** artifact of the PR's CI run) |
+| REV-03 | sharia reviewer | Review the 25 events added from al-Saqqa (mawlid → wafat, 358 narrations, 68 new people/places, several `to_review` honorifics); approve per section via PR with the **review-report** artifact |
+| CNT-06 | content | Scenes, routes and poems beyond the Hijra. Done as drafts: 4 scenes each for 10 events (mawlid, kafala, kaaba, mabath, habasha, taif, muakha, badr, khandaq, fath) and the Badr route (21 stations, 1/613–616). Left: poems with verses checked on their page, scenes for the remaining events, routes for other marches |
+| REV-02 | sharia reviewer | Review/approve the drafted «الدروس» (57), kids' morals and quizzes (26 × 3) — all marked as our wording, each citing its narrations |
 | CNT-01 | content | Sharḥ for the poem verses from a named source with refs |
 | GEO-01 | content | Research coordinates for 21 route stations from كتب البلدان; mark `verified` / `approximate` with refs |
-| IMG-01 | illustration | Generate/draw 7 scenes from `design/generation-prompts.md`; depiction checklist; WebP export |
+| IMG-01 | illustration | Produce the 133 pictures in `IMAGES_NEEDED.md` (26 heroes 1600×900, 107 scenes 1200×560, JPG at their fixed paths); depiction checklist |
+| REV-05 | sharia reviewer | Fill `whitelist_channels` in `content/media/youtube_config.json`; review fetched videos (adult + kids: no depiction, no music) and external readings in `content/external/` |
+| MED-01 | maintainer | Put `YOUTUBE_API_KEY` in `.env` (or the CI secret) and run `tools/youtube_search.py` |
 | AUD-01 | audio | Record narrator for 7 scenes × 3 levels + cue files; 6 SFX |
 
 ## Phase 5 — Release (weeks 7–8)
@@ -77,4 +83,8 @@ Build in this order; each = one PR with goldens + screenshot vs `docs/screens/`.
 | DEV-03 | Store build guard: CI fails if a bundled pack has `include_drafts = true` |
 | DEV-04 | CI: editing an approved item resets status (diff against main) |
 | DEV-05 | Content release workflow → app bundles latest approved packs |
+| DEV-07 | Sign `index.json` with Ed25519 in `content-release` (protected environment); public key list in the app (ADR-0008 §2) |
+| DEV-08 | Tag protection for `content-v*`; pin third-party actions to commit SHAs (ADR-0008 §4) |
+| ARC-02 | ADR: web support for packs and Drift (sqlite3 WASM + OPFS) or drop web from phase 1 — before ARC-01 claims web works |
+| PRV-01 | Decide Android auto-backup of the user DB under ADR-0007 (`allowBackup` / backup rules) |
 | DEV-06 | Releases: Play Store (internal), TestFlight, GitHub Releases for Windows (MSIX) / macOS (dmg) / Linux (AppImage), web on GitHub Pages |

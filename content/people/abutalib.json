@@ -1,0 +1,17 @@
+{
+ "id": "person.abutalib",
+ "name": "أبو طالب بن عبد المطلب",
+ "honorific": null,
+ "status": "draft",
+ "lineage": {
+  "kind": "nasab",
+  "quote": "وعلي بن أبي طالب بن عبد المطلب بن هاشم",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 677
+  },
+  "note": "لا يذكر الكتاب نسبه مفردًا؛ هذا موضعه في نسب ابنه علي رضي الله عنه."
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "آخى رسول الله ﷺ بين المهاجرين والأنصار، فقال: «تآخوا في الله أخوين أخوين»، ثم أخذ بيد علي بن أبي طالب رضي الله عنه فقال: «هذا أخي».",
+   "quote": "تآخوا في الله أخوين أخوين، ثم أخذ بيد علي بن أبي طالب، فقال: هذا أخي",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 505,
+     "url": "https://shamela.ws/book/23833/528"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.ali"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "وكان حمزة رضي الله عنه وزيد بن حارثة رضي الله عنه أخوين.",
+   "quote": "وكان حمزة بن عبد المطلب، أسد الله وأسد رسوله صلى الله عليه وسلم",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 505,
+     "url": "https://shamela.ws/book/23833/528"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.hamza",
+    "person.zayd"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "وكان أبو بكر رضي الله عنه وخارجة بن زهير أخوين، وعمر رضي الله عنه وعتبان بن مالك أخوين.",
+   "quote": "وكان أبو بكر الصديق رضي الله عنه، ابن أبي قحافة، وخارجة بن زهير",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 505,
+     "url": "https://shamela.ws/book/23833/528"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abubakr",
+    "person.umar"
+   ]
+  },
+  {
+   "id": "2.4",
+   "text": "لما دوّن عمر الدواوين سأل بلالًا رضي الله عنه: إلى من تجعل ديوانك؟ قال: مع أبي رويحة، لا أفارقه أبدًا، للأخوة التي عقدها رسول الله ﷺ بيننا.",
+   "quote": "مع أبي رويحة، لا أفارقه أبدا، للأخوة التي كان رسول الله صلى الله عليه وسلم عقد بينه وبيني",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 507,
+     "url": "https://shamela.ws/book/23833/530"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.umar"
+   ]
+  },
+  {
+   "id": "2.5",
+   "text": "توفي في تلك الأشهر أسعد بن زرارة رضي الله عنه والمسجد يُبنى.",
+   "quote": "وهلك في تلك الأشهر أبو أمامة، أسعد بن زرارة، والمسجد يبنى",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 507,
+     "url": "https://shamela.ws/book/23833/530"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.asad-ibn-zurara"
+   ]
+  }
+ ]
+}

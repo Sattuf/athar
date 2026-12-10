@@ -1,0 +1,16 @@
+{
+ "id": "person.amina",
+ "name": "آمنة بنت وهب",
+ "honorific": null,
+ "status": "draft",
+ "lineage": {
+  "kind": "nasab",
+  "quote": "آمنة بنت وهب بن عبد مناف بن زهرة بن كلاب بن مرة بن كعب بن لؤي بن غالب بن فهر بن مالك بن النضر",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 110
+  }
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "items": [
+  {
+   "id": "3.1",
+   "text": "سأله الحباب بن المنذر رضي الله عنه عن منزله: أهو وحي أم الرأي والحرب والمكيدة؟ قال: «بل هو الرأي»، فأشار بالنزول عند أدنى ماء، فأخذ برأيه.",
+   "quote": "بل هو الرأي والحرب والمكيدة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 620,
+     "url": "https://shamela.ws/book/23833/643"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.hubab"
+   ]
+  },
+  {
+   "id": "3.2",
+   "text": "كانت وقعة بدر يوم الجمعة صبيحة سبع عشرة من شهر رمضان.",
+   "quote": "فكانت وقعة بدر يوم الجمعة صبيحة سبع عشرة من شهر رمضان",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 626,
+     "url": "https://shamela.ws/book/23833/649"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.badr"
+   ]
+  },
+  {
+   "id": "3.3",
+   "text": "عدّل رسول الله ﷺ صفوف أصحابه بقدح في يده، فقال لسواد بن غزية: «استوِ يا سواد»، ثم أعطاه أن يقتصّ منه، فعانقه سواد.",
+   "quote": "استو يا سواد",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 626,
+     "url": "https://shamela.ws/book/23833/649"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "3.4",
+   "text": "كان رسول الله ﷺ في العريش ومعه أبو بكر، يناشد ربه ما وعده من النصر ويقول: «اللهم إن تهلك هذه العصابة اليوم لا تُعبد».",
+   "quote": "اللهم إن تهلك هذه العصابة اليوم لا تعبد",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 627,
+     "url": "https://shamela.ws/book/23833/650"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abubakr"
+   ]
+  },
+  {
+   "id": "3.5",
+   "text": "وأبو بكر يقول: يا نبي الله ﷺ، بعضَ مناشدتك ربك، فإن الله منجز لك ما وعدك.",
+   "quote": "بعض مناشدتك ربك، فإن الله منجز لك ما وعدك",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 627,
+     "url": "https://shamela.ws/book/23833/650"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abubakr"
+   ]
+  },
+  {
+   "id": "3.6",
+   "text": "ثم قال ﷺ: «أبشر يا أبا بكر، أتاك نصر الله».",
+   "quote": "أبشر يا أبا بكر، أتاك نصر الله",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 627,
+     "url": "https://shamela.ws/book/23833/650"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abubakr"
+   ]
+  },
+  {
+   "id": "3.7",
+   "text": "ثم خرج ﷺ يحرّض الناس، فكانت الهزيمة على قريش، وقُتل من قُتل من صناديدها وأُسر من أُسر من أشرافها.",
+   "quote": "فكانت الهزيمة، فقتل الله تعالى من قتل من صناديد قريش، وأسر من أسر من أشرافهم",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 628,
+     "url": "https://shamela.ws/book/23833/651"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

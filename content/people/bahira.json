@@ -1,0 +1,19 @@
+{
+ "id": "person.bahira",
+ "name": "بحيرى الراهب",
+ "honorific": null,
+ "status": "draft",
+ "aka": [
+  "بحيرى"
+ ],
+ "lineage": {
+  "kind": "identity",
+  "quote": "راهب يقال له بحيرى في صومعة له، وكان إليه علم أهل النصرانية",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 181
+  }
+ }
+}

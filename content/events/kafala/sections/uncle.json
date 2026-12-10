@@ -1,0 +1,42 @@
+{
+ "items": [
+  {
+   "id": "1.1",
+   "text": "تولّى أبو طالب أمر رسول الله ﷺ بعد جده، فكان عنده ومعه.",
+   "quote": "وكان أبو طالب هو الذي يلي أمر رسول الله صلى الله عليه وسلم بعد جده، فكان إليه ومعه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 179,
+     "url": "https://shamela.ws/book/23833/202"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ]
+  },
+  {
+   "id": "1.2",
+   "text": "كان عبد المطلب يوصي به أبا طالب، لأن أبا طالب وعبد الله أبا رسول الله ﷺ أخوان لأب وأم.",
+   "quote": "وذلك لأن عبد الله أبا رسول الله صلى الله عليه وسلم، وأبا طالب أخوان لأب وأم",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 179,
+     "url": "https://shamela.ws/book/23833/202"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abutalib"
+   ]
+  }
+ ]
+}

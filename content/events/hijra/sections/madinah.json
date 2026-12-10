@@ -1,0 +1,75 @@
+{
+ "items": [
+  {
+   "id": "5.7",
+   "text": "أدركته الجمعة في بني سالم ببطن وادي رانوناء، فكانت أول جمعة بالمدينة.",
+   "quote": "فَكَانَتْ أَوَّلَ جُمُعَةٍ صَلَّاهَا بِالْمَدِينَةِ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 494,
+     "url": "https://shamela.ws/book/23833/517"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "5.8",
+   "text": "اعترضته القبائل تريد نزوله، فقال عن ناقته: «خلّوا سبيلها فإنها مأمورة».",
+   "quote": "خَلُّوا سَبِيلَهَا، فَإِنَّهَا مَأْمُورَةٌ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 494,
+     "url": "https://shamela.ws/book/23833/517"
+    },
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 495,
+     "url": "https://shamela.ws/book/23833/518"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "5.9",
+   "text": "بركت الناقة في مربد ليتيمين من بني النجار، سهل وسهيل، فصار موضع المسجد.",
+   "quote": "بَرَكَتْ عَلَى بَابِ مَسْجِدِهِ… وَهُوَ يَوْمئِذٍ مِرْبَدٌ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 495,
+     "url": "https://shamela.ws/book/23833/518"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "5.10",
+   "text": "نزل على أبي أيوب خالد بن زيد، وعمل في بناء المسجد مع المهاجرين والأنصار.",
+   "quote": "فَعَمِلَ فِيهِ رَسُولُ اللَّهِ… لِيُرَغِّبَ الْمُسْلِمِينَ فِي الْعَمَلِ فِيهِ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 496,
+     "url": "https://shamela.ws/book/23833/519"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "جاء العباس بأبي سفيان بن حرب إلى رسول الله ﷺ، فشهد شهادة الحق وأسلم.",
+   "quote": "فشهد شهادة الحق، فأسلم",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 403
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abbas"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "قال رسول الله ﷺ: «من دخل دار أبي سفيان فهو آمن، ومن أغلق بابه فهو آمن، ومن دخل المسجد فهو آمن».",
+   "quote": "من دخل دار أبي سفيان فهو آمن، ومن أغلق بابه فهو آمن، ومن دخل المسجد فهو آمن",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 403
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abu-sufyan"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "أجارت أم هانئ بنت أبي طالب رضي الله عنها رجلين، فقال لها ﷺ: «قد أجرنا من أجرتِ، وأمّنا من أمّنتِ».",
+   "quote": "قد أجرنا من أجرت، وأمنا من أمنت",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 411
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.umm-hani"
+   ]
+  }
+ ]
+}

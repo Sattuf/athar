@@ -1,0 +1,11 @@
+{
+ "id": "place.jirrana",
+ "name": "الجعرانة",
+ "coords": {
+  "lat": 21.5667,
+  "lng": 39.95
+ },
+ "coords_status": "approximate",
+ "status": "draft",
+ "coords_source": "Wikidata Q4704166 (P625), https://www.wikidata.org/wiki/Q4704166 — الجعرانة الحالية"
+}

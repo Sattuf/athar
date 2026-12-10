@@ -1,0 +1,19 @@
+{
+ "id": "person.uthman",
+ "name": "عثمان بن عفان",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "عثمان"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "عثمان بن عفان بن أبي العاص بن أمية بن عبد شمس بن عبد مناف بن قصي بن كلاب بن مرة بن كعب بن لؤي بن غالب",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 250
+  }
+ }
+}

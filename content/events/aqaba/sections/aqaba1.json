@@ -1,0 +1,64 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "في العام المقبل وافى الموسم اثنا عشر رجلًا من الأنصار فلقوه بالعقبة، وهي العقبة الأولى.",
+   "quote": "حتى إذا كان العام المقبل وافى الموسم من الأنصار اثنا عشر رجلا، فلقوه بالعقبة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 431,
+     "url": "https://shamela.ws/book/23833/454"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.aqaba"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "قال عبادة بن الصامت رضي الله عنه: بايعنا رسول الله ﷺ على ألا نشرك بالله شيئًا، ولا نسرق، ولا نقتل أولادنا، ولا نعصيه في معروف.",
+   "quote": "على أن لا نشرك بالله شيئا، ولا نسرق، ولا نزني",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 433,
+     "url": "https://shamela.ws/book/23833/456"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.ubada"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "بعث رسول الله ﷺ معهم مصعب بن عمير رضي الله عنه يقرئهم القرآن ويعلمهم الإسلام، فكان يسمى المقرئ بالمدينة.",
+   "quote": "وأمره أن يقرئهم القرآن، ويعلمهم الإسلام، ويفقههم في الدين",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 434,
+     "url": "https://shamela.ws/book/23833/457"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.musab"
+   ],
+   "places": [
+    "place.madinah"
+   ]
+  }
+ ]
+}

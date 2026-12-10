@@ -1,0 +1,14 @@
+{
+ "id": "place.baqi",
+ "name": "بقيع الغرقد",
+ "coords": {
+  "lat": 24.4669,
+  "lng": 39.6164
+ },
+ "coords_status": "verified",
+ "status": "draft",
+ "aka": [
+  "البقيع"
+ ],
+ "coords_source": "Wikidata Q154204 (P625), https://www.wikidata.org/wiki/Q154204"
+}

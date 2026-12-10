@@ -1,0 +1,16 @@
+{
+  "id": "person.asma",
+  "name": "أسماء بنت أبي بكر",
+  "honorific": "رضي الله عنها",
+  "status": "draft",
+  "lineage": {
+    "kind": "nasab",
+    "quote": "وأسماء بنت أبي بكر. وعائشة بنت أبي بكر، وهي يومئذ صغيرة",
+    "layer": "ishaq",
+    "ref": {
+      "book": "ibn-hisham",
+      "vol": 1,
+      "page": 254
+    }
+  }
+}

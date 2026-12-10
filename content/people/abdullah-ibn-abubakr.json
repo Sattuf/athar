@@ -1,0 +1,16 @@
+{
+  "id": "person.abdullah-ibn-abubakr",
+  "name": "عبد الله بن أبي بكر",
+  "honorific": "رضي الله عنه",
+  "status": "draft",
+  "lineage": {
+    "kind": "nasab",
+    "quote": "ومن بني تيم بن مرة: عبد الله بن أبي بكر الصديق",
+    "layer": "ishaq",
+    "ref": {
+      "book": "ibn-hisham",
+      "vol": 2,
+      "page": 486
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "person.ali",
+  "name": "علي بن أبي طالب",
+  "honorific": "رضي الله عنه",
+  "status": "draft",
+  "lineage": {
+    "kind": "nasab",
+    "quote": "وعلي بن أبي طالب بن عبد المطلب بن هاشم",
+    "layer": "ishaq",
+    "ref": {
+      "book": "ibn-hisham",
+      "vol": 1,
+      "page": 677
+    }
+  }
+}

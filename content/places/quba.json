@@ -1,0 +1,11 @@
+{
+  "id": "place.quba",
+  "name": "قباء",
+  "coords": {
+    "lat": 24.4392,
+    "lng": 39.6172
+  },
+  "coords_status": "approximate",
+  "status": "draft",
+  "coords_source": "Wikidata Q276569 (P625), https://www.wikidata.org/wiki/Q276569 — موضع مسجد قباء"
+}

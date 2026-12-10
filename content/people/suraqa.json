@@ -1,0 +1,16 @@
+{
+  "id": "person.suraqa",
+  "name": "سراقة بن مالك بن جعشم",
+  "honorific": "رضي الله عنه",
+  "status": "draft",
+  "lineage": {
+    "kind": "nasab",
+    "quote": "سراقة بن مالك بن جعشم المدلجي، وكان من أشراف بني كنانة",
+    "layer": "ishaq",
+    "ref": {
+      "book": "ibn-hisham",
+      "vol": 1,
+      "page": 612
+    }
+  }
+}

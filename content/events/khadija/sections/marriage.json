@@ -1,0 +1,93 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "لما أخبرها ميسرة بما رأى بعثت إلى رسول الله ﷺ وقالت: إني قد رغبت فيك لقرابتك وأمانتك وحسن خلقك وصدق حديثك، وعرضت عليه نفسها.",
+   "quote": "إني قد رغبت فيك لقرابتك",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 189,
+     "url": "https://shamela.ws/book/23833/212"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.maysara"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "كانت خديجة يومئذ أوسط نساء قريش نسبًا، وأعظمهن شرفًا، وأكثرهن مالًا.",
+   "quote": "وكانت خديجة يومئذ أوسط نساء قريش نسبا، وأعظمهن شرفا، وأكثرهن مالا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 189,
+     "url": "https://shamela.ws/book/23833/212"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.khadija"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "ذكر ذلك ﷺ لأعمامه، فخرج معه عمه حمزة رضي الله عنه حتى دخل على خويلد بن أسد فخطبها إليه، فتزوجها.",
+   "quote": "عمه حمزة بن عبد المطلب، رحمه الله، حتى دخل على خويلد بن أسد، فخطبها إليه، فتزوجها",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 190,
+     "url": "https://shamela.ws/book/23833/213"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.hamza"
+   ]
+  },
+  {
+   "id": "2.4",
+   "text": "تزوجها رسول الله ﷺ وهو ابن خمس وعشرين سنة.",
+   "quote": "فلما بلغ رسول الله صلى الله عليه وسلم خمسا وعشرين سنة",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 187,
+     "url": "https://shamela.ws/book/23833/210"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.5",
+   "text": "كانت أول امرأة تزوجها رسول الله ﷺ، ولم يتزوج عليها غيرها حتى ماتت.",
+   "quote": "وكانت أول امرأة تزوجها رسول الله صلى الله عليه وسلم، ولم يتزوج عليها غيرها حتى ماتت",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 190,
+     "url": "https://shamela.ws/book/23833/213"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

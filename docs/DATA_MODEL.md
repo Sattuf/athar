@@ -13,7 +13,7 @@ Two databases, never mixed (ADR-0004):
 
 ## 1. ID policy (the most important rule)
 
-- **Global, stable, human-readable** IDs: `hijra.2.3` (item), `hijra.scene.2` (scene), `person.abubakr`, `place.thawr-cave`, `poem.umm-maabad`.
+- **Global, stable, human-readable** IDs: `hijra.2.3` (item), `hijra.scene.2` (scene), `person.abubakr`, `place.thawr-cave`, `poem.umm-maabad`, `poem.umm-maabad.3` (verse 3, 1-based).
 - In the JSON source an item's id is local (`"2.3"`); the builder prefixes the event id. Scene ids are written as `scene.N` and prefixed the same way.
 - **Never** rename, renumber, reuse or delete a released ID. To remove: set `status: rejected` (not shipped) and keep the ID reserved. To reorder: change `ord`, not the ID.
 - Inserting a new item between `2.3` and `2.4`: give it the next free number in its section (`2.9`) and set its order. IDs carry no meaning about order.
@@ -21,20 +21,23 @@ Two databases, never mixed (ADR-0004):
 
 ## 2. Content pack schema
 
-See `content/db/content_schema.sql` (schema_version 1). Key tables:
+See `content/db/content_schema.sql` (schema_version 2). Key tables:
 
-- `meta` — pack_id, pack_version, schema_version, built_at, include_drafts.
-- `events`, `sections`, `items` (text = our wording, quote = verbatim lafz, `layer`, `kids_allowed`, `status`).
+- `meta` — pack_id, pack_version, schema_version, built_at, include_drafts, events (JSON array of the event ids in the pack — the app maps event → pack from this, never from the pack id).
+- `events` (with `sort_key`: place in the Sīra, ascending — the app lists events by it across all packs), `sections`, `items` (text = our wording, quote = verbatim lafz, `layer`, `kids_allowed`, `status`).
 - `refs` — `(owner_id, source_id, vol, page, url)`; many per item; also used by events and poems.
-- `people`, `places`, `item_people`, `item_places` (join tables to fill in task CNT-03).
+- `people`, `places` — built from the shared files `content/people/*.json` and `content/places/*.json` (ADR-0009); `item_people`, `item_places` from each item's `people` / `places` lists (task CNT-03).
 - `route_stations` — ordered stations; `names` is a JSON array: first = primary, others = variants (فيه أقوال). Coordinates nullable with `coords_status`.
-- `scenes`, `scene_texts` (young/kids/teen), `scene_items`.
+- `scenes` (v2 adds nullable `art`: the subject of the scene's picture, used for its prompt in IMAGES_NEEDED.md; `image_asset` is the picture's fixed path; kinds in `tools/validate_content.py` `ART_KINDS`; the reader treats a v1 pack's missing column as null), `scene_texts` (young/kids/teen), `scene_items`.
 - `poems`, `verses` (`aqwal` flag, `sharh`).
-- `lectures` — reserved for ADR-0006.
+- `lessons` + `lesson_items` — «الدروس المستفادة» (audience `adult`) and each kids story's moral (audience `kids`, id `<event>.moral`); our wording, each citing the items it comes from; shipped only when approved and all its items ship.
+- `quiz` + `quiz_items` — the kids' quiz after a story: question, `choices` (JSON array), `answer` index.
+- `lectures` — approved YouTube videos (ADR-0006): `provider_id`, title, channel, `audience` (adult|kids), duration, `thumbnail_url`, `views`. Meta `videos_fetched` tells "no key yet" from "none approved".
+- `links` — approved external reading (`article|map|timeline|book`): title, publisher, https url, summary, licence.
 - `search` — FTS5 **trigram** over normalized text.
 
 ### Release rule
-Release packs contain only `status = 'approved'`. A scene ships only if all its items are approved. `meta.include_drafts = 'true'` packs must never be bundled in a store build (CI fails the build — task DEV-03).
+Release packs contain only `status = 'approved'`. **An event that is not approved produces no release pack at all**: event approval covers its summary and route (ADR-0008), and every person and place it references must be approved in its own file (ADR-0009). Items and poems are gated one by one; a scene ships only if all its items are approved. `meta.include_drafts = 'true'` packs must never be bundled in a store build (CI fails the build — task DEV-03).
 
 ## 3. User DB schema (Drift, schemaVersion 1)
 
@@ -60,6 +63,8 @@ All timestamps are UTC unix milliseconds. `PRAGMA foreign_keys = ON` on every op
 - Index: FTS5 `trigram` (substring matching, so «غار» finds «الغار»، «غارًا»، «بغار» without a stemmer).
 - Query: normalize; drop a leading «ال» from tokens longer than 4 letters; AND all tokens of ≥ 3 letters; tokens < 3 letters filter with `LIKE` on `norm`.
 - Results group by kind (item, person, place, verse). Ranking v1: kind order then document order; BM25 tuning is task DB-06.
+- A verse hit's `target_id` is the verse id; `SearchHit.parentId` is its poem (resolved from `verses`, not by parsing).
+- Below the adult level, items with `kids_allowed = 0` are excluded from search too.
 
 ## 6. Pitfalls we have already hit or expect (read before touching data)
 

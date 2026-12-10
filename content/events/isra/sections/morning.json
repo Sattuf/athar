@@ -1,0 +1,80 @@
+{
+ "items": [
+  {
+   "id": "3.1",
+   "text": "رجع رسول الله ﷺ إلى مكة، فلما أصبح أخبر قريشًا الخبر، فأنكره أكثرهم.",
+   "quote": "ثم انصرف رسول الله صلى الله عليه وسلم إلى مكة، فلما أصبح غدا على قريش فأخبرهم الخبر",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 398,
+     "url": "https://shamela.ws/book/23833/421"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.makkah"
+   ]
+  },
+  {
+   "id": "3.2",
+   "text": "ذهب الناس إلى أبي بكر رضي الله عنه يخبرونه، فقال: والله لئن كان قاله لقد صدق.",
+   "quote": "والله لئن كان قاله لقد صدق",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 399,
+     "url": "https://shamela.ws/book/23833/422"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abubakr"
+   ]
+  },
+  {
+   "id": "3.3",
+   "text": "وصف له رسول الله ﷺ بيت المقدس وأبو بكر يقول: صدقت، فقال له: «وأنت يا أبا بكر الصدّيق»، فيومئذ سمّاه الصدّيق.",
+   "quote": "وأنت يا أبا بكر الصديق، فيومئذ سماه الصديق",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 399,
+     "url": "https://shamela.ws/book/23833/422"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abubakr"
+   ],
+   "places": [
+    "place.aqsa"
+   ]
+  },
+  {
+   "id": "3.4",
+   "text": "وروى ابن إسحاق في صفة الإسراء أقوالًا، منها قول من قال: كانت رؤيا من الله صادقة.",
+   "quote": "كانت رؤيا من الله تعالى صادقة",
+   "layer": "aqwal",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 400,
+     "url": "https://shamela.ws/book/23833/423"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "قالت أم سلمة رضي الله عنها: جاورنا بها خير جار، النجاشي، أمِنّا على ديننا وعبدنا الله لا نُؤذى.",
+   "quote": "جاورنا بها خير جار النجاشي، أمنا على ديننا، وعبدنا الله تعالى لا نؤذى",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 334,
+     "url": "https://shamela.ws/book/23833/357"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.najashi",
+    "person.umm-salama"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "بعثت قريش رجلين بهدايا إلى النجاشي وبطارقته، ليسلمهم إليهما فيردّوهم إلى مكة.",
+   "quote": "ثم بعثوا بذلك عبد الله بن أبي ربيعة، وعمرو بن العاص",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 334,
+     "url": "https://shamela.ws/book/23833/357"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.najashi",
+    "person.amr-ibn-alas"
+   ],
+   "places": [
+    "place.makkah"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "غضب النجاشي وقال: لا أسلمهم حتى أدعوهم فأسألهم عمّا يقول هذان في أمرهم.",
+   "quote": "لاها الله، إذن لا أسلمهم إليهما",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 335,
+     "url": "https://shamela.ws/book/23833/358"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.najashi"
+   ]
+  },
+  {
+   "id": "2.4",
+   "text": "تكلّم جعفر رضي الله عنه فقال: أيها الملك، كنا قومًا أهل جاهلية نعبد الأصنام ونقطع الأرحام ويأكل القوي منا الضعيف.",
+   "quote": "أيها الملك، كنا قوما أهل جاهلية، نعبد الأصنام",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 336,
+     "url": "https://shamela.ws/book/23833/359"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.jafar"
+   ]
+  },
+  {
+   "id": "2.5",
+   "text": "قال جعفر: حتى بعث الله إلينا رسولًا منا نعرف نسبه وصدقه وأمانته، فدعانا إلى عبادة الله وحده، وصدق الحديث وأداء الأمانة وصلة الرحم وحسن الجوار.",
+   "quote": "حتى بعث الله إلينا رسولا منا، نعرف نسبه وصدقه وأمانته وعفافه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 336,
+     "url": "https://shamela.ws/book/23833/359"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.jafar"
+   ]
+  },
+  {
+   "id": "2.6",
+   "text": "وقال: خرجنا إلى بلادك واخترناك على من سواك، ورجونا ألا نُظلم عندك.",
+   "quote": "خرجنا إلى بلادك، واخترناك على من سواك، ورغبنا في جوارك، ورجونا أن لا نظلم عندك أيها الملك",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 336,
+     "url": "https://shamela.ws/book/23833/359"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.7",
+   "text": "قرأ عليه جعفر صدرًا من سورة مريم، فبكى النجاشي وبكى أساقفته.",
+   "quote": "فبكى والله النجاشي حتى اخضلت لحيته",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 336,
+     "url": "https://shamela.ws/book/23833/359"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.jafar",
+    "person.najashi"
+   ]
+  },
+  {
+   "id": "2.8",
+   "text": "أمّنهم النجاشي في أرضه وقال: ردّوا عليهما هداياهما، فلا حاجة لي بها.",
+   "quote": "ردوا عليهما هداياهما، فلا حاجة لي بها",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 338,
+     "url": "https://shamela.ws/book/23833/361"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.najashi"
+   ]
+  },
+  {
+   "id": "2.9",
+   "text": "رجع الرجلان مردودين، وأقام المسلمون عنده بخير دار مع خير جار.",
+   "quote": "وأقمنا عنده بخير دار، مع خير جار",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 338,
+     "url": "https://shamela.ws/book/23833/361"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.10",
+   "text": "نازع رجل النجاشي في ملكه، فدعا المسلمون له، وعبر الزبير النيل يأتيهم بالخبر حتى جاء يقول: ألا أبشروا، فقد ظفر النجاشي.",
+   "quote": "ألا أبشروا، فقد ظفر النجاشي، وأهلك الله عدوه، ومكن له في بلاده",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 338,
+     "url": "https://shamela.ws/book/23833/361"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.najashi"
+   ]
+  }
+ ]
+}

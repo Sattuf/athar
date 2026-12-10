@@ -1,0 +1,16 @@
+{
+  "id": "person.aws-ibn-hujr",
+  "name": "أوس بن حجر الأسلمي",
+  "honorific": "to_review",
+  "status": "draft",
+  "lineage": {
+    "kind": "identity",
+    "quote": "رجل من أسلم، يقال له: أوس بن حجر",
+    "layer": "ishaq",
+    "ref": {
+      "book": "ibn-hisham",
+      "vol": 1,
+      "page": 491
+    }
+  }
+}

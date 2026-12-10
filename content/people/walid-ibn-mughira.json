@@ -1,0 +1,19 @@
+{
+ "id": "person.walid-ibn-mughira",
+ "name": "الوليد بن المغيرة",
+ "honorific": null,
+ "status": "draft",
+ "aka": [
+  "الوليد"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "والوليد بن المغيرة بن عبد الله بن عمر بن مخزوم بن يقظة ابن مرة بن كعب بن لؤي",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 265
+  }
+ }
+}

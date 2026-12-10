@@ -1,0 +1,155 @@
+{
+ "items": [
+  {
+   "id": "1.1",
+   "text": "بقي النبي ﷺ بمكة بعد أصحابه ينتظر الإذن، ومعه علي وأبو بكر رضي الله عنهما.",
+   "quote": "لَا تَعْجَلْ لَعَلَّ اللَّهَ يَجْعَلُ لَكَ صَاحِبًا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 480,
+     "url": "https://shamela.ws/book/23833/503"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.2",
+   "text": "اجتمعت قريش في دار الندوة وأجمعت على قتله.",
+   "quote": "فَاجْتَمَعُوا لَهُ فِي دَارِ النَّدْوَةِ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 480,
+     "url": "https://shamela.ws/book/23833/503"
+    },
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 482,
+     "url": "https://shamela.ws/book/23833/505"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.3",
+   "text": "نام علي رضي الله عنه على فراش النبي ﷺ متسجيًا ببرده.",
+   "quote": "نَمْ عَلَى فِرَاشِي وَتَسَجَّ بِبُرْدِي هَذَا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 482,
+     "url": "https://shamela.ws/book/23833/505"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.4",
+   "text": "خرج عليهم وهو يتلو أوائل سورة يس، فلم يروه.",
+   "quote": "فَأَغْشَيْناهُمْ فَهُمْ لَا يُبْصِرُونَ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 483,
+     "url": "https://shamela.ws/book/23833/506"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.5",
+   "text": "نزل في ذلك قوله تعالى: ﴿وَإِذْ يَمْكُرُ بِكَ الَّذِينَ كَفَرُوا﴾ [الأنفال: 30]، ثم أُذن له في الهجرة.",
+   "quote": "وَأَذِنَ اللَّهُ تَعَالَى لِنَبِيِّهِ… فِي الْهِجْرَةِ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 484,
+     "url": "https://shamela.ws/book/23833/507"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.6",
+   "text": "أعدّ أبو بكر راحلتين في داره يعلفهما لهذا اليوم.",
+   "quote": "فَابْتَاعَ رَاحِلَتَيْنِ، فَاحْتَبَسَهُمَا فِي دَارِهِ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 484,
+     "url": "https://shamela.ws/book/23833/507"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.7",
+   "text": "جاء النبي ﷺ بيت أبي بكر في الهاجرة وأخبره بالإذن، فبكى أبو بكر من الفرح.",
+   "quote": "الصُّحْبَةَ يَا رَسُولَ اللَّهِ، قَالَ: الصُّحْبَة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 485,
+     "url": "https://shamela.ws/book/23833/508"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.8",
+   "text": "استأجرا عبد الله بن أرقط دليلًا، وكان مشركًا، ودفعا إليه الراحلتين.",
+   "quote": "يَدُلُّهُمَا عَلَى الطَّرِيقِ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 485,
+     "url": "https://shamela.ws/book/23833/508"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.9",
+   "text": "لم يعلم بخروجه إلا علي وأبو بكر وآل أبي بكر، وبقي علي ليردّ الودائع.",
+   "quote": "حَتَّى يُؤَدِّيَ… الْوَدَائِعَ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 485,
+     "url": "https://shamela.ws/book/23833/508"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

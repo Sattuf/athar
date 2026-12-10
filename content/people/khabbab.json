@@ -1,0 +1,19 @@
+{
+ "id": "person.khabbab",
+ "name": "خباب بن الأرت",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "خباب"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "خباب بن الأرت من بني تميم، ويقال: هو من خزاعة",
+  "layer": "hisham",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 254
+  }
+ }
+}

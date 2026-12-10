@@ -1,0 +1,19 @@
+{
+ "id": "person.kaab-ibn-malik",
+ "name": "كعب بن مالك",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "كعب بن مالك"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "كعب بن مالك بن أبي كعب بن القين بن كعب",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 462
+  }
+ }
+}

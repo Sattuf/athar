@@ -1,0 +1,99 @@
+{
+ "items": [
+  {
+   "id": "1.1",
+   "text": "كانت خديجة بنت خويلد رضي الله عنها امرأة تاجرة ذات شرف ومال، تستأجر الرجال في مالها.",
+   "quote": "وكانت خديجة بنت خويلد امرأة تاجرة ذات شرف ومال",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 187,
+     "url": "https://shamela.ws/book/23833/210"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.khadija"
+   ]
+  },
+  {
+   "id": "1.2",
+   "text": "بلغها عن رسول الله ﷺ صدق حديثه وعظم أمانته وكرم أخلاقه، فعرضت عليه أن يخرج في مالها إلى الشام.",
+   "quote": "فلما بلغها عن رسول الله صلى الله عليه وسلم ما بلغها، من صدق حديثه، وعظم أمانته، وكرم أخلاقه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 188,
+     "url": "https://shamela.ws/book/23833/211"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.3",
+   "text": "خرج ﷺ في مالها ومعه غلامها ميسرة حتى قدم الشام.",
+   "quote": "مع غلام لها يقال له ميسرة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 188,
+     "url": "https://shamela.ws/book/23833/211"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.maysara"
+   ]
+  },
+  {
+   "id": "1.4",
+   "text": "نزل ﷺ في ظل شجرة قرب صومعة راهب، فسأل الراهب عنه ميسرة وقال: ما نزل تحت هذه الشجرة قطّ إلا نبي.",
+   "quote": "ما نزل تحت هذه الشجرة قط إلا نبي",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 188,
+     "url": "https://shamela.ws/book/23833/211"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.maysara"
+   ]
+  },
+  {
+   "id": "1.5",
+   "text": "رجع إلى مكة بمالها فباعت ما جاء به، فربحت ضعفه أو قريبًا من ذلك.",
+   "quote": "فلما قدم مكة على خديجة بمالها، باعت ما جاء به، فأضعف أو قريبا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 188,
+     "url": "https://shamela.ws/book/23833/211"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.khadija"
+   ],
+   "places": [
+    "place.makkah"
+   ]
+  }
+ ]
+}

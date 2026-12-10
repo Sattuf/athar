@@ -1,0 +1,11 @@
+{
+ "id": "place.tabuk",
+ "name": "تبوك",
+ "coords": {
+  "lat": 28.3972,
+  "lng": 36.5789
+ },
+ "coords_status": "verified",
+ "status": "draft",
+ "coords_source": "Wikidata Q244232 (P625), https://www.wikidata.org/wiki/Q244232"
+}

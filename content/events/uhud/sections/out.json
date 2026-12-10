@@ -1,0 +1,125 @@
+{
+ "items": [
+  {
+   "id": "1.1",
+   "text": "شاور رسول الله ﷺ أصحابه، وكان رأيه أن يقيموا بالمدينة، فإن دخلها العدو قاتلوهم فيها.",
+   "quote": "فإن رأيتم أن تقيموا بالمدينة وتدعوهم حيث نزلوا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 63
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.madinah"
+   ]
+  },
+  {
+   "id": "1.2",
+   "text": "قال رجال ممن فاتهم بدر: يا رسول الله ﷺ، اخرج بنا إلى أعدائنا، فخرج.",
+   "quote": "يا رسول الله، اخرج بنا إلى أعدائنا، لا يرون أنا جبنا عنهم وضعفنا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 63
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.3",
+   "text": "لما كانوا بين المدينة وأحد رجع عبد الله بن أُبيّ بثلث الناس.",
+   "quote": "انخزل عنه عبد الله بن أبي بن سلول بثلث الناس",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 64
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.madinah",
+    "place.uhud"
+   ]
+  },
+  {
+   "id": "1.4",
+   "text": "نزل رسول الله ﷺ الشعب من أحد فجعل ظهره إلى الجبل، وقال: «لا يقاتلنّ أحد منكم حتى نأمره بالقتال».",
+   "quote": "فجعل ظهره وعسكره إلى أحد، وقال: لا يقاتلن أحد منكم حتى نأمره بالقتال",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 65
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.uhud"
+   ]
+  },
+  {
+   "id": "1.5",
+   "text": "تهيأ للقتال وهو في سبعمائة رجل، وأمّر على الرماة عبد الله بن جبير رضي الله عنه، وكانوا خمسين رجلًا.",
+   "quote": "وهو في سبع مائة رجل، وأمر على الرماة عبد الله بن جبير",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 65
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abdullah-ibn-jubayr"
+   ]
+  },
+  {
+   "id": "1.6",
+   "text": "وقال له: «انضح الخيل عنا بالنبل لا يأتونا من خلفنا، إن كانت لنا أو علينا، فاثبت مكانك».",
+   "quote": "إن كانت لنا أو علينا، فاثبت مكانك لا نؤتين من قبلك",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 66
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "1.7",
+   "text": "ودفع اللواء إلى مصعب بن عمير رضي الله عنه.",
+   "quote": "ودفع اللواء إلى مصعب ابن عمير",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 2,
+     "page": 66
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.musab"
+   ]
+  }
+ ]
+}

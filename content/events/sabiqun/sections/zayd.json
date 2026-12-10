@@ -1,0 +1,43 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "ثم أسلم زيد بن حارثة رضي الله عنه، مولى رسول الله ﷺ، فكان أول ذكر أسلم وصلّى بعد علي.",
+   "quote": "ثم أسلم زيد بن حارثة",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 247,
+     "url": "https://shamela.ws/book/23833/270"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.zayd"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "كان زيد غلامًا وهبته خديجة لرسول الله ﷺ، فأعتقه وتبنّاه قبل أن يوحى إليه.",
+   "quote": "فأعتقه رسول الله صلى الله عليه وسلم وتبناه، وذلك قبل أن يوحى إليه",
+   "layer": "hisham",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 248,
+     "url": "https://shamela.ws/book/23833/271"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.zayd",
+    "person.khadija"
+   ]
+  }
+ ]
+}

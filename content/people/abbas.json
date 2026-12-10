@@ -1,0 +1,19 @@
+{
+ "id": "person.abbas",
+ "name": "العباس بن عبد المطلب",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "العباس"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "العباس بن عبد المطلب بن هاشم",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 664
+  }
+ }
+}

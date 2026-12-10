@@ -1,0 +1,20 @@
+{
+ "id": "person.ibn-rawaha",
+ "name": "عبد الله بن رواحة",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "عبد الله بن رواحة",
+  "ابن رواحة"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "عبد الله بن رواحة بن ثعلبة بن امرئ القيس ابن عمرو بن امرئ القيس",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 443
+  }
+ }
+}

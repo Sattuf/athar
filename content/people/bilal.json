@@ -1,0 +1,19 @@
+{
+ "id": "person.bilal",
+ "name": "بلال بن رباح",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "بلال"
+ ],
+ "lineage": {
+  "kind": "identity",
+  "quote": "وهو بلال بن رباح، وكان اسم أمه حمامة",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 317
+  }
+ }
+}

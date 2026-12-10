@@ -1,0 +1,20 @@
+{
+ "id": "person.asad-ibn-zurara",
+ "name": "أسعد بن زرارة",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "أسعد بن زرارة",
+  "أبو أمامة"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "أبو أمامة أسعد بن زرارة بن عدس بن عبيد بن ثعلبة بن غنم بن مالك بن النجار",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 443
+  }
+ }
+}

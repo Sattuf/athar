@@ -1,0 +1,109 @@
+{
+ "items": [
+  {
+   "id": "3.1",
+   "text": "أسلم أبو بكر رضي الله عنه فأظهر إسلامه، ودعا إلى الله وإلى رسوله.",
+   "quote": "فلما أسلم أبو بكر رضي الله عنه: أظهر إسلامه، ودعا إلى الله وإلى رسوله",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 249,
+     "url": "https://shamela.ws/book/23833/272"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abubakr"
+   ]
+  },
+  {
+   "id": "3.2",
+   "text": "كان أبو بكر محبوبًا سهلًا يألفه قومه، أعلم قريش بأنسابها، تاجرًا ذا خلق ومعروف.",
+   "quote": "وكان أبو بكر رجلا مألفا لقومه، محببا سهلا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 250,
+     "url": "https://shamela.ws/book/23833/273"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abubakr"
+   ]
+  },
+  {
+   "id": "3.3",
+   "text": "فجعل يدعو إلى الإسلام من وثق به ممن يجالسه.",
+   "quote": "فجعل يدعو إلى الله وإلى الإسلام من وثق به من قومه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 250,
+     "url": "https://shamela.ws/book/23833/273"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "3.4",
+   "text": "أسلم بدعوته عثمان بن عفان، والزبير بن العوام، وعبد الرحمن بن عوف، وسعد بن أبي وقاص، وطلحة بن عبيد الله رضي الله عنهم.",
+   "quote": "فأسلم بدعائه- فيما بلغني- عثمان بن عفان",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 250,
+     "url": "https://shamela.ws/book/23833/273"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "3.5",
+   "text": "قال رسول الله ﷺ: ما دعوت أحدًا إلى الإسلام إلا كان عنده تردد ونظر، إلا أبا بكر، ما تلبّث حين ذكرته له وما تردد.",
+   "quote": "إلا ما كان من أبي بكر بن أبي قحافة، ما عكم عنه حين ذكرته له، وما تردد فيه",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 252,
+     "url": "https://shamela.ws/book/23833/275"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.abubakr"
+   ]
+  },
+  {
+   "id": "3.6",
+   "text": "فكان هؤلاء الثمانية هم الذين سبقوا الناس إلى الإسلام.",
+   "quote": "فكان هؤلاء النفر الثمانية الذين سبقوا الناس بالإسلام",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 252,
+     "url": "https://shamela.ws/book/23833/275"
+    }
+   ],
+   "status": "draft"
+  }
+ ]
+}

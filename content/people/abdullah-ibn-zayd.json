@@ -1,0 +1,19 @@
+{
+ "id": "person.abdullah-ibn-zayd",
+ "name": "عبد الله بن زيد بن ثعلبة",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "عبد الله بن زيد"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "عبد الله بن زيد بن ثعلبة بن عبد ربه بن زيد",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 692
+  }
+ }
+}

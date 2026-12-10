@@ -1,0 +1,131 @@
+{
+ "items": [
+  {
+   "id": "2.1",
+   "text": "كان رسول الله ﷺ يتعبّد في حراء شهرًا من كل سنة، ويطعم من جاءه من المساكين.",
+   "quote": "كان رسول الله صلى الله عليه وسلم يجاور في حراء من كل سنة شهرا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 235,
+     "url": "https://shamela.ws/book/23833/258"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.hira"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "فإذا قضى شهره بدأ بالكعبة قبل أن يدخل بيته، فطاف بها ثم رجع إلى بيته.",
+   "quote": "كان أول ما يبدأ به، إذا انصرف من جواره، الكعبة، قبل أن يدخل بيته",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 236,
+     "url": "https://shamela.ws/book/23833/259"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.kaaba"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "في شهر رمضان من السنة التي بعثه الله فيها خرج إلى حراء كما كان يخرج، ومعه أهله.",
+   "quote": "وذلك الشهر (شهر) رمضان، خرج رسول الله صلى الله عليه وسلم إلى حراء، كما كان يخرج لجواره ومعه أهله",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 236,
+     "url": "https://shamela.ws/book/23833/259"
+    }
+   ],
+   "status": "draft",
+   "places": [
+    "place.hira"
+   ]
+  },
+  {
+   "id": "2.4",
+   "text": "قال رسول الله ﷺ: جاءني جبريل فقال: اقرأ، قلت: ما أقرأ؟ فضمّني ضمًّا شديدًا ثم أرسلني، وتكرر ذلك ثلاثًا، ثم أقرأني أول سورة العلق.",
+   "quote": "فجاءني جبريل، وأنا نائم، بنمط من ديباج فيه كتاب ، فقال اقرأ، قال: قلت: ما أقرأ",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 236,
+     "url": "https://shamela.ws/book/23833/259"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.5",
+   "text": "قال ﷺ: فقرأتها، ثم انصرف عني، فكأنما كُتبت في قلبي كتابًا.",
+   "quote": "فقرأتها ثم انتهى فانصرف عني وهببت من نومي، فكأنما كتبت في قلبي كتابا",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 237,
+     "url": "https://shamela.ws/book/23833/260"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.6",
+   "text": "خرج حتى إذا كان في وسط الجبل سمع صوتًا من السماء: يا محمد، أنت رسول الله ﷺ وأنا جبريل.",
+   "quote": "يا محمد، أنت رسول الله وأنا جبريل",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 237,
+     "url": "https://shamela.ws/book/23833/260"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "2.7",
+   "text": "بقي واقفًا في مكانه حتى بعثت خديجة رسلها في طلبه فبلغوا أعلى مكة ورجعوا.",
+   "quote": "حتى بعثت خديجة رسلها في طلبي، فبلغوا أعلى مكة ورجعوا إليها وأنا واقف في مكاني ذلك",
+   "layer": "ishaq",
+   "refs": [
+    {
+     "book": "ibn-hisham",
+     "edition": "al-saqqa",
+     "vol": 1,
+     "page": 237,
+     "url": "https://shamela.ws/book/23833/260"
+    }
+   ],
+   "status": "draft",
+   "people": [
+    "person.khadija"
+   ],
+   "places": [
+    "place.makkah"
+   ]
+  }
+ ]
+}

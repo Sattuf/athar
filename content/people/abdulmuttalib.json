@@ -1,0 +1,16 @@
+{
+ "id": "person.abdulmuttalib",
+ "name": "عبد المطلب بن هاشم",
+ "honorific": null,
+ "status": "draft",
+ "lineage": {
+  "kind": "nasab",
+  "quote": "واسم عبد المطلب: شيبة بن هاشم، واسم هاشم: عمرو بن عبد مناف",
+  "layer": "hisham",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 1
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "person.musab",
+ "name": "مصعب بن عمير",
+ "honorific": "رضي الله عنه",
+ "status": "draft",
+ "aka": [
+  "مصعب"
+ ],
+ "lineage": {
+  "kind": "nasab",
+  "quote": "مصعب بن عمير بن هاشم بن عبد مناف بن عبد الدار",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 325
+  }
+ }
+}

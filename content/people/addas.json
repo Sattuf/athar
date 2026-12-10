@@ -1,0 +1,16 @@
+{
+ "id": "person.addas",
+ "name": "عداس",
+ "honorific": "to_review",
+ "status": "draft",
+ "lineage": {
+  "kind": "identity",
+  "quote": "فدعوا غلاما لهما نصرانيا، يقال له عداس",
+  "layer": "ishaq",
+  "ref": {
+   "book": "ibn-hisham",
+   "vol": 1,
+   "page": 421
+  }
+ }
+}

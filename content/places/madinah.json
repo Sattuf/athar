@@ -1,0 +1,15 @@
+{
+ "id": "place.madinah",
+ "name": "المدينة (يثرب)",
+ "coords": {
+  "lat": 24.47,
+  "lng": 39.61
+ },
+ "coords_status": "verified",
+ "status": "draft",
+ "aka": [
+  "المدينة",
+  "يثرب"
+ ],
+ "coords_source": "Wikidata Q35484 (P625), https://www.wikidata.org/wiki/Q35484"
+}

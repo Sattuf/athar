@@ -1,0 +1,16 @@
+{
+  "id": "person.ibn-uraiqit",
+  "name": "عبد الله بن أرقط",
+  "honorific": null,
+  "status": "draft",
+  "lineage": {
+    "kind": "identity",
+    "quote": "رجلا من بني الدئل بن بكر، وكانت أمه امرأة من بني سهم بن عمرو",
+    "layer": "ishaq",
+    "ref": {
+      "book": "ibn-hisham",
+      "vol": 1,
+      "page": 485
+    }
+  }
+}

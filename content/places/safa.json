@@ -1,0 +1,11 @@
+{
+ "id": "place.safa",
+ "name": "الصفا",
+ "coords": {
+  "lat": 21.4236,
+  "lng": 39.8272
+ },
+ "coords_status": "approximate",
+ "status": "draft",
+ "coords_source": "Wikidata Q900671 (P625), https://www.wikidata.org/wiki/Q900671 — الصفا والمروة معًا"
+}

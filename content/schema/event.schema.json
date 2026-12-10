@@ -28,7 +28,8 @@
       "properties": {
         "id": {"$ref": "#/$defs/id"},
         "status": {"$ref": "#/$defs/status"},
-        "summary_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "minItems": 1}
+        "summary_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "minItems": 1},
+        "sort_key": {"type": "integer", "minimum": 0, "description": "place in the Sira, ascending: the app lists events in this order"}
       }
     },
     "sections": {"type": "array", "items": {"type": "object", "required": ["id", "title"]}},
@@ -43,11 +44,13 @@
           "layer": {"$ref": "#/$defs/layer"},
           "refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "minItems": 1},
           "status": {"$ref": "#/$defs/status"},
-          "reviewed_by": {"type": "string"}
+          "reviewed_by": {"type": "string"},
+          "people": {"type": "array", "uniqueItems": true, "description": "who this report names (CNT-03); must be in the event's people", "items": {"type": "string", "pattern": "^person\\.[a-z0-9-]+$"}},
+          "places": {"type": "array", "uniqueItems": true, "description": "where it happens (CNT-03); must be in the event's places", "items": {"type": "string", "pattern": "^place\\.[a-z0-9-]+$"}}
         }
       }
     },
-    "people": {"type": "array", "items": {"type": "object", "required": ["id", "name"], "properties": {"id": {"pattern": "^person\\.[a-z0-9-]+$"}}}},
-    "places": {"type": "array", "items": {"type": "object", "required": ["id", "name"], "properties": {"id": {"pattern": "^place\\.[a-z0-9-]+$"}}}}
+    "people": {"type": "array", "uniqueItems": true, "description": "ids of content/people/<slug>.json (ADR-0009)", "items": {"type": "string", "pattern": "^person\\.[a-z0-9-]+$"}},
+    "places": {"type": "array", "uniqueItems": true, "description": "ids of content/places/<slug>.json (ADR-0009)", "items": {"type": "string", "pattern": "^place\\.[a-z0-9-]+$"}}
   }
 }

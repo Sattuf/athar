@@ -1,9 +1,12 @@
+// Drift check() constraints reference their own column by design.
+// ignore_for_file: recursive_getters
 // USER database — lives forever on the device, survives every content update.
 // Rules (docs/DATA_MODEL.md): never store content text here, only stable content IDs;
 // every schema change = schemaVersion + 1 with a migration step AND a migration test.
 import 'package:drift/drift.dart';
 
 /// A person using the app on this device. The adult reader is also a profile (level = adult).
+@DataClassName('ProfileRow')
 class Profiles extends Table {
   TextColumn get id => text()(); // uuid v4
   TextColumn get displayName => text().withLength(min: 1, max: 40)();
@@ -15,6 +18,7 @@ class Profiles extends Table {
 }
 
 /// Progress on any content unit (item, scene, station, poem). content_id is a global content ID.
+@DataClassName('ProgressRow')
 class Progress extends Table {
   TextColumn get profileId => text().references(Profiles, #id, onDelete: KeyAction.cascade)();
   TextColumn get contentId => text()(); // e.g. 'hijra.scene.2' — may point to a pack not installed: handle as "unknown"
@@ -26,6 +30,7 @@ class Progress extends Table {
   Set<Column> get primaryKey => {profileId, contentId};
 }
 
+@DataClassName('BookmarkRow')
 class Bookmarks extends Table {
   TextColumn get profileId => text().references(Profiles, #id, onDelete: KeyAction.cascade)();
   TextColumn get contentId => text()();
@@ -35,6 +40,7 @@ class Bookmarks extends Table {
 }
 
 /// Time spent, for the parent dashboard ("18 minutes this week"). Append-only.
+@DataClassName('SessionRow')
 class Sessions extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get profileId => text().references(Profiles, #id, onDelete: KeyAction.cascade)();
@@ -44,6 +50,7 @@ class Sessions extends Table {
 }
 
 /// Installed content packs. The app opens ONLY packs listed here with verified = true.
+@DataClassName('InstalledPackRow')
 class InstalledPacks extends Table {
   TextColumn get packId => text()();
   TextColumn get version => text()();
@@ -58,6 +65,7 @@ class InstalledPacks extends Table {
 }
 
 /// Key–value settings (narrator on, reduce motion, theme, text scale, parent-lock...). Values are JSON strings.
+@DataClassName('SettingRow')
 class Settings extends Table {
   TextColumn get key => text()();
   TextColumn get value => text()();
