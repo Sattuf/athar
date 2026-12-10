@@ -66,10 +66,12 @@ Build in this order; each = one PR with goldens + screenshot vs `docs/screens/`.
 | REV-01 | sharia reviewer | Answer the 8 questions in the content doc; set statuses in `content/events/hijra/sections/*.json` via PR (use the **review-report** artifact of the PR's CI run) |
 | REV-03 | sharia reviewer | Review the 25 events added from al-Saqqa (mawlid → wafat, 358 narrations, 68 new people/places, several `to_review` honorifics); approve per section via PR with the **review-report** artifact |
 | CNT-06 | content | Scenes, routes and poems beyond the Hijra. Done as drafts: 4 scenes each for 10 events (mawlid, kafala, kaaba, mabath, habasha, taif, muakha, badr, khandaq, fath) and the Badr route (21 stations, 1/613–616). Left: poems with verses checked on their page, scenes for the remaining events, routes for other marches |
-| REV-02 | sharia reviewer | Write/approve «الدروس» for the event (marked as our wording) |
+| REV-02 | sharia reviewer | Review/approve the drafted «الدروس» (57), kids' morals and quizzes (26 × 3) — all marked as our wording, each citing its narrations |
 | CNT-01 | content | Sharḥ for the poem verses from a named source with refs |
 | GEO-01 | content | Research coordinates for 21 route stations from كتب البلدان; mark `verified` / `approximate` with refs |
-| IMG-01 | illustration | Generate/draw 7 scenes from `design/generation-prompts.md`; depiction checklist; WebP export |
+| IMG-01 | illustration | Produce the 133 pictures in `IMAGES_NEEDED.md` (26 heroes 1600×900, 107 scenes 1200×560, JPG at their fixed paths); depiction checklist |
+| REV-05 | sharia reviewer | Fill `whitelist_channels` in `content/media/youtube_config.json`; review fetched videos (adult + kids: no depiction, no music) and external readings in `content/external/` |
+| MED-01 | maintainer | Put `YOUTUBE_API_KEY` in `.env` (or the CI secret) and run `tools/youtube_search.py` |
 | AUD-01 | audio | Record narrator for 7 scenes × 3 levels + cue files; 6 SFX |
 
 ## Phase 5 — Release (weeks 7–8)

@@ -28,9 +28,12 @@ See `content/db/content_schema.sql` (schema_version 2). Key tables:
 - `refs` — `(owner_id, source_id, vol, page, url)`; many per item; also used by events and poems.
 - `people`, `places` — built from the shared files `content/people/*.json` and `content/places/*.json` (ADR-0009); `item_people`, `item_places` from each item's `people` / `places` lists (task CNT-03).
 - `route_stations` — ordered stations; `names` is a JSON array: first = primary, others = variants (فيه أقوال). Coordinates nullable with `coords_status`.
-- `scenes` (v2 adds nullable `art`: which drawn place the app paints until IMG-01; kinds in `tools/validate_content.py` `ART_KINDS`; the reader treats a v1 pack's missing column as null), `scene_texts` (young/kids/teen), `scene_items`.
+- `scenes` (v2 adds nullable `art`: the subject of the scene's picture, used for its prompt in IMAGES_NEEDED.md; `image_asset` is the picture's fixed path; kinds in `tools/validate_content.py` `ART_KINDS`; the reader treats a v1 pack's missing column as null), `scene_texts` (young/kids/teen), `scene_items`.
 - `poems`, `verses` (`aqwal` flag, `sharh`).
-- `lectures` — reserved for ADR-0006.
+- `lessons` + `lesson_items` — «الدروس المستفادة» (audience `adult`) and each kids story's moral (audience `kids`, id `<event>.moral`); our wording, each citing the items it comes from; shipped only when approved and all its items ship.
+- `quiz` + `quiz_items` — the kids' quiz after a story: question, `choices` (JSON array), `answer` index.
+- `lectures` — approved YouTube videos (ADR-0006): `provider_id`, title, channel, `audience` (adult|kids), duration, `thumbnail_url`, `views`. Meta `videos_fetched` tells "no key yet" from "none approved".
+- `links` — approved external reading (`article|map|timeline|book`): title, publisher, https url, summary, licence.
 - `search` — FTS5 **trigram** over normalized text.
 
 ### Release rule
