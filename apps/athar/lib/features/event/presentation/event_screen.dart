@@ -8,8 +8,9 @@ import 'package:go_router/go_router.dart';
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
 import '../../../shared/async_view.dart';
+import '../../../shared/media_widgets.dart';
 import '../../../shared/narration.dart';
-import '../../../shared/scene_art.dart';
+import '../../../shared/place_image.dart';
 
 /// A-Event: scene header, date (hijri first), summary with ref, tabs:
 /// details / people / places / narrations / lessons / sources. Each item: text + SourceRef + LayerBadge.
@@ -24,7 +25,7 @@ class EventScreen extends ConsumerStatefulWidget {
 class _EventScreenState extends ConsumerState<EventScreen> {
   int _tab = 0;
   int _section = 0;
-  static const _tabs = ['التفاصيل', 'الأشخاص', 'الأماكن', 'الروايات', 'الدروس', 'المصادر'];
+  static const _tabs = ['التفاصيل', 'الأشخاص', 'الأماكن', 'الروايات', 'الدروس', 'فيديو', 'قراءات', 'المصادر'];
 
   @override
   void initState() {
@@ -67,11 +68,10 @@ class _EventScreenState extends ConsumerState<EventScreen> {
       ),
       body: AsyncView(event, data: (e) {
         final items = ref.watch(itemsProvider((e.id, ReadingLevel.adult)));
-        final first = ref.watch(scenesProvider(e.id)).valueOrNull?.firstOrNull;
         return ListView(children: [
           AspectRatio(
               aspectRatio: 2.2,
-              child: EventBanner(title: e.title, art: first == null ? null : SceneArt.kindOf(first.art, 0), label: first?.title)),
+              child: EventBanner(eventId: e.id, title: e.title)),
           ReadingWidth(
             child: Padding(
               padding: const EdgeInsets.all(Space.s16),
@@ -85,12 +85,9 @@ class _EventScreenState extends ConsumerState<EventScreen> {
                       1 => _People(eventId: e.id),
                       2 => _Places(eventId: e.id),
                       3 => _Narrations(items: list),
-                      4 => const Padding(
-                          padding: EdgeInsets.symmetric(vertical: Space.s16),
-                          child: CalmNotice(
-                              title: 'الدروس',
-                              body: 'تُكتب بعد مراجعة المراجع الشرعي، وتظهر هنا بعلامة «من صياغتنا» مفصولة عن نص المصدر.',
-                              icon: Icons.lightbulb_outline)),
+                      4 => LessonsView(eventId: e.id, items: list),
+                      5 => VideoList(eventId: e.id, audience: 'adult'),
+                      6 => ExternalLinks(eventId: e.id),
                       _ => _Sources(items: list, event: e),
                     }),
               ]),

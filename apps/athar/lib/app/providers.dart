@@ -2,6 +2,7 @@ import 'package:athar_content/athar_content.dart';
 import 'package:athar_core/athar_core.dart';
 import 'package:athar_user_data/athar_user_data.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'bootstrap.dart';
@@ -167,3 +168,21 @@ final personProvider = FutureProvider.family<Person, String>((ref, id) => unwrap
 final personItemsProvider =
     FutureProvider.family<List<NarrationItem>, String>((ref, id) => unwrap(ref.watch(contentProvider).itemsForPerson(id)));
 final sourceProvider = FutureProvider.family<SourceInfo, String>((ref, id) => unwrap(ref.watch(contentProvider).source(id)));
+
+final lessonsProvider =
+    FutureProvider.family<List<Lesson>, (String, String)>((ref, k) => unwrap(ref.watch(contentProvider).lessons(k.$1, audience: k.$2)));
+final quizProvider = FutureProvider.family<List<QuizQuestion>, String>((ref, e) => unwrap(ref.watch(contentProvider).quiz(e)));
+final videosProvider =
+    FutureProvider.family<List<Video>, (String, String)>((ref, k) => unwrap(ref.watch(contentProvider).videos(k.$1, audience: k.$2)));
+final videosFetchedProvider = FutureProvider.family<bool, String>((ref, e) => unwrap(ref.watch(contentProvider).videosFetched(e)));
+final linksProvider = FutureProvider.family<List<ExternalLink>, String>((ref, e) => unwrap(ref.watch(contentProvider).links(e)));
+
+/// Every asset bundled with the app. A picture is shown once its file sits at its fixed path (IMAGES_NEEDED.md),
+/// with no code change; until then its place shows a plain placeholder. Never throws: no manifest = no pictures.
+final bundledAssetsProvider = FutureProvider<Set<String>>((ref) async {
+  try {
+    return (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().toSet();
+  } on Object {
+    return const <String>{};
+  }
+});

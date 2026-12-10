@@ -124,3 +124,52 @@ final class SourceInfo {
   final String? edition;
   final String? editors;
 }
+
+/// A lesson drawn from an event's narrations — our wording, never the book's. [audience] 'adult' = «الدروس المستفادة»;
+/// 'kids' = the story's moral. [itemIds] are the narrations it is drawn from (each shown with its source).
+final class Lesson {
+  const Lesson({required this.id, required this.audience, required this.order, required this.text, required this.itemIds});
+  final String id;
+  final String audience;
+  final int order;
+  final String text;
+  final List<String> itemIds;
+}
+
+/// One question of a kids' story quiz. [answer] indexes [choices].
+final class QuizQuestion {
+  const QuizQuestion({required this.id, required this.order, required this.question, required this.choices, required this.answer, required this.itemIds});
+  final String id;
+  final int order;
+  final String question;
+  final List<String> choices;
+  final int answer;
+  final List<String> itemIds;
+}
+
+/// A reviewed YouTube video. Played only in YouTube's embedded player ([embedUrl]); never downloaded (AGENTS.md §5).
+final class Video {
+  const Video({required this.id, required this.youtubeId, required this.title, required this.channel, required this.audience,
+      this.thumbnailUrl, this.durationS, this.views});
+  final String id;
+  final String youtubeId;
+  final String title;
+  final String channel;
+  final String audience; // 'adult' | 'kids'
+  final String? thumbnailUrl;
+  final int? durationS;
+  final int? views;
+  Uri get embedUrl => Uri.parse('https://www.youtube-nocookie.com/embed/$youtubeId');
+}
+
+/// Further reading outside the book (an article, the book's page online, a map or timeline). Adults only.
+final class ExternalLink {
+  const ExternalLink({required this.id, required this.kind, required this.title, required this.publisher, required this.url, this.summary, this.licence});
+  final String id;
+  final String kind; // article | map | timeline | book
+  final String title;
+  final String publisher;
+  final Uri url;
+  final String? summary;
+  final String? licence;
+}

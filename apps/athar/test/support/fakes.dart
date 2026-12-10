@@ -132,6 +132,31 @@ final class FakeContent implements ContentRepository {
   Future<Result<List<RouteStation>>> route(String eventId) async => _list(_hijra(eventId) ? FakeContent.kRoute : <RouteStation>[]);
   @override
   Future<Result<List<SourceRef>>> routeRefs(String eventId) async => _list(_hijra(eventId) ? const [_ref] : const <SourceRef>[]);
+  static const kLessons = [
+    Lesson(id: 'hijra.lesson.1', audience: 'adult', order: 1, text: 'أخذ بالأسباب ثم توكل على الله.', itemIds: ['hijra.1.1']),
+    Lesson(id: 'hijra.lesson.2', audience: 'adult', order: 2, text: 'تعاون أهل البيت في العمل الكبير.', itemIds: ['hijra.2.1']),
+  ];
+  static const kMoral = Lesson(id: 'hijra.moral', audience: 'kids', order: 0, text: 'الصديق الوفي يعين صاحبه.', itemIds: ['hijra.1.1']);
+  static const kQuiz = [
+    QuizQuestion(id: 'hijra.q.1', order: 0, question: 'أين اختبأ الصاحبان؟', choices: ['في غار', 'في بيت', 'في سوق'], answer: 0, itemIds: ['hijra.2.1']),
+    QuizQuestion(id: 'hijra.q.2', order: 1, question: 'كم ليلة أقاما؟', choices: ['ليلة', 'ثلاثًا', 'عشرًا'], answer: 1, itemIds: ['hijra.2.2']),
+  ];
+  static const kVideo = Video(id: 'hijra.yt.abc', youtubeId: 'abc', title: 'درس في الهجرة', channel: 'قناة', audience: 'adult', durationS: 1800);
+  static final kLink = ExternalLink(id: 'hijra.link.wikipedia', kind: 'article', title: 'الهجرة النبوية', publisher: 'ويكيبيديا العربية',
+      url: Uri.parse('https://ar.wikipedia.org/wiki/x'), summary: 'ملخص المقال.', licence: 'CC BY-SA 4.0');
+
+  @override
+  Future<Result<List<Lesson>>> lessons(String eventId, {String audience = 'adult'}) async =>
+      _list(_hijra(eventId) ? (audience == 'kids' ? const [kMoral] : kLessons) : const <Lesson>[]);
+  @override
+  Future<Result<List<QuizQuestion>>> quiz(String eventId) async => _list(_hijra(eventId) ? kQuiz : const <QuizQuestion>[]);
+  @override
+  Future<Result<List<Video>>> videos(String eventId, {String audience = 'adult'}) async =>
+      _list(_hijra(eventId) && audience == 'adult' ? const [kVideo] : const <Video>[]);
+  @override
+  Future<Result<bool>> videosFetched(String eventId) async => _ok(_hijra(eventId));
+  @override
+  Future<Result<List<ExternalLink>>> links(String eventId) async => _list(_hijra(eventId) ? [kLink] : const <ExternalLink>[]);
   @override
   Future<Result<List<Scene>>> scenes(String eventId) async => _list(_hijra(eventId) ? FakeContent.kScenes : (earlyStory ? kEarlyScenes : <Scene>[]));
   @override

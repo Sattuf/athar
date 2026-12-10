@@ -94,4 +94,39 @@ void main() {
       expect(scenes.single.art, art);
     }
   });
+
+  test('lessons, the quiz, videos and external links read from a v2 pack; a v1 pack gives empty lists', () async {
+    final v2 = fixturePack()
+      ..execute('''
+        INSERT INTO meta VALUES ('videos_fetched', 'true');
+        INSERT INTO lessons VALUES ('e1.moral', 'e1', 'kids', 0, 'درس للصغار', 'approved');
+        INSERT INTO lessons VALUES ('e1.lesson.1', 'e1', 'adult', 1, 'درس للكبار', 'approved');
+        INSERT INTO lesson_items VALUES ('e1.lesson.1', 'e1.1.1');
+        INSERT INTO quiz VALUES ('e1.q.1', 'e1', 0, 'سؤال؟', '["أ","ب","ج"]', 2, 'approved');
+        INSERT INTO quiz_items VALUES ('e1.q.1', 'e1.1.1');
+        INSERT INTO lectures VALUES ('e1.yt.abc', 'e1', 'محاضرة', 'قناة', 'youtube', 'abc', 600, NULL, 'approved', 'adult', 'https://i.ytimg.com/x.jpg', 5000);
+        INSERT INTO lectures VALUES ('e1.yt.kid', 'e1', 'قصة', 'قناة', 'youtube', 'kid', 300, NULL, 'approved', 'kids', NULL, 900);
+        INSERT INTO links VALUES ('e1.link.w', 'e1', 'article', 'مقال', 'ويكيبيديا العربية', 'https://ar.wikipedia.org/wiki/x', 'ملخص', 'CC BY-SA 4.0', NULL, 'approved');
+        INSERT INTO links VALUES ('e1.link.bad', 'e1', 'article', 'غير آمن', 'x', 'http://example.com', NULL, NULL, NULL, 'approved');
+      ''');
+    final repo = SqliteContentRepository({'p': v2});
+    T value<T>(Result<T> r) => switch (r) { Ok(:final value) => value, Err(:final failure) => fail(failure.debugMessage) };
+    expect(value(await repo.lessons('e1')).single.itemIds, ['e1.1.1']);
+    expect(value(await repo.lessons('e1', audience: 'kids')).single.text, 'درس للصغار');
+    final q = value(await repo.quiz('e1')).single;
+    expect(q.choices, ['أ', 'ب', 'ج']);
+    expect(q.answer, 2);
+    expect(value(await repo.videos('e1')).single.embedUrl.toString(), 'https://www.youtube-nocookie.com/embed/abc');
+    expect(value(await repo.videos('e1', audience: 'kids')).single.youtubeId, 'kid');
+    expect(value(await repo.videosFetched('e1')), isTrue);
+    expect(value(await repo.links('e1')).map((l) => l.id), ['e1.link.w'], reason: 'only https links reach users');
+
+    final v1 = fixturePack()..execute('DROP TABLE lessons; DROP TABLE quiz; DROP TABLE links; ALTER TABLE lectures DROP COLUMN audience;');
+    final old = SqliteContentRepository({'p': v1});
+    expect(value(await old.lessons('e1')), isEmpty);
+    expect(value(await old.quiz('e1')), isEmpty);
+    expect(value(await old.videos('e1')), isEmpty);
+    expect(value(await old.links('e1')), isEmpty);
+    expect(value(await old.videosFetched('e1')), isFalse);
+  });
 }

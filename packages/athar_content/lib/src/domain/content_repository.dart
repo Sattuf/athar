@@ -26,6 +26,17 @@ abstract interface class ContentRepository {
   Future<Result<Poem>> poem(String poemId);
   Future<Result<SourceInfo>> source(String sourceId);
 
+  /// Lessons of an event for one audience ('adult' or 'kids'), in order. Empty for packs without them.
+  Future<Result<List<Lesson>>> lessons(String eventId, {String audience = 'adult'});
+  /// The kids' story quiz of an event, in order.
+  Future<Result<List<QuizQuestion>>> quiz(String eventId);
+  /// Reviewed videos of an event for one audience.
+  Future<Result<List<Video>>> videos(String eventId, {String audience = 'adult'});
+  /// Whether the videos were ever searched for (false: tools/youtube_search.py has not run with a YouTube key).
+  Future<Result<bool>> videosFetched(String eventId);
+  /// Further reading outside the book.
+  Future<Result<List<ExternalLink>>> links(String eventId);
+
   /// Local search. Below [ReadingLevel.adult], items with kids_allowed = 0 never appear.
   Future<Result<List<SearchHit>>> search(String query, {int limit = 50, ReadingLevel level = ReadingLevel.adult});
 }

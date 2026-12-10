@@ -9,7 +9,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/providers.dart';
 import '../../../shared/async_view.dart';
-import '../../../shared/scene_art.dart';
+import '../../../shared/place_image.dart';
 import 'kids_scope.dart';
 
 /// K-Story (kids, dark): scene art (no humans), the scene text at the child's level with current-word highlight,
@@ -67,7 +67,10 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
 
   void _go(int i, int total) {
     if (i >= total) {
-      context.go('/kids/reward?stars=3');
+      // the story ends with its moral and quiz when it has one, else straight to the reward
+      final event = ref.read(kidsEventProvider).valueOrNull;
+      final hasQuiz = event != null && (ref.read(quizProvider(event.id)).valueOrNull?.isNotEmpty ?? false);
+      context.go(hasQuiz ? '/kids/quiz' : '/kids/reward?stars=3');
       return;
     }
     _timer?.cancel();
@@ -108,7 +111,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                 Expanded(
                   flex: 5,
                   child: Stack(children: [
-                    Positioned.fill(child: SceneArt(art: scene.art, scene: i, label: scene.title)),
+                    Positioned.fill(child: PlaceImage(asset: scene.imageAsset, label: scene.title)),
                     Positioned(
                       top: 0,
                       left: 0,

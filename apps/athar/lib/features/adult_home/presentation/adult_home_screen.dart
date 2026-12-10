@@ -8,7 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
 import '../../../shared/async_view.dart';
-import '../../../shared/scene_art.dart';
+import '../../../shared/place_image.dart';
 
 /// Sections fully read = every adult item of the section marked completed.
 final sectionsReadProvider = FutureProvider.family<(int, int, String?), String>((ref, eventId) async {
@@ -77,7 +77,6 @@ class _HomeBody extends ConsumerWidget {
     final people = ref.watch(allPeopleProvider).valueOrNull?.length;
     final poems = ref.watch(allPoemsProvider).valueOrNull?.length;
     final mapEvent = ref.watch(mapEventProvider).valueOrNull;
-    final first = ref.watch(scenesProvider(event.id)).valueOrNull?.firstOrNull;
     final date = [hijriYear(event.dateHijri), event.dateGregorian].whereType<String>().where((s) => s.isNotEmpty).join(' · '); // hijri first
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Card(
@@ -87,7 +86,7 @@ class _HomeBody extends ConsumerWidget {
         child: InkWell(
           onTap: () => context.push('/adult/event/${event.id}'),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            AspectRatio(aspectRatio: 2.3, child: EventBanner(title: event.title, art: first == null ? null : SceneArt.kindOf(first.art, 0), label: first?.title)),
+            AspectRatio(aspectRatio: 2.3, child: EventBanner(eventId: event.id, title: event.title)),
             Padding(
               padding: const EdgeInsets.all(Space.s16),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

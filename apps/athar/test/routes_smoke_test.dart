@@ -18,7 +18,7 @@ void main() {
     '/adult/people', '/adult/person/abu_bakr', '/adult/person/asma', '/adult/poems', '/adult/poem/umm_mabad', '/adult/search',
     '/parents',
   ];
-  const kidsRoutes = ['/kids', '/kids/journey', '/kids/story/0', '/kids/game/order', '/kids/game/walk', '/kids/reward?stars=3'];
+  const kidsRoutes = ['/kids', '/kids/journey', '/kids/story/0', '/kids/game/order', '/kids/game/walk', '/kids/quiz', '/kids/reward?stars=3'];
 
   Future<void> pumpAt(WidgetTester tester, TestServices s, String location, ThemeMode mode) async {
     tester.view.physicalSize = const Size(360, 800);
@@ -146,6 +146,80 @@ void main() {
     await tester.scrollUntilVisible(find.textContaining('نكمل قصة'), -200, scrollable: find.byType(Scrollable).first);
     expect(find.textContaining('نكمل قصة الهجرة إلى المدينة'), findsOneWidget);
     await unmount(tester, s);
+  });
+
+  Future<void> tapTab(WidgetTester tester, String label) async {
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, label));
+    await tester.tap(find.widgetWithText(ChoiceChip, label));
+    for (var i = 0; i < 3; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+  }
+
+  testWidgets('event page: lessons in our wording, videos in the embedded player, reading outside the book', (tester) async {
+    final s = TestServices.create();
+    await tester.runAsync(s.activeAdult);
+    await pumpAt(tester, s, '/adult/event/hijra', ThemeMode.light);
+    await tapTab(tester, 'الدروس');
+    expect(find.text('أخذ بالأسباب ثم توكل على الله.'), findsOneWidget);
+    expect(find.textContaining('من صياغتنا'), findsOneWidget);
+    await tapTab(tester, 'فيديو');
+    expect(find.text('درس في الهجرة'), findsOneWidget);
+    expect(find.textContaining('مشغّل YouTube المضمّن'), findsOneWidget);
+    await tapTab(tester, 'قراءات');
+    expect(find.text('الهجرة النبوية'), findsOneWidget);
+    expect(find.textContaining('من خارج كتاب ابن هشام'), findsOneWidget);
+    expect(find.text('الترخيص: CC BY-SA 4.0'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await unmount(tester, s);
+  });
+
+  testWidgets('without a YouTube key the video tab says the key is needed', (tester) async {
+    final s = TestServices.create();
+    await tester.runAsync(s.activeAdult);
+    await pumpAt(tester, s, '/adult/event/mawlid', ThemeMode.light);
+    await tapTab(tester, 'فيديو');
+    expect(find.text('الفيديوهات تحتاج مفتاح YouTube'), findsOneWidget);
+    expect(find.textContaining('YOUTUBE_API_KEY'), findsOneWidget);
+    await unmount(tester, s);
+  });
+
+  testWidgets('kids quiz: the moral, a calm second try, then the reward', (tester) async {
+    final s = TestServices.create();
+    await tester.runAsync(() => s.activeChild(ProfileLevel.kids));
+    await pumpAt(tester, s, '/kids/quiz', ThemeMode.light);
+    expect(find.text('الصديق الوفي يعين صاحبه.'), findsOneWidget);
+    expect(find.text('أين اختبأ الصاحبان؟'), findsOneWidget);
+    await tester.tap(find.text('في بيت'));
+    await tester.pump();
+    expect(find.text('حاول مرة أخرى، أنت قريب!'), findsOneWidget);
+    await tester.tap(find.text('في غار'));
+    await tester.pump();
+    expect(find.text('كم ليلة أقاما؟'), findsOneWidget);
+    await tester.tap(find.text('ثلاثًا'));
+    for (var i = 0; i < 4; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+    expect(find.text('أحسنت!'), findsOneWidget);
+    await unmount(tester, s);
+  });
+
+  testWidgets('kids videos live only in the parents area', (tester) async {
+    final s = TestServices.create();
+    await tester.runAsync(s.activeAdult);
+    await pumpAt(tester, s, '/parents', ThemeMode.light);
+    // the gate stays shut in this test; the list itself is checked through its widget below
+    expect(find.text('فيديوهات للأطفال، تُشاهد مع الوالدين'), findsNothing);
+    await unmount(tester, s);
+    final k = TestServices.create();
+    await tester.runAsync(() => k.activeChild(ProfileLevel.kids));
+    for (final route in ['/kids', '/kids/story/0', '/kids/quiz']) {
+      await pumpAt(tester, k, route, ThemeMode.light);
+      expect(find.textContaining('YouTube'), findsNothing, reason: '$route must not offer videos');
+    }
+    await unmount(tester, k);
   });
 
   testWidgets('people and poems gather every event', (tester) async {

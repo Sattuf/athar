@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/router.dart';
+import '../../../shared/media_widgets.dart';
 
 /// Five-second summary for one child: stations, minutes this week, games, stars.
 final class ChildSummary {
@@ -134,6 +135,19 @@ class DashboardScreen extends ConsumerWidget {
                   ]);
                 }),
             ],
+            const SizedBox(height: Space.s24),
+            Text('فيديوهات للأطفال، تُشاهد مع الوالدين', style: t.titleMedium),
+            Text('لا تظهر في شاشات الأطفال. يعتمدها المراجع بعد التحقق من خلوّها من التجسيد والموسيقى، وتُفتح في مشغّل YouTube المضمّن.',
+                style: t.bodySmall),
+            const SizedBox(height: Space.s8),
+            Consumer(builder: (context, ref, _) {
+              final event = ref.watch(kidsEventProvider).valueOrNull;
+              if (event == null) return const SizedBox.shrink();
+              return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text(event.title, style: t.labelLarge?.copyWith(color: c.textGold)),
+                VideoList(eventId: event.id, audience: 'kids'),
+              ]);
+            }),
             const SizedBox(height: Space.s24),
             Text('لا حسابات ولا تتبّع: هذه الأرقام محسوبة على هذا الجهاز ولا تغادره.', style: t.bodySmall),
           ]),

@@ -9,7 +9,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/providers.dart';
 import '../../../shared/async_view.dart';
-import '../../../shared/scene_art.dart';
+import '../../../shared/place_image.dart';
 import 'kids_scope.dart';
 
 /// Pure game rules (unit-tested): which slots hold the wrong scene.
@@ -182,7 +182,7 @@ class _Card extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(Radii.kidsMd - 4),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Expanded(child: SceneArt(art: scene.art, scene: index, label: scene.title)),
+        Expanded(child: PlaceImage(asset: scene.imageAsset, label: scene.title)),
         Container(
           color: c.bgSurface,
           padding: const EdgeInsets.all(Space.s4),

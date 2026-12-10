@@ -25,6 +25,7 @@ dependencies:
   path: ^1.9.0 # joining app-support paths for packs and the user DB
   drift: ^2.32.0 # NativeDatabase executor for the user DB (composition root only)
   sqlite3: ^3.0.0 # Database handles passed from PackInstaller to the content repository
+  url_launcher: ^6.3.0 # opens YouTube's embedded player page and external reading (adult/parents screens only, never kids)
   # lottie / just_audio removed until DS-06 / AUD-01 deliver assets (no unused native plugins).
 dev_dependencies:
   flutter_test:
@@ -34,6 +35,9 @@ flutter:
   uses-material-design: true
   assets:
     - assets/packs/
+    # Pictures at fixed paths (IMAGES_NEEDED.md): drop a file in and rebuild — no code change.
+    - assets/images/events/
+    - assets/images/scenes/
   # OFL fonts from github.com/google/fonts (licences next to the files). Mushaf font: LEG-02.
   fonts:
     - family: IBM Plex Sans Arabic

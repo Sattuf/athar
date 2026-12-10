@@ -217,6 +217,53 @@ final class SqliteContentRepository implements ContentRepository {
         return SourceInfo(id: sourceId, title: s['title'] as String, edition: s['edition'] as String?, editors: s['editors'] as String?);
       });
 
+  static bool _has(Database db, String table) =>
+      db.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", [table]).isNotEmpty; // v1 packs lack v2 tables
+
+  static List<String> _ids(Database db, String table, String key, String id) =>
+      [for (final r in db.select('SELECT item_id FROM $table WHERE $key = ? ORDER BY rowid', [id])) r['item_id'] as String];
+
+  @override
+  Future<Result<List<Lesson>>> lessons(String eventId, {String audience = 'adult'}) => _onEvent(eventId, (db) => [
+        if (_has(db, 'lessons'))
+          for (final r in db.select('SELECT * FROM lessons WHERE event_id = ? AND audience = ? ORDER BY ord', [eventId, audience]))
+            Lesson(id: r['id'] as String, audience: r['audience'] as String, order: r['ord'] as int, text: r['text'] as String,
+                itemIds: _ids(db, 'lesson_items', 'lesson_id', r['id'] as String)),
+      ]);
+
+  @override
+  Future<Result<List<QuizQuestion>>> quiz(String eventId) => _onEvent(eventId, (db) => [
+        if (_has(db, 'quiz'))
+          for (final r in db.select('SELECT * FROM quiz WHERE event_id = ? ORDER BY ord', [eventId]))
+            QuizQuestion(id: r['id'] as String, order: r['ord'] as int, question: r['question'] as String,
+                choices: [for (final c in jsonDecode(r['choices'] as String) as List) c as String], answer: r['answer'] as int,
+                itemIds: _ids(db, 'quiz_items', 'quiz_id', r['id'] as String)),
+      ]);
+
+  @override
+  Future<Result<List<Video>>> videos(String eventId, {String audience = 'adult'}) => _onEvent(eventId, (db) {
+        final cols = {for (final r in db.select('PRAGMA table_info(lectures)')) r['name'] as String};
+        if (!cols.contains('audience')) return <Video>[];
+        return [
+          for (final r in db.select('SELECT * FROM lectures WHERE event_id = ? AND audience = ? ORDER BY rowid', [eventId, audience]))
+            Video(id: r['id'] as String, youtubeId: r['provider_id'] as String, title: r['title'] as String, channel: r['speaker'] as String,
+                audience: r['audience'] as String, thumbnailUrl: r['thumbnail_url'] as String?, durationS: r['duration_s'] as int?, views: r['views'] as int?),
+        ];
+      });
+
+  @override
+  Future<Result<bool>> videosFetched(String eventId) =>
+      _onEvent(eventId, (db) => db.select("SELECT value FROM meta WHERE key = 'videos_fetched'").firstOrNull?['value'] == 'true');
+
+  @override
+  Future<Result<List<ExternalLink>>> links(String eventId) => _onEvent(eventId, (db) => [
+        if (_has(db, 'links'))
+          for (final r in db.select('SELECT * FROM links WHERE event_id = ? ORDER BY rowid', [eventId]))
+            if (Uri.tryParse(r['url'] as String) case final u? when u.scheme == 'https')
+              ExternalLink(id: r['id'] as String, kind: r['kind'] as String, title: r['title'] as String, publisher: r['publisher'] as String,
+                  url: u, summary: r['summary'] as String?, licence: r['licence'] as String?),
+      ]);
+
   /// Result groups, in display order (docs/DATA_MODEL.md §5). BM25 within a group is DB-06.
   static const _kindOrder = ['item', 'person', 'place', 'verse'];
 

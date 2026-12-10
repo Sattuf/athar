@@ -8,7 +8,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/providers.dart';
 import '../../../shared/async_view.dart';
-import '../../../shared/scene_art.dart';
+import '../../../shared/place_image.dart';
 import 'kids_scope.dart';
 
 /// K-Home (kids / teen) or K-Young (4–6), chosen by the active profile's level.
@@ -43,6 +43,7 @@ class _KidsHome extends ConsumerWidget {
           if (event == null) return const NoContentNotice();
           final stories = ref.watch(kidsEventsProvider).valueOrNull ?? const <SiraEvent>[];
           final hasRoute = ref.watch(routeProvider(event.id)).valueOrNull?.isNotEmpty ?? false;
+          final hasQuiz = ref.watch(quizProvider(event.id)).valueOrNull?.isNotEmpty ?? false;
           return AsyncView(ref.watch(scenesProvider(event.id)), data: (scenes) {
             final done = ref.watch(completedScenesProvider);
             final ids = [for (final s in scenes) s.id];
@@ -106,7 +107,7 @@ class _KidsHome extends ConsumerWidget {
                       child: InkWell(
                         onTap: () => context.go('/kids/journey'),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                          AspectRatio(aspectRatio: 2.1, child: SceneArt(art: scenes[next].art, scene: next, label: scenes[next].title)),
+                          AspectRatio(aspectRatio: 2.1, child: PlaceImage(asset: scenes[next].imageAsset, label: scenes[next].title)),
                           Padding(
                             padding: const EdgeInsets.all(Space.s16),
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -140,6 +141,9 @@ class _KidsHome extends ConsumerWidget {
                           onPressed: hasRoute ? () => context.go('/kids/game/walk') : null),
                     ),
                   ]),
+                  const SizedBox(height: Space.s16),
+                  KidsButton(
+                      label: 'اختبر نفسك', icon: Icons.quiz_rounded, tone: KidsTone.sand, onPressed: hasQuiz ? () => context.go('/kids/quiz') : null),
                   const SizedBox(height: Space.s24),
                   Center(
                     child: TextButton.icon(

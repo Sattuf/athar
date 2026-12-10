@@ -10,6 +10,7 @@ import '../features/kids/presentation/journey_screen.dart';
 import '../features/kids/presentation/kids_home_screen.dart';
 import '../features/kids/presentation/kids_scope.dart';
 import '../features/kids/presentation/order_game_screen.dart';
+import '../features/kids/presentation/quiz_screen.dart';
 import '../features/kids/presentation/reward_screen.dart';
 import '../features/kids/presentation/story_screen.dart';
 import '../features/kids/presentation/walk_game_screen.dart';
@@ -56,6 +57,7 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
               GoRoute(path: 'story/:scene', builder: (_, s) => StoryScreen(sceneIndex: int.tryParse(s.pathParameters['scene']!) ?? 0)),
               GoRoute(path: 'game/order', builder: (_, __) => const OrderGameScreen()),
               GoRoute(path: 'game/walk', builder: (_, __) => const WalkGameScreen()),
+              GoRoute(path: 'quiz', builder: (_, __) => const QuizScreen()),
               GoRoute(path: 'reward', builder: (_, s) => RewardScreen(stars: int.tryParse(s.uri.queryParameters['stars'] ?? '') ?? 3)),
             ]),
           ],
